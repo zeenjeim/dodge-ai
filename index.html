@@ -2336,6 +2336,7 @@
   <div class="np-glow"></div>
   <h1>DODGE_AI</h1>
   <div class="start-hint">The AI that learns how you dodge.</div>
+  <div id="welcome-back" style="display:none;color:#ff3355;font-size:12px;letter-spacing:2px;margin-top:8px;text-shadow:0 0 10px rgba(255,51,85,0.5);max-width:520px;line-height:1.6"></div>
   <div class="mobile-banner">
     <div class="mobile-banner-text">BEST PLAYED ON DESKTOP — still playable on mobile, but your mouse has better reflexes than your thumb.</div>
   </div>
@@ -2843,6 +2844,28 @@ function recordDailyRun(timeS) {
   localStorage.setItem(DAILY_KEY, JSON.stringify(d));
   return d;
 }
+let _welcomeShown = false;
+function updateWelcomeBack(brain) {
+  const el = document.getElementById('welcome-back');
+  if (!el || !brain) return;
+  const p = brain.getSavedProfile && brain.getSavedProfile();
+  if (!p || p.sessionsPlayed < 2) return;
+  const phrases = (p.dominantPatterns || []).slice(0, 2).map(t => {
+    if (t.endsWith('-dodge')) return 'YOU STILL FAVOR DODGING ' + t.replace('-dodge', '').toUpperCase();
+    if (t.endsWith('-zone')) return 'YOU STILL HIDE ' + t.replace('-zone', '').replace(/-/g, ' ').toUpperCase();
+    return null;
+  }).filter(Boolean);
+  const days = p.lastPlayedAt ? Math.floor((Date.now() - p.lastPlayedAt) / 86400000) : 0;
+  let line = `WELCOME BACK — SESSION ${p.sessionsPlayed + 1}.`;
+  if (phrases.length) line += ` ${phrases.join('. ')}.`;
+  else line += ' I KEPT YOUR FILE OPEN.';
+  if (days >= 2) line += ` ${days} DAYS AWAY CHANGED NOTHING.`;
+  line += ' THREAT MODEL LOADED.';
+  el.textContent = line;
+  el.style.display = 'block';
+  if (!_welcomeShown) { _welcomeShown = true; trackGA('welcome_back_shown', { sessions: p.sessionsPlayed + 1 }); }
+}
+
 function updateDailyButton() {
   const el = document.getElementById('daily-sub');
   if (!el) return;
@@ -5805,6 +5828,10 @@ class Game {
       setTimeout(() => { btn.textContent = 'CHALLENGE'; }, 1600);
     };
     updateDailyButton();
+    document.getElementById('btn-menu').addEventListener('click', () => {
+      updateDailyButton();
+      updateWelcomeBack(this.brain);
+    });
     document.getElementById('btn-menu').onclick = () => {
       document.getElementById('gameover-screen').classList.remove('show');
       document.getElementById('start-screen').classList.remove('hidden');
@@ -11455,6 +11482,7 @@ const mpClient = new MultiplayerClient();
 // Boot
 const game = new Game();
 window._game = game;
+updateWelcomeBack(game.brain);
 </script>
 </body>
 </html>
