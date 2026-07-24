@@ -2635,10 +2635,11 @@ function censorName(text) {
 
 let _lbCache = null;
 let _lbCacheTime = 0;
+let _lbOffline = false;
 const LB_CACHE_MS = 30000;
 
 async function fetchLeaderboard(forceRefresh = false) {
-  if (!sb) return [];
+  if (!sb) { _lbOffline = true; return []; }
   if (!forceRefresh && _lbCache && Date.now() - _lbCacheTime < LB_CACHE_MS) return _lbCache;
   try {
     const { data, error } = await sb.from('leaderboard')
@@ -2648,9 +2649,11 @@ async function fetchLeaderboard(forceRefresh = false) {
     if (error) throw error;
     _lbCache = data || [];
     _lbCacheTime = Date.now();
+    _lbOffline = false;
     return _lbCache;
   } catch (e) {
     console.warn('Leaderboard fetch failed:', e);
+    _lbOffline = true;
     return _lbCache || [];
   }
 }
@@ -2711,13 +2714,15 @@ async function submitScore(name, time_s, phase, dodges, bosses) {
   // Retry once on failure
   for (let attempt = 0; attempt < 2; attempt++) {
     const { error } = await sb.from('leaderboard').insert(row);
-    if (!error) { _lastSubmitTime = now; _lbCache = null; return; }
+    if (!error) { _lastSubmitTime = now; _lbCache = null; _lbOffline = false; return; }
     if (attempt === 0) {
       // Re-create client and retry
       try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { /* ignore */ }
       continue;
     }
-    throw error;
+    console.warn('Leaderboard submit failed:', error);
+    _lbOffline = true;
+    throw new Error('Leaderboard is offline right now — your score is saved locally.');
   }
 }
 
@@ -2733,7 +2738,9 @@ function renderLeaderboard(containerId, rows, highlightName) {
   const el = document.getElementById(containerId);
   if (!el) return;
   if (!rows || rows.length === 0) {
-    el.innerHTML = '<div class="lb-empty">No scores yet. Be the first!</div>';
+    el.innerHTML = _lbOffline
+      ? '<div class="lb-empty">Leaderboard is offline right now. Your scores are saved locally.</div>'
+      : '<div class="lb-empty">No scores yet. Be the first!</div>';
     return;
   }
   const hn = (highlightName || '').trim().toLowerCase();
@@ -2836,17 +2843,9 @@ function getNextRank(totalGames) {
 // Analytics: fire-and-forget event tracking via GoatCounter + GA4
 // All calls are guarded -- never throws, never blocks gameplay
 function trackEvent(name, title) {
-  try {
-    if (window.goatcounter && window.goatcounter.count) {
-      window.goatcounter.count({
-        path: name,
-        title: title || name,
-        event: true,
-      });
-    }
-  } catch (e) {
-    // Silently ignore -- analytics must never affect gameplay
-  }
+  // Legacy GoatCounter path — the account was never provisioned, so these
+  // events (shares, milestones) were lost. Forward everything to GA4.
+  trackGA(name.replace(/-/g, '_'), title ? { event_title: title } : undefined);
 }
 
 function trackGA(eventName, params) {
@@ -11296,8 +11295,5 @@ const mpClient = new MultiplayerClient();
 const game = new Game();
 window._game = game;
 </script>
-<!-- Analytics: GoatCounter (privacy-first, no cookies) -->
-<script data-goatcounter="https://DODGEAI.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
