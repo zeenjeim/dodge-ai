@@ -2340,7 +2340,9 @@
     <div class="mobile-banner-text">BEST PLAYED ON DESKTOP — still playable on mobile, but your mouse has better reflexes than your thumb.</div>
   </div>
   <div class="menu-buttons">
+    <div id="challenge-banner" style="display:none;color:var(--np-cyan, #00fbfb);font-size:12px;letter-spacing:2px;margin-bottom:10px;text-shadow:0 0 10px rgba(0,251,251,0.5)">CHALLENGE LOADED — [PLAY] RUNS YOUR FRIEND'S EXACT GAUNTLET</div>
     <button class="menu-btn primary" id="btn-start">[PLAY]</button>
+    <button class="menu-btn uniform" id="btn-daily">[DAILY CHALLENGE]<span id="daily-sub" style="display:block;font-size:9px;letter-spacing:1px;opacity:0.7;margin-top:3px"></span></button>
     <button class="menu-btn multiplayer" id="btn-multiplayer">[MULTIPLAYER] <span style="font-size:9px;background:rgba(236,177,255,0.15);padding:2px 6px;margin-left:6px;vertical-align:middle;letter-spacing:1px;color:var(--np-purple)">BETA</span></button>
     <button class="menu-btn uniform" id="btn-leaderboard">[LEADERBOARD]</button>
     <button class="menu-btn uniform" id="btn-howto">[HOW TO PLAY]</button>
@@ -2424,9 +2426,11 @@
     </div>
   </div>
   <div class="go-new-best" id="go-new-best" style="display:none">NEW BEST</div>
+  <div id="go-daily" style="display:none;color:var(--np-cyan, #00fbfb);font-size:12px;letter-spacing:2px;margin-top:6px;text-shadow:0 0 8px rgba(0,251,251,0.4)"></div>
   <div class="go-rank-up" id="go-rank-up" style="display:none"></div>
   <div class="go-buttons">
     <button class="go-btn" id="btn-share">SHARE</button>
+    <button class="go-btn" id="btn-challenge">CHALLENGE</button>
     <button class="go-btn retry-primary" id="btn-retry">RETRY</button>
     <button class="go-btn" id="btn-menu">MENU</button>
   </div>
@@ -2786,6 +2790,70 @@ function saveBest(gameTime) {
   const top5 = bests.slice(0, MAX_BESTS);
   localStorage.setItem(BESTS_KEY, JSON.stringify(top5));
   return top5;
+}
+
+// ============================================================
+// Seeded runs — daily challenge + shareable challenge links.
+// Gameplay randomness flows through this.rng, so seeding it makes
+// two runs with the same seed face the same gauntlet.
+// ============================================================
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function dailySeedUTC() {
+  const d = new Date();
+  return ((d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate()) ^ 0x5DA117) >>> 0;
+}
+function todayUTC() { return new Date().toISOString().slice(0, 10); }
+
+// Run request consumed by Game.start(). Free runs roll a fresh seed each
+// time; daily/challenge runs keep theirs so RETRY replays the same gauntlet.
+let _pendingRun = { seed: null, mode: 'free', consumed: false };
+(function parseChallengeLink() {
+  const s = parseInt(new URLSearchParams(window.location.search).get('seed'));
+  if (!isNaN(s)) {
+    _pendingRun = { seed: s >>> 0, mode: 'challenge', consumed: false };
+    const banner = document.getElementById('challenge-banner');
+    if (banner) banner.style.display = 'block';
+    trackGA('challenge_link_opened', {});
+  }
+})();
+
+const DAILY_KEY = 'dodge-ai-daily';
+function loadDaily() {
+  try { return JSON.parse(localStorage.getItem(DAILY_KEY)) || {}; } catch (e) { return {}; }
+}
+function recordDailyRun(timeS) {
+  const d = loadDaily();
+  const today = todayUTC();
+  if (d.lastPlayed !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    d.streak = d.lastPlayed === yesterday ? (d.streak || 0) + 1 : 1;
+    d.lastPlayed = today;
+    d.bestToday = timeS;
+  } else {
+    d.bestToday = Math.max(d.bestToday || 0, timeS);
+  }
+  localStorage.setItem(DAILY_KEY, JSON.stringify(d));
+  return d;
+}
+function updateDailyButton() {
+  const el = document.getElementById('daily-sub');
+  if (!el) return;
+  const d = loadDaily();
+  if (d.lastPlayed === todayUTC()) {
+    el.textContent = `STREAK ${d.streak} · BEST TODAY ${Number(d.bestToday || 0).toFixed(1)}s`;
+  } else if (d.streak) {
+    el.textContent = `STREAK ${d.streak} — PLAY TODAY TO KEEP IT`;
+  } else {
+    el.textContent = 'SAME GAUNTLET FOR EVERYONE · RESETS DAILY';
+  }
 }
 
 function migrateBestTime() {
@@ -5702,9 +5770,41 @@ class Game {
       }
     });
 
-    document.getElementById('btn-start').onclick = () => this.start();
-    document.getElementById('btn-retry').onclick = () => this.start();
+    document.getElementById('btn-start').onclick = () => {
+      // PLAY runs an armed challenge link once; otherwise it's a free run
+      if (_pendingRun.mode !== 'challenge' || _pendingRun.consumed) {
+        _pendingRun = { seed: null, mode: 'free', consumed: false };
+      }
+      this.start();
+    };
+    document.getElementById('btn-daily').onclick = () => {
+      _pendingRun = { seed: dailySeedUTC(), mode: 'daily', consumed: false };
+      this.start();
+    };
+    document.getElementById('btn-retry').onclick = () => {
+      // Daily/challenge retries replay the same gauntlet; free retries reroll
+      if (this.runMode === 'daily' || this.runMode === 'challenge') {
+        _pendingRun = { seed: this.runSeed, mode: this.runMode, consumed: true };
+      }
+      this.start();
+    };
     document.getElementById('btn-share').onclick = () => this.share();
+    document.getElementById('btn-challenge').onclick = async () => {
+      const url = `https://dodge-ai.com/?seed=${this.runSeed}&utm_source=challenge&utm_medium=share`;
+      const text = `I survived ${this.gameTime.toFixed(1)}s in DODGE AI. Exact same run — beat me: ${url}`;
+      trackGA('challenge_link_shared', { survival_time: parseFloat(this.gameTime.toFixed(1)) });
+      const btn = document.getElementById('btn-challenge');
+      try {
+        if (navigator.share) { await navigator.share({ text }); return; }
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'COPIED!';
+      } catch (e) {
+        try { await navigator.clipboard.writeText(url); btn.textContent = 'COPIED!'; }
+        catch (e2) { btn.textContent = 'COPY FAILED'; }
+      }
+      setTimeout(() => { btn.textContent = 'CHALLENGE'; }, 1600);
+    };
+    updateDailyButton();
     document.getElementById('btn-menu').onclick = () => {
       document.getElementById('gameover-screen').classList.remove('show');
       document.getElementById('start-screen').classList.remove('hidden');
@@ -5876,7 +5976,15 @@ class Game {
     document.getElementById('ad-zone').style.display = 'none';
     document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('show'));
 
-    this.rng = Math.random;
+    // Seeded run: free runs roll a fresh seed (still shareable as a
+    // challenge); daily/challenge modes arrive with one. MP stays native.
+    this.runMode = this.mpMode ? 'mp' : _pendingRun.mode;
+    this.runSeed = _pendingRun.seed != null ? _pendingRun.seed : (Math.random() * 0xffffffff) >>> 0;
+    this.rng = this.mpMode ? Math.random : mulberry32(this.runSeed);
+    if (_pendingRun.mode === 'free') _pendingRun.seed = null;
+    else { _pendingRun.seed = this.runSeed; _pendingRun.consumed = true; }
+    if (this.runMode === 'daily') trackGA('daily_run_start', {});
+    if (this.runMode === 'challenge') trackGA('challenge_run_start', {});
     this.running = true;
     this.paused = false;
     document.getElementById('pause-overlay').classList.remove('show');
@@ -9024,8 +9132,23 @@ class Game {
       phase: this.phase + 1,
       phase_name: PHASE_DEFS[Math.min(this.phase, PHASE_DEFS.length - 1)].name,
       upgrades_picked: Object.keys(this.upgrades).filter(k => this.upgrades[k] > 0).length,
-      game_number: _sessionGamesPlayed
+      game_number: _sessionGamesPlayed,
+      run_mode: this.runMode
     });
+
+    // Daily streak bookkeeping + death-screen line
+    const dailyEl = document.getElementById('go-daily');
+    if (this.runMode === 'daily') {
+      const d = recordDailyRun(parseFloat(this.gameTime.toFixed(1)));
+      trackGA('daily_run_end', { survival_time: parseFloat(this.gameTime.toFixed(1)), streak: d.streak });
+      if (dailyEl) {
+        dailyEl.style.display = 'block';
+        dailyEl.textContent = `DAILY STREAK: ${d.streak} · BEST TODAY: ${Number(d.bestToday).toFixed(1)}s`;
+      }
+      updateDailyButton();
+    } else if (dailyEl) {
+      dailyEl.style.display = 'none';
+    }
 
     this.running = false;
     this.canvas.classList.remove('active');
