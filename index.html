@@ -4805,12 +4805,20 @@ class SoundEngine {
     if (this._beatTimer) { clearTimeout(this._beatTimer); this._beatTimer = null; }
   }
 
-  // 0→1 sawtooth eased against the music clock; visuals pulse on the beat
+  // 0→1 pulse locked to the scheduled kick drums (beats 1 and 3 of each
+  // measure). Cosine attack/decay — smooth rise into the peak just after
+  // each kick, long smooth fall, zero slope at both ends so consecutive
+  // pulses join without any jump. Anchored to _scheduleMeasure's actual
+  // schedule, so it stays in sync while the BPM ramps with intensity.
   beatPulse() {
-    if (!this.musicPlaying || !this.ctx || this.muted) return 0;
-    const beats = this.ctx.currentTime * (this.musicBPM / 60);
-    const t = beats % 1;
-    return (1 - t) * (1 - t);
+    if (!this.musicPlaying || !this.ctx || this.muted || !this._beatDur) return 0;
+    const period = this._beatDur * 2; // kicks land every 2 beats
+    let t = (this.ctx.currentTime - this._measureStart) / period;
+    if (t < 0) return 0; // measure is scheduled slightly ahead of now
+    t %= 1;
+    const a = 0.12; // attack: first 12% of the kick period
+    if (t < a) return 0.5 - 0.5 * Math.cos(Math.PI * (t / a));
+    return 0.5 + 0.5 * Math.cos(Math.PI * ((t - a) / (1 - a)));
   }
 
   updateMusicIntensity(phase, threatLevel) {
@@ -4833,6 +4841,9 @@ class SoundEngine {
     const workaheadMs = 100;
     const measureDur = beatDur * 4;
     const now = this.ctx.currentTime + 0.05;
+    // Anchor for beatPulse(): visuals sync to this measure's real schedule
+    this._measureStart = now;
+    this._beatDur = beatDur;
     const I = this.musicIntensity;
     // Smooth fade factor: 0 at threshold, 1 at threshold+0.1
     const fade = (threshold) => Math.max(0, Math.min(1, (I - threshold) / 0.1));
@@ -9570,8 +9581,13 @@ class Game {
     // Phase atmosphere: the arena breathes in the current phase color and
     // pulses with the music beat as the threat level rises
     const phaseCol = PHASE_DEFS[Math.min(this.phase, PHASE_DEFS.length - 1)].color;
-    const beat = soundEngine.beatPulse ? soundEngine.beatPulse() : 0;
-    const tintA = 0.05 + 0.10 * (this.threatLevel || 0) + 0.05 * beat * (0.3 + (this.threatLevel || 0));
+    // Frame-level low-pass on top of the envelope: eases music start/stop
+    // and mute transitions so the tint never snaps
+    const beatRaw = soundEngine.beatPulse ? soundEngine.beatPulse() : 0;
+    if (!(this._beatSmooth >= 0)) this._beatSmooth = 0;
+    this._beatSmooth += (beatRaw - this._beatSmooth) * 0.35;
+    const beat = this._beatSmooth;
+    const tintA = 0.05 + 0.10 * (this.threatLevel || 0) + 0.07 * beat * (0.3 + (this.threatLevel || 0));
     ctx.globalAlpha = Math.min(0.2, tintA);
     ctx.drawImage(bgTint(phaseCol), 0, 0, w, h);
     ctx.globalAlpha = 1;
