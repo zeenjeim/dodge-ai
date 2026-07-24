@@ -3630,6 +3630,31 @@ class AIBrain {
 }
 
 // ============================================================
+// Glow halo cache — shadowBlur is the most expensive canvas op;
+// render each color/radius/blur combo once, then blit forever.
+// ============================================================
+const _glowCache = new Map();
+function glowHalo(color, radius, blur) {
+  const r = Math.ceil(radius), b = Math.ceil(blur);
+  const key = color + '|' + r + '|' + b;
+  let c = _glowCache.get(key);
+  if (!c) {
+    const size = (r + b) * 2 + 2;
+    c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    g.shadowColor = color;
+    g.shadowBlur = b;
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(size / 2, size / 2, r, 0, Math.PI * 2);
+    g.fill();
+    _glowCache.set(key, c);
+  }
+  return c;
+}
+
+// ============================================================
 // Particle
 // ============================================================
 class Particle {
@@ -4053,10 +4078,10 @@ class Projectile {
       ctx.fill();
     }
 
-    // Main body — shaped
+    // Main body — cached halo blit + crisp shaped fill (no per-frame shadowBlur)
     ctx.globalAlpha = 1;
-    ctx.shadowColor = this.color;
-    ctx.shadowBlur = this.homing ? 18 : 10;
+    const halo = glowHalo(this.color, this.radius, this.homing ? 18 : 10);
+    ctx.drawImage(halo, this.x - halo.width / 2, this.y - halo.height / 2);
     ctx.fillStyle = this.color;
     ctx.beginPath();
     const drawAngle = this.type === 'spiral' ? this.spiralAngle : angle;
@@ -5418,7 +5443,9 @@ class Game {
   }
 
   resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    // Adaptive resolution: start at 2.0, fps governor steps down on weak GPUs
+    if (!this.dprCap) this.dprCap = 2.0;
+    const dpr = Math.min(window.devicePixelRatio || 1, this.dprCap);
     this.w = window.innerWidth;
     this.h = window.innerHeight;
     this.canvas.width = Math.round(this.w * dpr);
@@ -6007,6 +6034,17 @@ class Game {
     try {
       const dt = Math.min((timestamp - this.lastTime) / 1000, 0.05);
       this.lastTime = timestamp;
+      // fps governor: 3s rolling window; step DPR down if the GPU can't hold 50fps
+      this._fpsAcc = (this._fpsAcc || 0) + dt;
+      this._fpsN = (this._fpsN || 0) + 1;
+      if (this._fpsAcc >= 3) {
+        const avgFps = this._fpsN / this._fpsAcc;
+        this._fpsAcc = 0; this._fpsN = 0;
+        if (avgFps < 50 && this.dprCap > 1.25) {
+          this.dprCap = this.dprCap > 1.5 ? 1.5 : 1.25;
+          this.resize();
+        }
+      }
       this.update(dt);
       this.render();
       this.updateUI();
