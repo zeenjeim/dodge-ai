@@ -3725,6 +3725,23 @@ class AIBrain {
 // render each color/radius/blur combo once, then blit forever.
 // ============================================================
 const _glowCache = new Map();
+// Full-screen phase tint, cached per color (drawn scaled to viewport)
+const _bgTintCache = new Map();
+function bgTint(color) {
+  let c = _bgTintCache.get(color);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = c.height = 512;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(256, 290, 60, 256, 256, 380);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 512, 512);
+    _bgTintCache.set(color, c);
+  }
+  return c;
+}
 function glowHalo(color, radius, blur) {
   const r = Math.ceil(radius), b = Math.ceil(blur);
   const key = color + '|' + r + '|' + b;
@@ -4786,6 +4803,14 @@ class SoundEngine {
   stopMusic() {
     this.musicPlaying = false;
     if (this._beatTimer) { clearTimeout(this._beatTimer); this._beatTimer = null; }
+  }
+
+  // 0→1 sawtooth eased against the music clock; visuals pulse on the beat
+  beatPulse() {
+    if (!this.musicPlaying || !this.ctx || this.muted) return 0;
+    const beats = this.ctx.currentTime * (this.musicBPM / 60);
+    const t = beats % 1;
+    return (1 - t) * (1 - t);
   }
 
   updateMusicIntensity(phase, threatLevel) {
@@ -9246,17 +9271,21 @@ class Game {
   startDeathParticles() {
     if (this.running) return;
     const ctx = this.ctx;
+    let deathFrames = 0;
     const deathAnim = () => {
       if (this.running) return;
+      deathFrames++;
+      // Slow-mo: the shatter lingers, then time catches back up
+      const sdt = deathFrames < 45 ? 0.005 + (deathFrames / 45) * 0.011 : 0.016;
       ctx.fillStyle = 'rgba(6,6,15,0.15)';
       ctx.fillRect(0, 0, this.w, this.h);
       for (let i = this.particles.length - 1; i >= 0; i--) {
-        this.particles[i].update(0.016);
+        this.particles[i].update(sdt);
         this.particles[i].draw(ctx);
         if (this.particles[i].life <= 0) this.particles.splice(i, 1);
       }
       for (let i = this.shockwaves.length - 1; i >= 0; i--) {
-        this.shockwaves[i].update(0.016);
+        this.shockwaves[i].update(sdt);
         this.shockwaves[i].draw(ctx);
         if (this.shockwaves[i].isDead()) this.shockwaves.splice(i, 1);
       }
@@ -9537,6 +9566,15 @@ class Game {
 
     ctx.fillStyle = '#06060f';
     ctx.fillRect(0, 0, w, h);
+
+    // Phase atmosphere: the arena breathes in the current phase color and
+    // pulses with the music beat as the threat level rises
+    const phaseCol = PHASE_DEFS[Math.min(this.phase, PHASE_DEFS.length - 1)].color;
+    const beat = soundEngine.beatPulse ? soundEngine.beatPulse() : 0;
+    const tintA = 0.05 + 0.10 * (this.threatLevel || 0) + 0.05 * beat * (0.3 + (this.threatLevel || 0));
+    ctx.globalAlpha = Math.min(0.2, tintA);
+    ctx.drawImage(bgTint(phaseCol), 0, 0, w, h);
+    ctx.globalAlpha = 1;
 
     // Apply screen shake
     ctx.save();
