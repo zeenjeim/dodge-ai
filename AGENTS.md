@@ -8,10 +8,9 @@ Game mechanics must stay identical. A seeded replay test in `tests/mechanics/` e
 - Canvas drawing (render/draw functions), colours, glow, particles, animation, screen effects.
 - CSS, HTML layout, HUD, menus, overlays, typography.
 - Web Audio sound design (SoundEngine).
-- Keep all JavaScript inline in index.html: the test serves only index.html and aborts every other request, so a
-  separate .js file would break it. Separate CSS files and images in the repo are fine (the game must still run
-  if they fail to load).
-- No external scripts or CDN libraries. Keep each new image under ~150 KB, prefer WebP, load non-critical ones lazily.
+- Game logic stays in index.html. Presentation code may live in local files next to it (arcade.js, arcade.css,
+  images): the test serves files from the project folder and aborts every other origin.
+- No new external scripts or CDN libraries. Keep each new image under ~150 KB, prefer WebP, load non-critical ones lazily.
 
 ## 3. Protected: do not change behaviour
 - AIBrain and its detectors: DirectionBiasDetector, SafeZoneDetector, DodgeSequenceDetector, PanicDetector.
