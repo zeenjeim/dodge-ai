@@ -1,0 +1,15 @@
+{
+  "name": "dodge-ai-mechanics-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Seeded headless replay that proves Dodge AI game mechanics are unchanged",
+  "scripts": {
+    "record": "mkdir -p out baseline && git show master:index.html > out/master.html && node replay.mjs --html out/master.html --out baseline/baseline.json",
+    "test": "node replay.mjs --html ../../index.html --out out/candidate.json && node compare.mjs baseline/baseline.json out/candidate.json",
+    "selftest": "node selftest.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}
