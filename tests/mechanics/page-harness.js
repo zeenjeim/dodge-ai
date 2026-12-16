@@ -1,6 +1,8 @@
 // Dodge AI mechanics harness: injected into the page with context.addInitScript
 // AFTER a first init script that sets window.__MECH_CFG = { seed, baseSeed,
-// scenario: { name, path }, maxGameTime }.
+// scenario: { name, path, phase?, pick? }, maxGameTime, spawnLog? }.
+// baseSeed seeds the harness's Math.random streams; seed is the game seed
+// (?seed=). They differ only under replay.mjs --mr-salt.
 //
 // It runs before index.html's own scripts and:
 //   1. replaces Math.random with per-caller seeded streams (keyed by the name of
@@ -8,9 +10,12 @@
 //      the streams used by gameplay code),
 //   2. drives the game frame by frame on Playwright's fake clock (rAF shim),
 //   3. steers the player with synthetic mousemove events along a path that is a
-//      function of game.gameTime only, picks the first upgrade card, dismisses
-//      evolution overlays and performs the return-to-dot move,
-//   4. records a rounded mechanics snapshot every 1s of gameTime.
+//      function of game.gameTime only, picks an upgrade card (policy 'first' or
+//      'evo'), dismisses evolution overlays and performs the return-to-dot move,
+//   4. records a rounded mechanics snapshot every 1s of gameTime, counted from
+//      the gameTime at start (t0 > 0 with ?phase=N),
+//   5. optionally (cfg.spawnLog) logs every new projectile/boss/power-up/dead
+//      zone, every game.rng() caller and every upgrade offer (result().probe).
 //
 // This file must never call Math.random itself.
 (function () {
@@ -71,29 +76,34 @@
     if (name === 'eval' || name.endsWith('<anonymous>')) name = '';
     const native = loc === '<anonymous>' || loc === 'native' || loc.startsWith('native ');
     const page = loc.startsWith(PAGE_ORIGIN);
-    return { name, native, page };
+    const lm = /:(\d+):\d+$/.exec(loc);
+    return { name, native, page, line: lm ? lm[1] : '?' };
   }
 
-  function callerKey() {
+  // Name of the function that called `cut` (default: Math.random). withLine
+  // appends the caller's source line (spawn probe only; never used for stream keys).
+  function callerKey(cut, withLine) {
     const prevLimit = Error.stackTraceLimit;
     Error.stackTraceLimit = 8;
-    Error.captureStackTrace(holder, seededRandom);
+    Error.captureStackTrace(holder, cut || seededRandom);
     const stack = String(holder.stack || '');
     Error.stackTraceLimit = prevLimit;
     const lines = stack.split('\n');
     let first = true;
+    let line0 = '?';
     for (const line of lines) {
       const f = parseFrame(line);
       if (!f) continue;
       if (first) {
         first = false;
-        if (f.name && !f.native) return f.name;
+        line0 = f.line;
+        if (f.name && !f.native) return withLine ? f.name + ':' + line0 : f.name;
         continue; // unnamed first frame: look for the nearest named page frame
       }
       if (f.native || !f.name || !f.page) continue;
-      return 'anon@' + f.name;
+      return withLine ? 'anon@' + f.name + ':' + line0 : 'anon@' + f.name;
     }
-    return 'anon';
+    return withLine ? 'anon:' + line0 : 'anon';
   }
 
   function seededRandom() {
@@ -215,6 +225,7 @@
   const state = {
     started: false,
     done: null,
+    t0: 0,
     nextSnap: 1.0,
     snapshots: [],
     upgradesPicked: [],
@@ -226,6 +237,51 @@
   function evoShown() {
     const el = document.getElementById('evolution-merge');
     return !!(el && el.classList.contains('show'));
+  }
+
+  // Card pick policy. 'first' (default): card 0. 'evo': steer toward an
+  // evolution (EVOLUTION_DEFS is a top-level const of the page, not on window):
+  // (1) an unowned card that completes a recipe whose other ingredients are owned,
+  // (2) an unowned card that is an ingredient of any recipe, (3) card 0.
+  function pickIndex(cards) {
+    if ((cfg.scenario.pick || 'first') !== 'evo') return 0;
+    const owned = id => !!(game.upgrades && game.upgrades[id]);
+    const defs = EVOLUTION_DEFS; // eslint-disable-line no-undef
+    let idx = cards.findIndex(c => !owned(c.id) && defs.some(d => d.ingredients.includes(c.id)
+      && d.ingredients.every(x => x === c.id || owned(x))));
+    if (idx < 0) idx = cards.findIndex(c => !owned(c.id) && defs.some(d => d.ingredients.includes(c.id)));
+    return idx < 0 ? 0 : idx;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. Opt-in probe (cfg.spawnLog): spawn log, game.rng() caller log, offers log
+  // ---------------------------------------------------------------------------
+  const PROBE_CAP = 20000;
+  const probe = cfg.spawnLog ? { spawns: [], rngCalls: [], offers: [] } : null;
+  const probeSeen = typeof WeakSet === 'function' ? new WeakSet() : null;
+  function probePush(arr, v) { if (arr.length < PROBE_CAP) arr.push(v); }
+  function probeScan() {
+    const t = r3(game.gameTime);
+    const scan = (arr, kind, typeOf, tagOf) => {
+      if (!Array.isArray(arr)) return;
+      for (const o of arr) {
+        if (!o || typeof o !== 'object' || probeSeen.has(o)) continue;
+        probeSeen.add(o);
+        probePush(probe.spawns, [t, kind, typeOf(o), tagOf(o)]);
+      }
+    };
+    scan(game.projectiles, 'p', p => p.type ?? null, p => (p._friendly ? 'f' : '') + (p.splitChildren ? 'c' : ''));
+    scan(game.bosses, 'b', b => b.bossType?.name ?? null, () => '');
+    scan(game.powerups, 'u', u => u.type ?? null, () => '');
+    scan(game.deadZones, 'd', () => 'dz', () => '');
+  }
+  function probeWrapRng() {
+    const orig = game.rng;
+    contract(typeof orig === 'function', 'game.rng is not a function after start()');
+    game.rng = function rngProbe() {
+      probePush(probe.rngCalls, [r3(game.gameTime), callerKey(rngProbe, true)]);
+      return orig();
+    };
   }
 
   function preFrame() {
@@ -247,9 +303,15 @@
     if (game.upgradeFrozen && game.upgradeFreezePhase === 'frozen' && Array.isArray(cards) && cards.length
         && cards !== state.lastPicked && !game._upgradeSelecting) {
       state.lastPicked = cards;
-      const id = cards[0].id;
+      if (probe) {
+        const maxed = Object.values(game.upgrades || {}).some(v => typeof v === 'number' && v >= 3);
+        probePush(probe.offers, { i: probe.offers.length, t: r3(game.gameTime), ids: cards.map(c => c.id), maxed });
+      }
+      const idx = pickIndex(cards);
+      const id = cards[idx].id;
       state.upgradesPicked.push(id);
-      const el = document.querySelector('#upgrade-cards .upgrade-card') || document.createElement('div');
+      const els = document.querySelectorAll('#upgrade-cards .upgrade-card');
+      const el = els[idx] || els[0] || document.createElement('div');
       game.selectUpgrade(id, el);
       return;
     }
@@ -272,6 +334,7 @@
   function postFrame() {
     if (state.done) return;
     diag.frames++;
+    if (probe) probeScan();
     while (game.gameTime >= state.nextSnap) {
       state.snapshots.push(snapshot());
       state.nextSnap += 1.0;
@@ -280,7 +343,7 @@
       finish(game._loopErrors > 10 ? 'loop-error' : 'death');
       return;
     }
-    if (game.gameTime >= maxGameTime) {
+    if (game.gameTime - state.t0 >= maxGameTime) {
       finish('timecap');
       game.running = false;
     }
@@ -304,6 +367,12 @@
     contract(typeof game.selectUpgrade === 'function', 'game.selectUpgrade() missing');
     const protoLoop = Object.getPrototypeOf(game).loop;
     contract(typeof protoLoop === 'function', 'Game.prototype.loop missing');
+    if (cfg.scenario.pick === 'evo') {
+      contract(typeof EVOLUTION_DEFS !== 'undefined' && Array.isArray(EVOLUTION_DEFS) // eslint-disable-line no-undef
+        && EVOLUTION_DEFS.every(d => d && typeof d.id === 'string' && Array.isArray(d.ingredients)), // eslint-disable-line no-undef
+        'top-level const EVOLUTION_DEFS [{id, ingredients}] missing (needed by pick=evo)');
+    }
+    if (probe) contract(probeSeen !== null, 'WeakSet missing');
 
     // Every frame is exactly 16ms of fake time (62.5 fps; the fps governor stays idle).
     window.requestAnimationFrame = cb => window.setTimeout(() => cb(performance.now()), 16);
@@ -318,9 +387,16 @@
     state.started = true;
     resetStreams();
     game.start();
+    state.t0 = game.gameTime;
+    state.nextSnap = Math.floor(state.t0) + 1;
     contract(game.runSeed === cfg.seed, `game.runSeed is ${game.runSeed}, expected ${cfg.seed}`);
     contract(game.running === true, 'game.running is not true after start()');
-    return { seed: game.runSeed, w: game.w, h: game.h };
+    if (cfg.scenario.phase) {
+      contract(game.phase === cfg.scenario.phase - 1,
+        `?phase= debug param ignored: game.phase is ${game.phase}, expected ${cfg.scenario.phase - 1}`);
+    }
+    if (probe) probeWrapRng();
+    return { seed: game.runSeed, w: game.w, h: game.h, t0: state.t0 };
   }
 
   function harnessError(e) {
@@ -339,7 +415,7 @@
 
   function result() {
     const g = game;
-    return {
+    const out = {
       snapshots: state.snapshots,
       end: {
         reason: state.done ? state.done.reason : null,
@@ -357,6 +433,8 @@
         randomCalls: roundDeep(diag.randomCalls),
       },
     };
+    if (probe) out.probe = { spawns: probe.spawns, rngCalls: probe.rngCalls, offers: probe.offers };
+    return out;
   }
 
   // Force-stop (used by replay.mjs for the stuck guard / hard cap).

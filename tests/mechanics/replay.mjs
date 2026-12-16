@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 // Seeded headless replay of Dodge AI.
 // Usage: node replay.mjs --html <path> [--root dir] [--out file] [--max-time 120] [--serial] [--only name,name]
+//                        [--mr-salt n] [--spawn-log] [--path lissajous|circle|idle-dash]
 // Serves the given HTML plus same-origin files from --root (default: the HTML file's folder); other origins are aborted,
 // runs each scenario on Playwright's fake clock and writes a JSON of mechanics
 // snapshots that compare.mjs diffs against the baseline.
+// --mr-salt n reseeds the harness's Math.random streams (baseSeed = seed ^ n) without changing the game seed;
+// --spawn-log adds a per-scenario `probe` (spawn, game.rng caller and offer logs; compare.mjs ignores it);
+// --path overrides the mouse path of every selected scenario.
 import { chromium } from 'playwright';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -28,16 +32,25 @@ export const SCENARIOS = [
   { name: 's1-circle', seed: 1337, path: 'circle' },
   { name: 's2-idle-dash', seed: 424242, path: 'idle-dash' },
   { name: 's2-lissajous', seed: 424242, path: 'lissajous' },
+  // Late game via the ?phase=N debug param (gameTime starts at the phase start + 1).
+  { name: 's3-p5-hunting', seed: 1337, phase: 5, path: 'circle' },
+  { name: 's4-p9-swarm', seed: 424242, phase: 9, path: 'lissajous' },
+  // Card pick policy 'evo' steers toward an evolution recipe.
+  { name: 's5-evo', seed: 1337, path: 'circle', pick: 'evo' },
 ];
+const PATHS = ['lissajous', 'circle', 'idle-dash'];
+const USAGE = 'usage: node replay.mjs --html <path> [--root dir] [--out file] [--max-time 120] [--serial] [--only name,name]\n'
+  + '                        [--mr-salt n] [--spawn-log] [--path lissajous|circle|idle-dash]';
 
 function usage(msg) {
   if (msg) console.error('error: ' + msg);
-  console.error('usage: node replay.mjs --html <path> [--root dir] [--out file] [--max-time 120] [--serial] [--only name,name]');
+  console.error(USAGE);
   process.exit(2);
 }
 
 function parseArgs(argv) {
-  const a = { html: null, root: null, out: resolve(HERE, 'out/replay.json'), maxTime: 120, serial: false, only: null };
+  const a = { html: null, root: null, out: resolve(HERE, 'out/replay.json'), maxTime: 120, serial: false, only: null,
+    mrSalt: 0, spawnLog: false, path: null };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--html') a.html = argv[++i];
@@ -46,6 +59,16 @@ function parseArgs(argv) {
     else if (k === '--max-time') a.maxTime = Number(argv[++i]);
     else if (k === '--serial') a.serial = true;
     else if (k === '--only') a.only = String(argv[++i] || '').split(',').filter(Boolean);
+    else if (k === '--mr-salt') {
+      const v = argv[++i];
+      if (!/^\d+$/.test(String(v)) || Number(v) > 0xffffffff) usage('--mr-salt must be an integer 0..4294967295');
+      a.mrSalt = Number(v);
+    }
+    else if (k === '--spawn-log') a.spawnLog = true;
+    else if (k === '--path') {
+      a.path = argv[++i];
+      if (!PATHS.includes(a.path)) usage(`--path must be one of ${PATHS.join(', ')}`);
+    }
     else usage('unknown argument ' + k);
   }
   if (!a.html) usage('--html is required');
@@ -58,10 +81,11 @@ function parseArgs(argv) {
   return a;
 }
 
-async function runScenario(browser, html, sc, maxTime) {
+async function runScenario(browser, html, sc, opts) {
+  const { maxTime, mrSalt, spawnLog } = opts;
   const wall0 = Date.now();
   // https so the page is a secure context (index.html calls crypto.randomUUID()).
-  const PAGE_URL = `https://dodge.test/index.html?seed=${sc.seed}`;
+  const PAGE_URL = `https://dodge.test/index.html?seed=${sc.seed}` + (sc.phase ? `&phase=${sc.phase}` : '');
   const context = await browser.newContext({
     viewport: { width: 1280, height: 720 },
     deviceScaleFactor: 1,
@@ -84,7 +108,12 @@ async function runScenario(browser, html, sc, maxTime) {
       return r.abort();
     });
     await context.routeWebSocket(/.*/, ws => ws.close());
-    const cfg = { seed: sc.seed, baseSeed: sc.seed, scenario: { name: sc.name, path: sc.path }, maxGameTime: maxTime };
+    const scenario = { name: sc.name, path: sc.path };
+    if (sc.phase) scenario.phase = sc.phase;
+    if (sc.pick) scenario.pick = sc.pick;
+    // baseSeed seeds the harness's Math.random streams; the game seed (?seed=) stays sc.seed.
+    const cfg = { seed: sc.seed, baseSeed: (sc.seed ^ mrSalt) >>> 0, scenario, maxGameTime: maxTime };
+    if (spawnLog) cfg.spawnLog = true;
     await context.addInitScript({ content: `window.__MECH_CFG = ${JSON.stringify(cfg)};` });
     await context.addInitScript({ path: HARNESS });
 
@@ -130,13 +159,14 @@ async function runScenario(browser, html, sc, maxTime) {
       }
     }
     const res = await page.evaluate(() => window.__mech.result());
-    return {
-      seed: sc.seed,
-      path: sc.path,
-      snapshots: res.snapshots,
-      end: { ...res.end, errors },
-      diag: { ...res.diag, wallMs: Date.now() - wall0 },
-    };
+    const out = { seed: sc.seed, path: sc.path };
+    if (sc.phase) out.phase = sc.phase;
+    if (sc.pick) out.pick = sc.pick;
+    out.snapshots = res.snapshots;
+    out.end = { ...res.end, errors };
+    out.diag = { ...res.diag, wallMs: Date.now() - wall0 };
+    if (spawnLog) out.probe = res.probe || null;
+    return out;
   } finally {
     await context.close().catch(() => {});
   }
@@ -155,12 +185,14 @@ async function main() {
   const t0 = Date.now();
   const browser = await chromium.launch();
   const scenarios = {};
-  const list = args.only ? SCENARIOS.filter(s => args.only.includes(s.name)) : SCENARIOS;
+  let list = args.only ? SCENARIOS.filter(s => args.only.includes(s.name)) : SCENARIOS;
+  if (args.path) list = list.map(s => ({ ...s, path: args.path }));
+  const opts = { maxTime: args.maxTime, mrSalt: args.mrSalt, spawnLog: args.spawnLog };
   try {
     if (args.serial) {
-      for (const sc of list) scenarios[sc.name] = await runScenario(browser, html, sc, args.maxTime);
+      for (const sc of list) scenarios[sc.name] = await runScenario(browser, html, sc, opts);
     } else {
-      const results = await Promise.all(list.map(sc => runScenario(browser, html, sc, args.maxTime)));
+      const results = await Promise.all(list.map(sc => runScenario(browser, html, sc, opts)));
       list.forEach((sc, i) => { scenarios[sc.name] = results[i]; });
     }
   } finally {
@@ -168,7 +200,8 @@ async function main() {
   }
   const totalWallMs = Date.now() - t0;
   const out = {
-    meta: { html: args.html, sha256, playwright: PLAYWRIGHT_VERSION, generatedAt: new Date().toISOString(), totalWallMs },
+    meta: { html: args.html, sha256, playwright: PLAYWRIGHT_VERSION, generatedAt: new Date().toISOString(), totalWallMs,
+      mrSalt: args.mrSalt },
     scenarios,
   };
   mkdirSync(dirname(resolve(args.out)), { recursive: true });
@@ -177,7 +210,7 @@ async function main() {
   let contractBroken = false;
   for (const [name, s] of Object.entries(scenarios)) {
     const e = s.end;
-    console.log(`${name.padEnd(14)} end=${String(e.reason).padEnd(10)} t=${String(e.deathTime).padEnd(8)} `
+    console.log(`${name.padEnd(16)} end=${String(e.reason).padEnd(10)} t=${String(e.deathTime).padEnd(8)} `
       + `snapshots=${String(s.snapshots.length).padEnd(4)} upgrades=${e.upgradesPicked.length} `
       + `evolutions=${e.evolutions} errors=${e.errors.length} wall=${(s.diag.wallMs / 1000).toFixed(1)}s`);
     if (e.reason === 'harness-error') {
@@ -185,7 +218,7 @@ async function main() {
       console.error(`  ${name}: ${e.message}`);
     }
   }
-  console.log(`total wall ${(totalWallMs / 1000).toFixed(1)}s -> ${args.out}`);
+  console.log(`total wall ${(totalWallMs / 1000).toFixed(1)}s mr-salt=${args.mrSalt} -> ${args.out}`);
   if (contractBroken) process.exit(1);
 }
 

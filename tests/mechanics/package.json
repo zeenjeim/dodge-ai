@@ -5,8 +5,10 @@
   "type": "module",
   "description": "Seeded headless replay that proves Dodge AI game mechanics are unchanged",
   "scripts": {
-    "record": "mkdir -p out baseline && git show master:index.html > out/master.html && node replay.mjs --html out/master.html --out baseline/baseline.json",
+    "record": "mkdir -p out baseline && git show HEAD:index.html > out/head.html && node replay.mjs --html out/head.html --root ../.. --out baseline/baseline.json",
     "test": "node replay.mjs --html ../../index.html --out out/candidate.json && node compare.mjs baseline/baseline.json out/candidate.json",
+    "seedcheck": "node replay.mjs --html ../../index.html --mr-salt 0 --out out/salt0.json && node replay.mjs --html ../../index.html --mr-salt 1 --out out/salt1.json && node replay.mjs --html ../../index.html --mr-salt 2 --out out/salt2.json && node compare.mjs out/salt0.json out/salt1.json && node compare.mjs out/salt0.json out/salt2.json",
+    "spawncheck": "node replay.mjs --html ../../index.html --spawn-log --out out/spawnA.json && node replay.mjs --html ../../index.html --spawn-log --path idle-dash --out out/spawnB.json && node spawncmp.mjs out/spawnA.json out/spawnB.json",
     "selftest": "node selftest.mjs"
   },
   "devDependencies": {
