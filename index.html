@@ -122,103 +122,7 @@
     }
     canvas.active { pointer-events: auto; }
 
-    /* --- HUD --- */
-    #hud {
-      position: fixed;
-      top: max(16px, calc(8px + var(--sa-top)));
-      left: max(16px, calc(8px + var(--sa-left)));
-      z-index: 10;
-      pointer-events: none;
-    }
-
-    #hud-time {
-      font-size: 32px;
-      font-weight: bold;
-      color: #00f0ff;
-      text-shadow: 0 0 20px rgba(0,240,255,0.5);
-      letter-spacing: 2px;
-    }
-
-    #hud-phase {
-      font-size: 13px;
-      color: #8b5cf6;
-      margin-top: 4px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    #hud-dodged {
-      font-size: 18px;
-      font-weight: bold;
-      color: #facc15;
-      margin-top: 4px;
-      text-shadow: 0 0 10px rgba(250,204,21,0.3);
-      transition: transform 0.15s ease-out, text-shadow 0.15s ease-out;
-    }
-    #hud-dodged.pop {
-      transform: scale(1.3);
-      text-shadow: 0 0 20px rgba(250,204,21,0.7);
-    }
-
-    /* --- Power-up HUD --- */
-    #hud-powerups {
-      position: fixed;
-      bottom: max(16px, calc(8px + var(--sa-bottom)));
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 8px;
-      z-index: 10;
-      pointer-events: none;
-    }
-
-    .powerup-indicator {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .powerup-indicator.active { display: flex; }
-
-    .powerup-indicator .pu-bar {
-      width: 40px; height: 4px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .powerup-indicator .pu-bar-fill {
-      height: 100%;
-      border-radius: 2px;
-      transition: width 0.1s linear;
-    }
-
-    #pu-slowmo { background: rgba(59,130,246,0.2); color: #3b82f6; border: 1px solid rgba(59,130,246,0.3); }
-    #pu-slowmo .pu-bar-fill { background: #3b82f6; }
-    #pu-shrink { background: rgba(236,72,153,0.2); color: #ec4899; border: 1px solid rgba(236,72,153,0.3); }
-    #pu-shrink .pu-bar-fill { background: #ec4899; }
-    #pu-magnet { background: rgba(249,115,22,0.2); color: #f97316; border: 1px solid rgba(249,115,22,0.3); }
-    #pu-magnet .pu-bar-fill { background: #f97316; }
-    #pu-vortex { background: rgba(168,85,247,0.2); color: #a855f7; border: 1px solid rgba(168,85,247,0.3); }
-    #pu-vortex .pu-bar-fill { background: #a855f7; }
-
-    /* --- Upgrade Bar (Dota-style ability icons) --- */
-    #upgrade-bar {
-      position: fixed;
-      bottom: max(52px, calc(44px + var(--sa-bottom)));
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      z-index: 10;
-      pointer-events: none;
-    }
+    /* Upgrade cooldowns */
     .ub-slot {
       position: relative;
       width: 36px; height: 36px;
@@ -274,7 +178,6 @@
     }
 
     @media (max-width: 600px) {
-      #upgrade-bar { bottom: max(44px, calc(36px + var(--sa-bottom))); gap: 4px; }
       .ub-slot { width: 28px; height: 28px; font-size: 14px; border-radius: 4px; }
       .ub-lvl { font-size: 7px; line-height: 10px; }
       .ub-cd-text { font-size: 9px; }
@@ -852,93 +755,7 @@
     }
     #reroll-btn.hidden { display: none; }
 
-    /* --- Start Screen --- */
-    /* --- Neon Protocol: Start Screen --- */
-    #start-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: var(--np-bg);
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-
-    #start-screen::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.15) 50%);
-      background-size: 100% 2px;
-      pointer-events: none;
-      opacity: 0.3;
-    }
-
-    #start-screen .np-glow {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 800px; height: 800px;
-      background: radial-gradient(circle, rgba(117,0,158,0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    #start-screen.hidden { display: none; }
-
-    #start-screen h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 72px;
-      font-weight: 700;
-      color: var(--np-cyan);
-      letter-spacing: -2px;
-      text-shadow: 2px 0 var(--np-purple), -2px 0 var(--np-cyan);
-      position: relative;
-    }
-
-    #start-screen h1 span { color: var(--np-cyan); }
-
-    #start-screen .start-hint {
-      font-family: 'JetBrains Mono', 'Courier New', monospace;
-      color: var(--np-purple);
-      font-size: 12px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      opacity: 0.8;
-      margin-top: 8px;
-    }
-
-    #start-screen .best-time {
-      color: var(--np-purple);
-      font-size: 13px;
-      margin-top: 20px;
-      min-height: 18px;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .menu-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 32px;
-      align-items: center;
-      width: 100%;
-      max-width: 380px;
-    }
-
-    .menu-secondary {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: 100%;
-    }
-
+    /* Multiplayer buttons */
     .menu-btn {
       width: 100%;
       padding: 14px 24px;
@@ -1101,43 +918,6 @@
       background: rgba(255,51,85,0.1);
     }
 
-    /* --- Heat Bar --- */
-    #heat-bar-container {
-      position: fixed;
-      top: max(60px, calc(52px + var(--sa-top)));
-      left: max(16px, calc(8px + var(--sa-left)));
-      z-index: 10;
-      pointer-events: none;
-      width: 120px;
-    }
-    #heat-label {
-      font-size: 9px;
-      color: #666;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    #heat-bar {
-      width: 100%;
-      height: 4px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 2px;
-      margin-top: 2px;
-      overflow: hidden;
-    }
-    #heat-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 2px;
-      transition: width 0.1s linear, background 0.3s;
-    }
-    #heat-tier {
-      font-size: 10px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-top: 2px;
-      min-height: 14px;
-    }
-
     .player-rank {
       font-size: 12px;
       letter-spacing: 2px;
@@ -1212,28 +992,6 @@
       left: 0;
       color: var(--np-cyan);
       opacity: 0.5;
-    }
-
-    /* --- Mobile Banner --- */
-    .mobile-banner {
-      display: none;
-      max-width: 340px;
-      width: 100%;
-      padding: 8px 12px;
-      margin: 4px 0 14px;
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      background: rgba(251, 191, 36, 0.06);
-      text-align: center;
-    }
-    .mobile-banner-text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: #fbbf24;
-      letter-spacing: 0.05em;
-      line-height: 1.5;
-    }
-    @media (max-width: 768px), (pointer: coarse) {
-      .mobile-banner { display: block; }
     }
 
     /* --- Rotate device prompt (portrait phones only) --- */
@@ -1680,8 +1438,6 @@
       #brain-panel h3 { font-size: 9px; }
       .brain-row { font-size: 10px; }
       #brain-bias { width: 54px; height: 54px; }
-      #hud { top: max(8px, calc(4px + var(--sa-top))); left: max(8px, calc(4px + var(--sa-left))); }
-      #hud-time { font-size: 24px; }
       #phase-announce .phase-name { font-size: 28px; }
       #game-controls { right: max(170px, calc(160px + var(--sa-right))); }
       .ctrl-btn { width: 28px; height: 28px; font-size: 14px; }
@@ -1689,7 +1445,6 @@
       #game-controls.vol-open #vol-slider-wrap { width: 56px; }
       #vol-slider { width: 48px; }
       #pause-overlay .pause-title { font-size: 32px; }
-      #heat-bar-container { top: max(50px, calc(42px + var(--sa-top))); width: 90px; }
     }
 
     /* --- SEO Content (below fold) --- */
@@ -1774,20 +1529,6 @@
        MULTIPLAYER UI
        ============================================================ */
 
-    /* Multiplayer button on start screen */
-    .menu-btn.multiplayer {
-      width: 100%;
-      padding: 14px 24px;
-      border-color: var(--np-outline);
-      color: var(--np-text-dim);
-      font-size: 14px;
-      letter-spacing: 0.15em;
-      animation: none;
-    }
-    .menu-btn.multiplayer:hover {
-      background: var(--np-surface-highest);
-      color: #fff;
-    }
     @keyframes mp-pulse {
       0%, 100% { box-shadow: 0 0 15px rgba(255, 51, 85, 0.15); }
       50% { box-shadow: 0 0 30px rgba(255, 51, 85, 0.35), 0 0 60px rgba(255, 51, 85, 0.1); }
@@ -2202,32 +1943,482 @@
       50% { opacity: 0.3; }
     }
   </style>
+  <style>
+:root {
+  --np-cyan: #48efff;
+  --np-text-dim: #b2c3da;
+  --np-outline: #314259;
+  --np-surface-low: #0b1422;
+  --np-surface: #101e2e;
+  --np-bg: #040912;
+  --display: 'Space Grotesk', Arial, sans-serif;
+}
+#start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: #02060e;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-family: var(--display);
+  color: #f4faff;
+  --edge: max(4vw, var(--sa-left), var(--sa-right));
+  --rail: clamp(12px, 4vh, 58px);
+}
+#start-screen.hidden { display:none }
+.hunter {
+  position:absolute;
+  inset:-2%;
+  background: url(hunter.webp) center / 100% 100% no-repeat;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.flare {
+  position: absolute;
+  left: 71%; top: 39%;
+  translate:-50% -50%;
+  width: 32%; height: 20%;
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse,#ff745d, #ff160730 33%,transparent 67%);
+  animation: breathe 3.5s ease-in-out infinite;
+}
+.embers { position:absolute; inset:0; overflow:hidden; pointer-events:none }
+.embers i { position:absolute; background:currentColor; box-shadow:0 0 7px currentColor; animation: spark linear infinite }
+@keyframes spark {
+  from { transform:translate(0,5vh) rotate(55deg); opacity:0 }
+  40% { opacity:.9 }
+  to { transform:translate(5vw,-11vh) rotate(55deg); opacity:0 }
+}
+@keyframes drift { to { transform:scale(1.025) translateY(-.8%) } }
+@keyframes breathe { 0%,100% { opacity:.15; scale:.65 } 50% { opacity:.65 } }
+#start-screen button {
+  cursor:pointer;
+  color:inherit;
+  text-transform:uppercase;
+  font:inherit;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:.7em;
+  border:0;
+  background:none;
+  letter-spacing:.08em;
+  transition: color .18s, transform .18s, filter .18s;
+}
+#start-screen button:hover, #start-screen button:focus-visible { color:var(--np-cyan) }
+#start-screen button:active { scale:.98 }
+#start-screen button svg, .record svg, #mute-btn svg {
+  height:1.5em; width:1.5em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round;
+}
+.rail {
+  position:absolute;
+  left:var(--edge); right:var(--edge);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:clamp(11px,.92vw,16px);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+header.rail { top:var(--rail) }
+footer.rail { bottom:var(--rail); color:#99acc3; font-size:clamp(10px,.8vw,14px) }
+footer b { font: bold 1.08em monospace; color:var(--np-cyan); text-transform:none; margin-right:.6em }
+.profile,.settings,.record { display:flex; align-items:center; gap:.8em; font-weight:700 }
+.badge { width:2.25em; color:var(--np-cyan); filter:drop-shadow(0 0 8px #00eeff66) }
+.record { border-left:1px solid #475262; padding-left:1.5em; margin-left:.7em; color:#b2c3d7 }
+.record svg { color:#ffcf66 }
+.record b { color:white; text-transform:none }
+#start-screen .settings button { padding:0 1em; height:3em; background:#040c19cf; border:1px solid #afdaff42; border-radius:5px }
+#start-screen #menu-sound { width:3em; padding:0; justify-content:center }
+#btn-toggle-brain i { width:2.3em; background:#415167; border-radius:1em; padding:3px }
+#btn-toggle-brain i::before { content:''; display:block; width:.82em; height:.82em; border-radius:50%; background:white; transition:transform .2s }
+#btn-toggle-brain[aria-pressed=true] i { background:var(--np-cyan) }
+#btn-toggle-brain[aria-pressed=true] i::before { background:#042032; transform:translateX(calc(1.48em - 6px)) }
+.silent,[aria-pressed=false] .waves { display:none }
+[aria-pressed=false] .silent { display:block }
+.hangar {
+  position:relative;
+  margin-left:max(8vw,var(--edge));
+  width:min(42vw,72vh);
+  font-size:clamp(14px,min(1.4vw,2.45vh),28px);
+  animation:arrival .55s ease-out;
+}
+@keyframes arrival { from { opacity:0; transform:translateX(-18px) } }
+.hangar svg { display:block; width:100% }
+.hangar h1 { filter:drop-shadow(0 4px 18px #26caff30) }
+.motto { margin:.8em 0 2.1em; color:#bfd1e7; letter-spacing:.045em }
+#welcome-back,#challenge-banner { margin:-1.6em 0 1.6em; font: bold .61em/1.5 monospace; color:#ff8191; max-width:80% }
+#challenge-banner { color:var(--np-cyan); margin-top:0 }
+.modes,.utilities { width:76%; display:flex }
+.modes { flex-direction:column; gap:.6em }
+#start-screen .modes button {
+  position:relative;
+  padding:0 1.35em;
+  gap:1.15em;
+  height:3.65em;
+  background:linear-gradient(100deg,#17283be8,#0c1424e0);
+  border:1px solid #91cfff46;
+  border-radius:5px;
+  text-align:left;
+  font-size:.92em;
+  letter-spacing:.06em;
+}
+#start-screen .modes button:hover,#start-screen .modes button:focus-visible { transform:translateX(6px); border-color:#62eeff; filter:brightness(1.14) }
+#start-screen .modes svg { color:var(--np-cyan); width:1.32em; height:1.32em }
+#start-screen #btn-start {
+  height:3em;
+  gap:.78em;
+  font-size:1.32em;
+  font-style:italic;
+  font-weight:900;
+  padding:0 .95em;
+  background:linear-gradient(105deg,#70ffff,#13def8);
+  color:#021824;
+  box-shadow:0 0 32px #00eaff26, inset 0 1px #ffffff96;
+}
+#start-screen #btn-start svg { color:inherit; width:.98em; height:.98em }
+#start-screen #btn-start .speed { margin-left:auto; stroke:none; width:2em; fill:currentColor; opacity:.65 }
+.speed path { animation:race 2s ease-in-out infinite }
+.speed path:nth-child(2) { animation-delay:.16s }
+.speed path:last-child { animation-delay:.32s }
+@keyframes race { 0%,60%,100% { opacity:.23 } 30% { opacity:1 } }
+#daily-sub { display:block; font:500 .67em var(--display); color:#aabed7; margin-top:.3em; letter-spacing:.035em; text-transform:none }
+#btn-multiplayer small { font:700 .67em monospace; letter-spacing:.1em; color:#c8b3ff; border:1px solid #b490ff77; background:#a47bff1c; padding:.22em .55em; border-radius:3px; margin-left:auto }
+.utilities { justify-content:space-between; margin-top:1.4em; color:#cedaea }
+#start-screen .utilities button { font-size:.63em; padding:.8em 0; letter-spacing:.045em; gap:.5em }
+.utilities svg { color:#91abc8 }
+
+@media (max-aspect-ratio: 4/3) {
+  .hunter { background-size:cover; background-position:62% center }
+  .hangar { width:48vw; margin-left:6vw }
+  .modes,.utilities { width:88% }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hunter { inset:0 0 auto; height:56%; background-position:90% center; mask-image:linear-gradient(black 56%, transparent) }
+  .hangar { margin:16vh auto 0; width:min(78vw,55vh); font-size:min(3.1vw,2.2vh) }
+  .modes,.utilities { width:100% }
+  .flare { display:none }
+}
+@media (max-height:540px) {
+  #start-screen { --rail:2vh }
+  .hangar { font-size:clamp(11px,3vh,16px); width:min(44vw,94vh); margin-left:6vw }
+  .modes,.utilities { width:93% }
+  .motto { margin:.4em 0 .95em }
+  .utilities { margin-top:.3em }
+  #start-screen .modes button { height:3.1em }
+  #start-screen #btn-start { height:2.45em }
+  #welcome-back { display:none!important }
+  #challenge-banner { margin-bottom:.5em }
+  #start-screen .utilities button { font-size:.76em }
+  footer.rail { left:auto; gap:2em }
+}
+@media (prefers-reduced-motion:reduce) {
+  #start-screen * { animation:none!important; transition:none!important }
+  .embers { display:none }
+}
+
+/* Keep rail text legible over the comet and the flame streaks. */
+#start-screen::before {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(#01040a70,transparent 15%,transparent 83%,#010611d9);
+  z-index:1; pointer-events:none;
+}
+.rail,.hangar { z-index:2 }
+footer.rail { color:#c1d4e9 }
+.utilities button { text-shadow:0 1px 4px #000 }
+#game:not(.active) ~ #game-controls { display:none }
+#game-controls { right:max(12px, var(--sa-right)); z-index:48 }
+body:has(#brain-panel.visible) #game-controls { right:max(230px,calc(220px + var(--sa-right))) }
+.ctrl-btn { border-radius:5px; background:#07121f99; color:#bfcee2 }
+#mute-btn svg { width:18px }
+#hud, #brain-panel, #phase-announce, #boss-announce, #pause-overlay, #upgrade-overlay, #mp-lobby { font-family:var(--display) }
+#brain-panel { background:#07101dc4; border:1px solid #6999c555; border-radius:5px }
+#brain-panel h3 { color:var(--np-cyan) }
+#phase-announce { top:29%; width:min(95%,600px) }
+#phase-announce .phase-num { color:#afd6e9; font-weight:bold }
+#phase-announce .phase-name, #boss-announce .boss-title, .upgrade-title, #pause-overlay .pause-title {
+  font-style:italic; font-weight:900; letter-spacing:.045em; text-shadow:0 2px 13px #010309;
+}
+#phase-announce .phase-name { font-size:clamp(26px,5vh,68px) }
+#phase-announce .phase-desc { color:#c1d5e8; font-size:clamp(12px,1.7vh,18px) }
+#phase-announce.show .phase-name, #boss-announce.show .boss-title { animation:lock .46s ease-out }
+@keyframes lock { from { opacity:0; letter-spacing:.35em; transform:scale(1.13) } }
+#pause-overlay, .modal-overlay { background:#010611bf; backdrop-filter:blur(9px) }
+#pause-overlay .pause-title, .upgrade-title { color:white }
+#pause-overlay .pause-resume, #mp-lobby .primary { background:var(--np-cyan); color:#041427; border:0; border-radius:4px; text-shadow:none }
+#upgrade-overlay { background:#03081175 }
+#upgrade-overlay:not(.show) { visibility:hidden }
+#upgrade-timer { color:var(--np-cyan) }
+.upgrade-card {
+  background:linear-gradient(165deg,color-mix(in srgb,var(--rarity-color) 16%,#081320),#07121fee 72%);
+  border-radius:6px; border-width:1px; border-top-width:4px;
+  padding-top:32px; transition:translate .18s, box-shadow .18s;
+}
+.upgrade-card:hover { translate:0 -5px; box-shadow:0 6px 28px color-mix(in srgb,var(--rarity-color) 25%,transparent) }
+.upgrade-card .card-name { letter-spacing:.05em }
+.upgrade-card .card-desc { color:#d0deed }
+.upgrade-card .card-rarity { opacity:.92 }
+.modal-content { background:linear-gradient(135deg,#112239,#060e19); border-radius:7px; border-top:2px solid var(--np-cyan); box-shadow:0 25px 90px #0009; animation:arrival .24s ease-out }
+.modal-content h2 { font-size:21px; font-style:italic; letter-spacing:.045em; padding-right:20px }
+.modal-content li { font-size:14px }
+.modal-content li::before { color:var(--np-cyan) }
+#gameover-screen,#mp-lobby {
+  background:linear-gradient(90deg,#030710ea,#050d1ae8 55%,#070b16be),url(hunter.webp) center/cover;
+}
+#gameover-screen .go-title { color:#ff6884; letter-spacing:.17em; text-align:center }
+#gameover-screen .go-time { font-size:clamp(56px,10vh,108px); font-weight:900; font-style:italic; text-shadow:0 0 32px #00daff42 }
+#gameover-screen.show .go-time { animation:arrival .4s ease-out }
+.go-stats,.go-btn,.menu-btn { border-radius:5px }
+.go-stats,.go-btn:not(.retry-primary) { background:#081322c9 }
+#btn-retry { order:-1 }
+#mp-lobby h2 { color:white; text-shadow:none; font-style:italic }
+@media (max-width:768px),(pointer:coarse) {
+  body:has(#brain-panel.visible) #game-controls { right:max(12px,var(--sa-right)) }
+}
+@media (max-height:540px) {
+  #upgrade-overlay,#mp-lobby { overflow:auto; justify-content:safe center; padding:8px }
+  .upgrade-title { font-size:16px }
+  #upgrade-timer { margin-bottom:6px; font-size:18px }
+  #upgrade-cards { gap:6px }
+  .upgrade-card { width:min(30vw,200px); padding:16px 9px 10px }
+  .upgrade-card .card-icon { font-size:28px }
+  .upgrade-card .card-desc { font-size:11px }
+  .upgrade-card .card-name { font-size:14px }
+  #gameover-screen { padding:14px }
+  .go-stats,.go-buttons { margin-top:10px }
+  .go-stats { padding:8px 20px }
+  .go-btn,.go-btn.retry-primary { font-size:12px; padding:12px 16px }
+  #phase-announce { top:27% }
+}
+.lb-empty,.lb-loading,.lb-title,#pause-overlay > div:last-child { color:#9db2cb!important }
+#mp-btn-back { max-width:220px }
+#game-controls:has(#vol-slider:focus-visible) #vol-slider-wrap { width:70px }
+@media (max-aspect-ratio: 4/3) {
+  .profile { text-shadow:0 1px 6px #000 }
+  .hunter { background-position:65% center }
+}
+@media (max-aspect-ratio:1/1) {
+  .hunter { background-position:90% center }
+}
+@media (max-width:650px) {
+  .rail { font-size:10px }
+  .record { margin:0; padding-left:.6em }
+  .profile,.record { gap:.45em }
+}
+@media (prefers-reduced-motion:reduce) {
+  #phase-announce.show .phase-name, #boss-announce.show .boss-title, .modal-content,
+  #gameover-screen.show .go-time { animation:none }
+}
+body:has(#upgrade-overlay.show) :is(#phase-announce,#boss-announce) { visibility:hidden }
+#mp-join-input::placeholder,#mp-btn-back { color:var(--np-text-dim) }
+#mp-lobby .mp-lobby-actions { margin-top:0 }
+@media (max-height:540px) {
+  #mp-lobby { gap:8px }
+}
+
+/* Flight instruments */
+:root {
+  --hud-inset: clamp(12px, 1.8vw, 32px);
+  --hud-top: max(var(--hud-inset), calc(6px + var(--sa-top)));
+  --glass: linear-gradient(120deg, #081426ed, #040c19c9);
+}
+#game:not(.active) ~ :is(#hud,#mission,#loadout,#brain-panel) { display:none }
+#hud, #mission, #loadout {
+  position:fixed; z-index:10; pointer-events:none; user-select:none;
+  font:700 12px var(--display); font-variant-numeric:tabular-nums;
+  color:#eefaff; text-transform:uppercase; letter-spacing:.09em;
+  transition:opacity .16s;
+}
+#hud {
+  top:var(--hud-top); left:max(var(--hud-inset),calc(8px + var(--sa-left)));
+  padding:11px 16px 12px; min-width:194px;
+  background:var(--glass); border:1px solid #87c4ea35; border-radius:8px;
+  box-shadow:inset 2px 0 #56efff,0 6px 24px #0003;
+}
+.flight-score { display:flex; align-items:center; justify-content:space-between; gap:16px }
+#hud-time { font-size:clamp(27px,2.35vw,40px); font-style:italic; line-height:1; letter-spacing:-.04em }
+#hud-time::after,.pu-time::after { content:'s'; text-transform:none; margin-left:2px; font-size:.64em; color:var(--np-cyan) }
+#hud-dodged { display:grid; justify-items:center; border-left:1px solid #b1d9ff40; padding-left:14px }
+#dodge-value { font-size:18px; line-height:1; font-style:italic; transition:transform .14s, color .14s }
+#hud-dodged.pop #dodge-value { transform:scale(1.18); color:#69faff }
+#hud-dodged small,#heat-label,#heat-tier { font:700 9px var(--display); letter-spacing:.13em; color:#b5c8df }
+#hud-dodged small { margin-top:3px }
+.heat-row { display:flex; align-items:center; gap:7px; margin-top:10px }
+#heat-tier:empty { display:none }
+#heat-bar { height:5px; flex:1; min-width:44px; background:#8daecc38; transform:skewX(-18deg); mask:repeating-linear-gradient(90deg,#000 0 8%, transparent 8% 10%) }
+#heat-bar-fill { width:0; height:100%; transition:width .12s linear,background .24s }
+#mission,#loadout { left:50%; transform:translateX(-50%); text-align:center }
+#mission {
+  top:var(--hud-top); min-width:218px; padding:6px 16px 9px;
+  background:linear-gradient(90deg,transparent,#020818ad 20% 80%,transparent);
+  text-shadow:0 2px 6px #000;
+}
+#hud-phase { display:flex; align-items:center; justify-content:center; gap:10px; white-space:nowrap; font:italic 700 16px var(--display); letter-spacing:.085em }
+#hud-phase span { font:700 10px var(--display); letter-spacing:.12em; color:#ccdded; padding-right:10px; border-right:1px solid #b2c7e36b }
+#hud-phase b { color:color-mix(in srgb,var(--phase-color) 75%,white) }
+#next-upgrade { margin-top:7px; font-size:10px; letter-spacing:.16em; color:#b8cbdf }
+#next-upgrade b { color:#a5faff; display:inline-block; min-width:3ch; letter-spacing:.04em }
+#next-upgrade i { display:block; margin:0 auto 6px; height:3px; background:#819ac342; transform:skew(-23deg) }
+#next-upgrade i::after { content:""; display:block; height:100%; transform-origin:left; transform:scaleX(var(--progress,0)); background:linear-gradient(90deg,#0096ce,#7dfcff); box-shadow:0 0 8px #37dcff88 }
+#next-upgrade.soon b { color:#fff3a9 }
+#mission:has(#next-upgrade[hidden]) { top:calc(var(--sa-top) + 36px) }
+#game-controls { top:var(--hud-top); gap:8px }
+.ctrl-btn { background:var(--glass); border-color:#ace3ff44; width:38px; height:38px; border-radius:8px }
+#loadout {
+  bottom:max(var(--hud-inset), calc(6px + var(--sa-bottom)));
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  max-width:calc(100vw - 24px - var(--sa-left) - var(--sa-right));
+}
+#upgrade-bar,#hud-powerups { display:flex; justify-content:center; gap:8px }
+#upgrade-bar { flex-wrap:wrap; width:max-content; max-width:100%; gap:6px }
+#upgrade-bar:empty,#hud-powerups:not(:has(.active)) { display:none }
+.ub-slot { background:var(--glass); border-width:1px; border-bottom-width:3px }
+.ub-cd-text { background:#061327a6; font:700 14px var(--display) }
+.ub-slot:has(.ub-cd-text.show) .ub-icon { opacity:.4 }
+#pu-slowmo { --tint:#63c6ff }
+#pu-shrink { --tint:#ff83ce }
+#pu-vortex { --tint:#cb97ff }
+#pu-magnet { --tint:#ffac5e }
+.powerup-indicator {
+  display:none; grid-template-columns:auto 1fr; gap:2px 11px;
+  align-items:center; width:196px; padding:9px 13px; text-align:left;
+  border:1px solid color-mix(in srgb,var(--tint) 50%,transparent);
+  border-radius:10px; background:linear-gradient(100deg,color-mix(in srgb,var(--tint) 16%,#050b1a),#040919df 92%);
+  box-shadow:0 6px 24px #0005,inset 0 1px #ffffff0a;
+}
+.powerup-indicator.active { display:grid; animation:power-in .24s ease-out }
+.pu-dial { grid-row:1/3; width:43px; height:43px; fill:none; stroke:var(--tint); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round }
+.pu-dial .track { stroke-opacity:.2 }
+.pu-dial .sweep { transform:rotate(-90deg); stroke-dasharray:100; filter:drop-shadow(0 0 2px var(--tint)) }
+.pu-dial path { stroke-width:1.75 }
+.pu-name { color:var(--tint); font-size:10px; line-height:1.2; letter-spacing:.095em; white-space:nowrap; align-self:end }
+.pu-time { font:bold italic 23px/1 var(--display); font-variant-numeric:tabular-nums; letter-spacing:0; align-self:start }
+.pu-time::after { color:var(--tint) }
+.powerup-indicator.forming .sweep { stroke-dasharray:4 3; animation:charging 2s linear infinite }
+.powerup-indicator.ending { border-color:#ff8967; background:linear-gradient(110deg,#451e26ee,#110e1aed); animation:expiry .85s ease-in-out infinite alternate }
+.ending .pu-time,.ending .pu-time::after { color:#ffb59a }
+.ending .pu-time::before { content:"!"; font-size:.72em; margin-right:.28em }
+@keyframes charging { to { transform:rotate(270deg) } }
+@keyframes power-in { from { opacity:0; transform:translateY(8px) scale(.96) } }
+@keyframes expiry { to { box-shadow:0 0 14px #ff632f59,inset 0 0 10px #ff65382b } }
+#hud.obscured,#loadout.obscured,#mission.obscured { opacity:.2 }
+@media(max-width:1000px),(max-height:600px) {
+  :root { --hud-inset:9px }
+  #hud { padding:7px 10px; min-width:135px }
+  #hud-time { font-size:23px }
+  #hud-dodged { padding-left:9px }
+  #dodge-value { font-size:15px }
+  #hud-dodged small,#heat-label,#heat-tier { font-size:8px }
+  .heat-row { margin-top:6px }
+  #mission { min-width:172px; padding:2px 6px }
+  #hud-phase { font-size:13px }
+  #hud-phase span,#next-upgrade { font-size:9px }
+  .ctrl-btn { width:32px; height:32px }
+  #loadout { gap:5px }
+  .powerup-indicator { width:164px; padding:6px 8px; gap:1px 7px }
+  .pu-dial { width:34px; height:34px }
+  .pu-name { font-size:9px; letter-spacing:.045em }
+  .pu-time { font-size:18px }
+  .ub-slot { width:28px; height:28px; font-size:15px }
+}
+@media(max-width:720px),(max-height:440px) {
+  #hud-powerups { gap:4px }
+  .powerup-indicator { width:98px; min-width:0; padding:4px 7px; gap:6px; border-radius:7px }
+  .pu-dial { width:27px; height:27px; grid-row:auto }
+  .pu-name { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden }
+  .pu-time { font-size:16px; align-self:center }
+  .forming .pu-time::before { content:"+"; margin-right:1px }
+  .flight-score { gap:8px }
+  #hud-phase { gap:5px }
+  #hud-phase span { padding-right:5px }
+  #next-upgrade { margin-top:4px }
+}
+@media(min-width:769px) and (max-width:1080px) {
+  body:has(#brain-panel.visible) #game-controls { right:max(12px,var(--sa-right)) }
+  #brain-panel.visible { top:calc(var(--hud-top) + 48px) }
+}
+@media(max-width:520px) {
+  #hud { min-width:0 }
+  #hud-dodged { padding-left:4px }
+  #hud-dodged small { font-size:7px }
+  #mission { min-width:0 }
+  #hud-phase { font-size:10px }
+  #hud-phase span { font-size:8px }
+  #hud-powerups { flex-wrap:wrap }
+  .powerup-indicator { width:88px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .powerup-indicator.active,.powerup-indicator.forming .sweep { animation:none }
+}
+#pickup-announce { top:15%; font:italic 900 clamp(15px,2.4vh,24px) var(--display); letter-spacing:.1em; background:linear-gradient(90deg,transparent,#030617cd,transparent); padding:5px 48px; white-space:nowrap }
+#pickup-announce.show { animation:signal .32s ease-out }
+@keyframes signal { from { scale:1.22; opacity:0; filter:blur(6px) } }
+#boss-announce { top:25%; width:min(92vw,590px); background:linear-gradient(90deg,transparent,#110716db,transparent); padding:12px }
+#boss-announce::before { content:'BOSS INCOMING'; font:700 10px var(--display); letter-spacing:.31em; color:#ff9da9 }
+#boss-announce .boss-title { font-size:clamp(24px,4vh,44px); letter-spacing:.1em }
+#boss-announce .boss-sub { color:#c1cfe4 }
+#phase-announce .phase-num::before,#phase-announce .phase-num::after { content:''; display:inline-block; width:48px; height:1px; margin:0 14px; vertical-align:middle; background:currentColor; opacity:.5 }
+#upgrade-overlay.show { background:radial-gradient(ellipse,#1216378a,#02040ce0); backdrop-filter:blur(5px) }
+.upgrade-title { font-size:clamp(19px,3.3vh,42px); margin-bottom:18px }
+.upgrade-card {
+  --shine: color-mix(in srgb,var(--rarity-color) 78%,white);
+  border-radius:5px;
+  background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--rarity-color) 20%,transparent),transparent 63%),linear-gradient(145deg,#101b30,#050a15);
+  box-shadow:inset 0 0 30px #05081055,0 15px 40px #0005;
+}
+.upgrade-card .card-icon { display:grid; place-items:center; margin:0 auto 18px; position:relative; width:84px; height:84px; color:var(--shine) }
+.card-icon::before,.card-icon::after { content:''; position:absolute; inset:0; border:1px solid currentColor; border-radius:50%; opacity:.28 }
+.card-icon::after { inset:6px; border:2px dashed currentColor; animation:orbit 32s linear infinite }
+@keyframes orbit { to { transform:rotate(1turn) } }
+.card-icon svg,.ub-icon svg { display:block; width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 7px currentColor) }
+.upgrade-card .card-name { color:var(--shine); font-weight:800; font-style:italic; font-size:17px }
+.upgrade-card .card-rarity { color:var(--shine); font-size:10px; margin-bottom:14px }
+.upgrade-card .card-desc { line-height:1.55; font-size:14px }
+@media (min-width:850px) and (min-height:590px) {
+  .upgrade-card { width:clamp(242px,19vw,300px); padding:36px 22px 28px }
+}
+@media (max-height:590px),(max-width:760px) {
+  .upgrade-card .card-icon { width:48px; height:48px; margin-bottom:7px; font-size:24px }
+  .upgrade-card .card-name { font-size:13px }
+  .upgrade-card .card-rarity { margin-bottom:5px }
+  .upgrade-card .card-desc { font-size:11px; line-height:1.35 }
+  .upgrade-title { margin-bottom:4px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .card-icon::after,#pickup-announce.show { animation:none }
+}
+  </style>
 </head>
 <body>
 
 <canvas id="game"></canvas>
 
-<!-- HUD -->
+<!-- Run status and heat -->
 <div id="hud">
-  <div id="hud-time">0.0s</div>
-  <div id="hud-phase">PHASE 1 — SCANNING</div>
-  <div id="hud-dodged">Dodged: 0</div>
+  <div class="flight-score">
+    <div id="hud-time">0.0</div>
+    <div id="hud-dodged"><b id="dodge-value">0</b><small>Dodges</small></div>
+  </div>
+  <div id="heat-bar-container" style="display:none">
+    <div class="heat-row">
+      <span id="heat-label">Heat</span>
+      <div id="heat-bar"><div id="heat-bar-fill"></div></div>
+      <span id="heat-tier"></span>
+    </div>
+  </div>
 </div>
-
-<!-- Upgrade bar (picked upgrades with cooldowns) -->
-<div id="upgrade-bar"></div>
-
-<!-- Power-up indicators -->
-<div id="hud-powerups">
-  <div class="powerup-indicator" id="pu-slowmo">BULLET TIME <div class="pu-bar"><div class="pu-bar-fill" id="pu-slowmo-bar"></div></div></div>
-  <div class="powerup-indicator" id="pu-shrink">SMOL MODE <div class="pu-bar"><div class="pu-bar-fill" id="pu-shrink-bar"></div></div></div>
-  <div class="powerup-indicator" id="pu-vortex">BLACK HOLE <div class="pu-bar"><div class="pu-bar-fill" id="pu-vortex-bar"></div></div></div>
-  <div class="powerup-indicator" id="pu-magnet">PERSONAL SPACE <div class="pu-bar"><div class="pu-bar-fill" id="pu-magnet-bar"></div></div></div>
+<div id="mission">
+  <div id="hud-phase"><span id="phase-index"></span><b id="phase-title"></b></div>
+  <div id="next-upgrade"><i></i>Next upgrade <b id="upgrade-seconds"></b></div>
+</div>
+<div id="loadout">
+  <div id="upgrade-bar"></div>
+  <div id="hud-powerups" aria-label="Active power-ups"></div>
 </div>
 
 <!-- Game Controls -->
 <div id="game-controls">
-  <button id="pause-btn" class="ctrl-btn" title="Pause (Esc)">&#9208;</button>
+  <button id="pause-btn" class="ctrl-btn" title="Pause (Esc)"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg></button>
   <button id="mute-btn" class="ctrl-btn" title="Toggle Sound">&#9834;</button>
   <div id="vol-slider-wrap"><input type="range" id="vol-slider" min="0" max="100" value="75" title="Volume"></div>
 </div>
@@ -2237,13 +2428,6 @@
   <div class="pause-title">PAUSED</div>
   <button class="pause-resume" id="pause-resume-btn">RESUME</button>
   <div style="color:#555;font-size:12px;letter-spacing:1px;margin-top:4px;">or press ESC</div>
-</div>
-
-<!-- Heat Bar -->
-<div id="heat-bar-container" style="display:none">
-  <div id="heat-label">HEAT</div>
-  <div id="heat-bar"><div id="heat-bar-fill"></div></div>
-  <div id="heat-tier"></div>
 </div>
 
 <!-- AI Brain Panel -->
@@ -2333,30 +2517,75 @@
 
 <!-- Start Screen / Menu -->
 <div id="start-screen">
-  <div class="np-glow"></div>
-  <h1>DODGE_AI</h1>
-  <div class="start-hint">The AI that learns how you dodge.</div>
-  <div id="welcome-back" style="display:none;color:#ff3355;font-size:12px;letter-spacing:2px;margin-top:8px;text-shadow:0 0 10px rgba(255,51,85,0.5);max-width:520px;line-height:1.6"></div>
-  <div class="mobile-banner">
-    <div class="mobile-banner-text">BEST PLAYED ON DESKTOP — still playable on mobile, but your mouse has better reflexes than your thumb.</div>
-  </div>
-  <div class="menu-buttons">
-    <div id="challenge-banner" style="display:none;color:var(--np-cyan, #00fbfb);font-size:12px;letter-spacing:2px;margin-bottom:10px;text-shadow:0 0 10px rgba(0,251,251,0.5)">CHALLENGE LOADED — [PLAY] RUNS YOUR FRIEND'S EXACT GAUNTLET</div>
-    <button class="menu-btn primary" id="btn-start">[PLAY]</button>
-    <button class="menu-btn uniform" id="btn-daily">[DAILY CHALLENGE]<span id="daily-sub" style="display:block;font-size:9px;letter-spacing:1px;opacity:0.7;margin-top:3px"></span></button>
-    <button class="menu-btn multiplayer" id="btn-multiplayer">[MULTIPLAYER] <span style="font-size:9px;background:rgba(236,177,255,0.15);padding:2px 6px;margin-left:6px;vertical-align:middle;letter-spacing:1px;color:var(--np-purple)">BETA</span></button>
-    <button class="menu-btn uniform" id="btn-leaderboard">[LEADERBOARD]</button>
-    <button class="menu-btn uniform" id="btn-howto">[HOW TO PLAY]</button>
-    <button class="menu-btn uniform" id="btn-stats">[STATS]</button>
-    <button class="menu-btn uniform" id="btn-toggle-brain">[AI BRAIN: OFF]</button>
-    <button class="menu-btn uniform" id="btn-contact">[CONTACT]</button>
-  </div>
+  <div class="hunter" aria-hidden="true"><div class="flare"></div></div>
+  <div class="embers" aria-hidden="true"></div>
+  <header class="rail">
+    <div class="profile">
+      <svg viewBox="0 0 32 32" class="badge"><path d="M2 5h28L16 30zM8 9l8 14 8-14H8" fill-rule="evenodd" fill="currentColor"/><path d="M12 11h8l-4 7z" fill="currentColor"/></svg>
+      <span id="start-rank"></span>
+      <span class="record"><svg viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 14v6m-5 1h10"/></svg>Best <b id="start-best"></b></span>
+    </div>
+    <div class="settings">
+      <button id="btn-toggle-brain" title="Show AI statistics during play">AI brain <i></i></button>
+      <button id="menu-sound" title="Toggle sound" aria-label="Sound">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m-6 0 6-6"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="hangar">
+    <h1 aria-label="Dodge AI">
+      <svg viewBox="0 0 572 90" aria-hidden="true">
+        <defs>
+          <linearGradient id="alloy" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c4d6ea"/></linearGradient>
+          <path id="letterD" fill-rule="evenodd" d="M0 0H68L83 15V71L64 90H0V25H24V69H54L59 64V26L53 20H0Z"/>
+        </defs>
+        <g transform="translate(19 0) skewX(-12)" fill="url(#alloy)">
+          <use href="#letterD"/>
+          <path fill-rule="evenodd" d="M107 0H174V72L156 90H89V18ZM118 21L113 26V69H145L150 64V21Z"/>
+          <use href="#letterD" x="180"/>
+          <path d="M287 0H354V20H299L293 26V69H330V55H308V37H354V75L339 90H269V18Z"/>
+          <path d="M360 0H440L436 20H360ZM360 25H384V35H429V54H384V70H435L431 90H360Z"/>
+          <g fill="#40efff"><path fill-rule="evenodd" d="M443 90L474 0H515L523 90H498L497 73H474L469 90ZM480 54H496L494 18H492Z"/><path d="M529 0H553V90H529Z"/></g>
+        </g>
+      </svg>
+    </h1>
+    <p class="motto">The AI learns how you dodge.</p>
+    <div id="welcome-back" style="display:none"></div>
+    <div id="challenge-banner" style="display:none">Challenge loaded · Play to beat your friend’s run</div>
+    <div class="modes">
+      <button id="btn-start">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 2v20l16-10z"/></svg>Play
+        <svg class="speed" viewBox="0 0 54 28"><path d="M1 0h9l10 14-10 14H1l10-14z"/><path d="M17 0h9l10 14-10 14h-9l10-14z"/><path d="M33 0h9l10 14-10 14h-9l10-14z"/></svg>
+      </button>
+      <button id="btn-daily">
+        <svg viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 2v6m10-6v6M3 10h18m-13 5 3 3 5-5"/></svg>
+        <span>Daily Challenge<small id="daily-sub"></small></span>
+      </button>
+      <button id="btn-multiplayer">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m0-17a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>
+        Multiplayer <small>Beta</small>
+      </button>
+    </div>
+    <nav class="utilities">
+      <button id="btn-leaderboard"><svg viewBox="0 0 24 24"><path d="M2 20V10h6v10zm7 0V4h6v16zm7 0v-7h6v7z"/></svg>Leaderboard</button>
+      <button id="btn-stats"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Stats</button>
+      <button id="btn-howto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v.4"/></svg>How to play</button>
+    </nav>
+  </main>
+  <footer class="rail">
+    <button id="btn-patch"><b>v1.4.0</b> Patch notes ↗</button>
+    <button id="btn-contact"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg>Contact</button>
+  </footer>
   <div id="rotate-prompt">
     <div class="rp-icon">&#8631;</div>
     <div class="rp-title">ROTATE YOUR DEVICE</div>
     <div class="rp-sub">This game needs landscape mode. Turn your phone sideways to play.</div>
   </div>
-  <div class="patch-notes">
+</div>
+<div class="modal-overlay" id="modal-patch">
+  <div class="modal-content">
+    <button class="modal-close" data-close="modal-patch">&times;</button>
+    <h2>Patch notes</h2>
     <div class="patch-notes-header">
       <span class="patch-notes-version">v1.4.0</span>
       <span class="patch-notes-date">MAR 30, 2026</span>
@@ -2875,7 +3104,7 @@ function updateDailyButton() {
   } else if (d.streak) {
     el.textContent = `STREAK ${d.streak} — PLAY TODAY TO KEEP IT`;
   } else {
-    el.textContent = 'SAME GAUNTLET FOR EVERYONE · RESETS DAILY';
+    el.textContent = 'Same run for everyone · Resets daily';
   }
 }
 
@@ -3721,27 +3950,7 @@ class AIBrain {
 }
 
 // ============================================================
-// Glow halo cache — shadowBlur is the most expensive canvas op;
-// render each color/radius/blur combo once, then blit forever.
-// ============================================================
 const _glowCache = new Map();
-// Full-screen phase tint, cached per color (drawn scaled to viewport)
-const _bgTintCache = new Map();
-function bgTint(color) {
-  let c = _bgTintCache.get(color);
-  if (!c) {
-    c = document.createElement('canvas');
-    c.width = c.height = 512;
-    const g = c.getContext('2d');
-    const grad = g.createRadialGradient(256, 290, 60, 256, 256, 380);
-    grad.addColorStop(0, color);
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 512, 512);
-    _bgTintCache.set(color, c);
-  }
-  return c;
-}
 function glowHalo(color, radius, blur) {
   const r = Math.ceil(radius), b = Math.ceil(blur);
   const key = color + '|' + r + '|' + b;
@@ -3762,6 +3971,648 @@ function glowHalo(color, radius, blur) {
   return c;
 }
 
+// Canvas effects are isolated from simulation state and the run's RNG.
+const FX = (() => {
+  const tau = Math.PI * 2;
+  const {sin, cos, abs, pow, sqrt, min, max} = Math;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const space = new Image();
+  space.fetchPriority = 'low';
+  space.src = 'rift.webp';
+  const textures = new Map();
+  function texture(key, w, h, paint) {
+    if (!textures.has(key)) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const c = canvas.getContext('2d');
+      c.translate(w/2,h/2);
+      paint(c);
+      textures.set(key,canvas);
+    }
+    return textures.get(key);
+  }
+  function circle(c,x,y,r,fill) {
+    c.fillStyle = fill;
+    c.beginPath();
+    c.arc(x,y,r,0,tau);
+    c.fill();
+  }
+  function arc(c,x,y,r,a,b,color,width) {
+    c.beginPath();
+    c.arc(x,y,r,a,b);
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.stroke();
+  }
+  function bloom(c,x,y,r,color,alpha=1,ry=r) {
+    if(color.length===4) color='#'+color.slice(1).split('').map(x=>x+x).join('');
+    const g = texture('light'+color,128,128,p => {
+      const grad = p.createRadialGradient(0,0,0,0,0,64);
+      for (const [s,a] of [[0,'ff'],[.11,'b0'],[.34,'4d'],[.68,'10'],[1,'00']]) grad.addColorStop(s,color+a);
+      p.fillStyle = grad;
+      p.fillRect(-64,-64,128,128);
+    });
+    const prev = c.globalAlpha;
+    c.globalAlpha *= alpha;
+    c.drawImage(g,x-r,y-ry,r*2,ry*2);
+    c.globalAlpha = prev;
+  }
+
+  // The rear face of each annulus bends up over the shadow. A dimmer secondary
+  // image curves underneath it. The near face crosses in front of the shadow.
+  function orbit(r,a,face) {
+    const x = cos(a)*r, y = sin(a)*r*.145;
+    if (face === 0) return [x,y];
+    const b = face === 1 ? 1.025+(r-1)*.225 : .985+(r-1)*.057;
+    const d = b*b - x*x - y*y;
+    const h = sqrt(y*y + .5*(d+sqrt(d*d+.12*y)));
+    return [x,face === 1 ? -h : h];
+  }
+  function stream(c,r,face,start,len,steps,width,col,alpha) {
+    c.beginPath();
+    for (let i=0;i<=steps;i++) {
+      const a=start+len*i/steps;
+      const [x,y]=orbit(r,a,face);
+      if (!i) c.moveTo(x,y); else c.lineTo(x,y);
+    }
+    c.globalAlpha=alpha;
+    c.strokeStyle=col;
+    c.lineWidth=width;
+    c.stroke();
+  }
+  function lensPlate() {
+    return texture('disk',1152,576,c=>{
+      const rng=mulberry32(10864);
+      c.scale(128,128);
+      c.globalCompositeOperation='lighter';
+      bloom(c,0,0,4.5,'#601cef',.75,2.3);
+      bloom(c,0,0,4.5,'#ff507e',.9,.51);
+      for (const [width,alpha] of [[.95,.045],[.45,.12],[.18,.19],[.055,.45],[.017,1]]) {
+        c.globalAlpha=alpha;
+        arc(c,0,0,1,0,tau,'#ffadd3',width);
+      }
+      for (const face of [2,1,0]) {
+        if (!face) {
+          c.globalAlpha=1;
+          c.globalCompositeOperation='source-over';
+          circle(c,0,0,.985,'#010008');
+          c.globalCompositeOperation='lighter';
+        }
+        // Fine multiscale emission bands. Brightness falls with orbital radius.
+        for (let i=0;i<680;i++) {
+          const u=rng(), r=1.17+u*3.12;
+          const strength=pow(1-u,2)*min(1,u*15)*(.35+.65*rng());
+          const color=u<.17?'#ffbd89':u<.38?'#ff6946':u<.62?'#ed387e':'#9c55ff';
+          const width=(.003+.022*rng())*(i%8===0?4:1);
+          const alpha=strength*(face===2 ? .015 : face===1 ? .081 : .066);
+          stream(c,r,face,0,Math.PI,110,width,color,alpha);
+          const a=rng()*2.8;
+          stream(c,r,face,a,min(Math.PI-a,.08+rng()*.65),22,width*.65,'#ffdbad',alpha*2);
+        }
+      }
+      c.globalAlpha=1;
+      bloom(c,-1,-.05,1.4,'#ff8035',.92,.32);
+      bloom(c,1,.04,1.8,'#f04490',.65,.24);
+      bloom(c,-1,0,3.3,'#ffcfb7',.85,.024);
+      bloom(c,-1,.06,.26,'#fff5e2',1);
+      for(let i=0;i<1900;i++){
+        const x=(rng()-.5)*8, y=(rng()-.5)*rng()*.92;
+        if(abs(x)<1.05 && abs(y)>.24) continue;
+        c.globalAlpha=rng()*max(0,1-abs(x)/4);
+        circle(c,x,y,.002+rng()*.009,'#ffb874');
+      }
+    });
+  }
+  function vortex(c,x,y,r,t,delay,remaining,mini=false) {
+    const form=max(0,1-delay/1.5);
+    const fade=min(1,remaining/.48);
+    const time=reduce.matches ? 0 : t;
+    c.save();
+    c.translate(x,y);
+    c.rotate(-.28+.045*sin(time*1.7));
+    const scale=r*(.03+.97*form**2)*(.2+.8*fade);
+    c.scale(scale,scale);
+    c.globalAlpha=fade*form;
+    c.drawImage(lensPlate(),-4.5,-2.25,9,4.5);
+    c.globalCompositeOperation='lighter';
+    if(!mini) {
+      for(let i=0;i<94;i++){
+        const u=(i*.618034)%1;
+        const rho=1.21+u*2.65;
+        const phase=(time*1.65/pow(rho,1.5)+i*.37)%1;
+        const a=phase*Math.PI, face=i%2;
+        stream(c,rho,face,face ? a : Math.PI-a,(face?1:-1)*min(.4,Math.PI-a),14,
+          .006+.007*(i%3), i%4?'#ffdcb8':'#ff80bb',fade*form*(1-u)*sin(a)*.79);
+      }
+      for(let i=0;i<135;i++){
+        const u=(i*.6180339+time*(.21+.012*(i%12)))%1;
+        const radius=1+(1-u)**2*4.8;
+        const angle=i*7.331+u*u*5+sin(i*73.8)*3;
+        const height=i%3 ? .26 : .88;
+        if(radius*Math.hypot(cos(angle),height*sin(angle))<1.04) continue;
+        c.globalAlpha=fade*form*sin(u*Math.PI)*.66;
+        c.strokeStyle=i%3?'#ffbd7e':'#c693ff';
+        c.lineWidth=.009+i%4*.004;
+        c.beginPath();
+        c.ellipse(0,0,radius,radius*height,0,angle,angle+.013+u*.097);
+        c.stroke();
+      }
+    }
+    c.restore();
+    if(delay>0) {
+      c.save();
+      c.globalAlpha=.8*form;
+      for(let j=0;j<6;j++){
+        const a=j*tau/6+time*3;
+        arc(c,x,y,r+delay*65,a,a+.63,'#edbbff',1.5);
+      }
+      c.restore();
+    }
+  }
+
+  function arena(c,g,color,beat) {
+    const {w,h,gameTime:t}=g;
+    const loaded=space.naturalWidth>0;
+    if(!g.arenaPlate || g.arenaPlate.width!==w || g.arenaPlate.height!==h || g.arenaPlate.loaded!==loaded) {
+      const plate=g.arenaPlate=document.createElement('canvas');
+      plate.width=w; plate.height=h; plate.loaded=loaded;
+      const p=plate.getContext('2d');
+      p.fillStyle='#020614';
+      p.fillRect(0,0,w,h);
+      if(loaded) {
+        p.globalAlpha=.74;
+        p.drawImage(space,0,0,w,h);
+        p.globalAlpha=1;
+      }
+      bloom(p,w*.47,h*.56,w*.66,'#153368',.4,h*.87);
+      const rng=mulberry32(4279);
+      for(let i=0;i<w*h/1900;i++) {
+        const x=rng()*w, y=rng()*h;
+        p.globalAlpha=.07+rng()**4*.55;
+        const r=rng()**3;
+        circle(p,x,y,.35+r,'#bedfff');
+        if(r>.92) bloom(p,x,y,8,'#56adff',.55);
+      }
+      p.globalAlpha=1;
+      p.translate(w/2,h/2);
+      // Thin etched lines around the perimeter leave the playable center empty.
+      for(let i=0;i<4;i++) {
+        const width=i%2?h:w, edge=-(i%2?w:h)/2;
+        p.fillStyle='#8fdbff40';
+        p.fillRect(-width/2,edge+4,width,1);
+        for(let j=-20;j<=20;j++){
+          p.fillRect(j*width/42,edge+5,1,j%5?3:8);
+        }
+        p.rotate(tau/4);
+      }
+    }
+    c.drawImage(g.arenaPlate,0,0);
+    c.save();
+    c.globalCompositeOperation='lighter';
+    bloom(c,w*.15,h*.96,w*.53,color,.12+beat*.07,h*.47);
+    bloom(c,w*.88,h*.02,w*.54,color,.17+beat*.07,h*.53);
+    if(!reduce.matches){
+      for(let i=0;i<62;i++){
+        const depth=(i%7+1)/7;
+        const x=(i*121.71+t*depth*5)%w;
+        const y=(i*253.47+t*depth*2)%h;
+        c.globalAlpha=.18+.16*sin(t*1.4+i);
+        bloom(c,x,y,depth*6,'#61caff');
+        circle(c,x,y,depth*1.3,'#ffffff');
+      }
+    }
+    c.restore();
+  }
+
+  function particle(c,p) {
+    const a=max(0,p.life/p.maxLife);
+    const r=p.radius*sqrt(a);
+    c.globalAlpha=a;
+    c.fillStyle=p.color;
+    const k=.045*a;
+    const dx=p.vx*k, dy=p.vy*k;
+    if(abs(dx)+abs(dy)<r) circle(c,p.x,p.y,r,p.color);
+    else {
+      const s=r/(abs(dx)+abs(dy));
+      c.beginPath();
+      c.moveTo(p.x+dx*.28,p.y+dy*.28);
+      c.lineTo(p.x+dy*s,p.y-dx*s);
+      c.lineTo(p.x-dx,p.y-dy);
+      c.lineTo(p.x-dy*s,p.y+dx*s);
+      c.fill();
+    }
+    c.globalAlpha=1;
+  }
+
+  function shock(c,p) {
+    const a=max(0,p.life/p.maxLife), r=p.radius;
+    if(r<1) return;
+    c.save();
+    c.translate(p.x,p.y);
+    c.globalCompositeOperation='lighter';
+    c.globalAlpha=a*.85;
+    arc(c,0,0,r,0,tau,p.color,1+2*a);
+    const grad=c.createRadialGradient(0,0,r*.72,0,0,r);
+    grad.addColorStop(0,'transparent');
+    grad.addColorStop(1,p.color);
+    c.globalAlpha=a*.24;
+    circle(c,0,0,r,grad);
+    c.globalAlpha=a*a;
+    bloom(c,0,0,r*1.18,p.color,.85,9);
+    for(let i=0;i<12;i++){
+      const angle=i*tau/12+a*.28;
+      arc(c,0,0,r*(.88+.09*cos(i*17)),angle,angle+.19,'#ffffff',1);
+    }
+    c.restore();
+  }
+  function shot(c,p,shape,angle) {
+    const {x,y,radius:r,color,trail}=p;
+    c.save();
+    c.translate(x,y);
+    const first=trail[0];
+    if(first && !reduce.matches){
+      // A continuous tapered ribbon follows the actual curve of each shot.
+      const dx=first.x-x, dy=first.y-y;
+      const d=Math.hypot(dx,dy);
+      if(d>2 && d<220){
+        const mid=trail[trail.length>>1];
+        const grad=c.createLinearGradient(0,0,dx*1.35,dy*1.35);
+        grad.addColorStop(0,color); grad.addColorStop(1,'transparent');
+        for(const size of [1,.32]){
+          const nx=-dy*r/d*size, ny=dx*r/d*size;
+          c.globalAlpha=size===1 ? .49 : .89;
+          c.fillStyle=grad;
+          c.beginPath();
+          c.moveTo(nx,ny);
+          c.quadraticCurveTo(mid.x-x+nx*.5,mid.y-y+ny*.5,dx*1.35,dy*1.35);
+          c.quadraticCurveTo(mid.x-x-nx*.5,mid.y-y-ny*.5,-nx,-ny);
+          c.fill();
+        }
+      }
+    }
+    c.globalAlpha=1;
+    const halo=glowHalo(color,r,16);
+    c.drawImage(halo,-halo.width/2,-halo.height/2);
+    if(p.homing) bloom(c,0,0,r*5,color,.6);
+    c.rotate(angle);
+    c.beginPath();
+    drawShape(c,0,0,r,shape,0);
+    c.fillStyle=color;
+    c.fill();
+    c.lineWidth=1;
+    c.strokeStyle='#ffededbd';
+    c.stroke();
+    if(shape==='circle'){
+      c.fillStyle='#fff4da';
+      c.beginPath();
+      c.moveTo(-r*1.32,0);
+      c.quadraticCurveTo(r*.58,-r*1.06,r*.64,0);
+      c.quadraticCurveTo(r*.58,r*1.06,-r*1.32,0);
+      c.fill();
+    } else circle(c,0,0,r*.39,'#fff');
+    c.restore();
+  }
+  function warning(c,x,y,t,w,h) {
+    c.save();
+    c.translate(x,y);
+    c.rotate(x<=5?0:x>=w-5?Math.PI:y<h/2?tau/4:-tau/4);
+    bloom(c,0,0,46,'#ff163f',.98,70);
+    c.strokeStyle='#ff4661';
+    c.lineWidth=2;
+    for(let j=0;j<3;j++) {
+      const u=(j+t*2)/3%1;
+      c.globalAlpha=1-u;
+      c.beginPath(); c.moveTo(20*u,-8); c.lineTo(20*u+7,0); c.lineTo(20*u,8); c.stroke();
+    }
+    c.globalAlpha=1;
+    c.fillStyle='#fff';
+    c.fillRect(2,-18*(1-t),2,36*(1-t));
+    c.restore();
+  }
+  const glyphs = {
+    slowmo:'M-6 -8H6C6 -3 2 -2 0 0C-2 2 -6 3 -6 8H6C6 3 2 2 0 0C-2 -2 -6 -3 -6 -8ZM-3 -5H3M-3 5H3',
+    emp:'M2 -9L-7 2H-1L-3 9L7 -2H1Z',
+    magnet:'M0 -8L7 -5V0Q7 5 0 9Q-7 5 -7 0V-5ZM0 -4V5',
+    shrink:'M-8 -8L-2 -2M-7 -2H-2V-7M8 8L2 2M7 2H2V7M-8 8L-4 4M8 -8L4 -4',
+    vortex:'M-8 0C-2 -15 12 -5 5 1C0 6 -4 -3 2 -2M8 0C2 15 -12 5 -5 -1'
+  };
+  const icons = Object.fromEntries(Object.entries(glyphs).map(([id,d])=>[id,new Path2D(d)]));
+  function pickup(c,p) {
+    const color=p.def.color, t=reduce.matches?0:p.age;
+    c.save();
+    c.translate(p.x,p.y);
+    c.globalAlpha=min(1,max(0,(POWERUP_LIFETIME-p.age)/2));
+    bloom(c,0,0,51+5*sin(t*4),color);
+    bloom(c,0,0,64,color,.72,3);
+    c.beginPath();
+    drawShape(c,0,0,16,'hexagon',tau/12);
+    c.fillStyle='#060b1b'; c.fill();
+    c.lineWidth=2; c.strokeStyle=color; c.stroke();
+    bloom(c,0,0,20,color,.51);
+    c.strokeStyle='#fff'; c.lineJoin='round'; c.lineCap='round';
+    c.stroke(icons[p.type]);
+    for(let i=0;i<3;i++) {
+      const a=t*1.68+i*tau/3;
+      arc(c,0,0,20,a,a+.85,color,1.6);
+      circle(c,cos(a)*20,sin(a)*20,1.6,'#fff');
+    }
+    c.restore();
+  }
+
+  // Segmented armor with inward-facing plates around a live lens.
+  function boss(c,b) {
+    const {x,y,radius:r,color}=b;
+    const n={circle:8,triangle:3,hexagon:6,diamond:4,star:5}[b.bossType.shape];
+    c.save();
+    c.globalAlpha=1;
+    c.translate(x,y);
+    bloom(c,0,0,r*2.6,color,.97);
+    circle(c,0,0,r*.87,'#030512');
+    c.rotate(b.rotationAngle);
+    if (n!==8) {
+      c.beginPath();
+      drawShape(c,0,0,r*1.15,b.bossType.shape,0);
+      c.fillStyle='#081128';
+      c.strokeStyle=color;
+      c.lineWidth=2; c.fill(); c.stroke();
+    }
+    const plate=c.createLinearGradient(-r,0,r,0);
+    plate.addColorStop(0,'#9db3cb'); plate.addColorStop(.22,'#204260');
+    plate.addColorStop(.55,'#080e1c'); plate.addColorStop(.95,'#4e698b');
+    for(let i=0;i<n;i++){
+      const a=tau/n;
+      c.beginPath();
+      c.arc(0,0,r*.95,.08,a*.37);
+      c.lineTo(cos(a*.5)*r*1.1,sin(a*.5)*r*1.1);
+      c.arc(0,0,r*.72,a-.07,.09,true);
+      c.closePath();
+      c.fillStyle=plate;c.fill();
+      c.strokeStyle=color;c.lineWidth=1.3;c.stroke();
+      arc(c,0,0,r*.61,.05,a-.09,color,2);
+      c.rotate(a);
+    }
+    c.rotate(-b.rotationAngle);
+    circle(c,0,0,r*.48,'#020511');
+    arc(c,0,0,r*.415,0,tau,color,1);
+    bloom(c,0,0,r*.58,color);
+    bloom(c,0,0,r*1.82,color,.93,r*.066);
+    circle(c,0,0,r*(.17+.03*sin(b.age*7)),'#fff');
+    c.restore();
+  }
+
+  function pilot(c,x,y,r,color,t,alpha) {
+    c.save();
+    c.translate(x,y);
+    c.globalAlpha=alpha;
+    bloom(c,0,0,5*r,color,.77);
+    bloom(c,0,0,r*4.4,color,.89,2);
+    circle(c,0,0,r,'#041927');
+    arc(c,0,0,r-.75,0,tau,color,1.8);
+    bloom(c,0,0,r*1.15,color);
+    circle(c,0,0,r*.55,'#fff');
+    c.rotate(reduce.matches?0:t*1.95);
+    for(let i=0;i<3;i++){
+      c.rotate(tau/3);
+      c.beginPath();
+      c.moveTo(r+5,-6); c.lineTo(r+9,0); c.lineTo(r+5,6); c.lineTo(r+6,0);
+      c.fillStyle=color;c.fill();
+      arc(c,0,0,r+5,.46,1.6,color+'77',1);
+    }
+    c.restore();
+  }
+
+  function field(c,x,y,r,t,color,strength,shield=false) {
+    c.save();
+    c.translate(x,y);
+    c.globalAlpha=strength;
+    const grad=c.createRadialGradient(0,0,r*.6,0,0,r);
+    grad.addColorStop(0,'transparent');
+    grad.addColorStop(.87,color+'18');
+    grad.addColorStop(1,color+'60');
+    circle(c,0,0,r,grad);
+    c.rotate(reduce.matches?0:t*.35);
+    for(let i=0;i<18;i++){
+      c.rotate(tau/18);
+      arc(c,0,0,r,0,.31,color,1.5);
+      if(shield) {
+        c.beginPath();
+        c.moveTo(r-4,3); c.lineTo(r-11,12);
+        c.lineTo(r-11,25); c.lineTo(r-5,33);
+        c.strokeStyle='#ffb44199'; c.stroke();
+      } else {
+        c.beginPath(); c.moveTo(r,0);
+        c.quadraticCurveTo(r*.49,r*.15,r*.36,r*.56);
+        c.strokeStyle=color+'75';c.stroke();
+      }
+    }
+    c.restore();
+  }
+  function timeField(c,w,h,t,alpha) {
+    c.save();
+    c.translate(w/2,h/2);
+    c.scale(w/2,h/2);
+    const rim=c.createRadialGradient(0,0,.4,0,0,1.32);
+    rim.addColorStop(0,'transparent');
+    rim.addColorStop(1,'#357cff77');
+    c.globalAlpha=alpha;
+    c.fillStyle=rim;
+    c.fillRect(-1,-1,2,2);
+    c.rotate(reduce.matches?0:-t*.048);
+    c.strokeStyle='#69cbff';
+    for(let i=0;i<120;i++){
+      c.rotate(tau/120);
+      const length=i%5 ? .026 : .072;
+      c.globalAlpha=alpha*(i%5 ? .18 : .49);
+      c.fillStyle='#83e5ff';
+      c.fillRect(.95-length,0,length,.003);
+    }
+    c.restore();
+  }
+  function beam(c,x,y,ex,ey,color,alpha,t,lightning=false) {
+    c.save();
+    c.translate(x,y);
+    c.rotate(Math.atan2(ey-y,ex-x));
+    const length=Math.hypot(ex-x,ey-y);
+    c.globalCompositeOperation='lighter';
+    c.beginPath();
+    c.moveTo(0,0);
+    if(lightning) {
+      for(let i=1;i*9<length;i++){
+        c.lineTo(i*9,6*sin(i*14.61+t*50)+4*sin(i*3.7));
+      }
+    }
+    c.lineTo(length,0);
+    for(const [size,a] of [[16,.09],[7,.24],[3,.56],[1,1]]){
+      c.lineWidth=size;
+      c.globalAlpha=a*alpha;
+      c.strokeStyle=size===1?'#fff':color;
+      c.stroke();
+    }
+    c.globalAlpha=alpha;
+    bloom(c,length,0,23,color);
+    bloom(c,length,0,2,'#ffffff',1,18);
+    if(!lightning) {
+      const u=(t*2.5)%1;
+      bloom(c,length*u,0,38,color,1,4);
+    }
+    c.restore();
+  }
+
+  function bossWake(c,b) {
+    c.save();
+    if(b.bossType.behavior==='snake') {
+      // Avoid a shadowBlur pass on every overlapping poison sample.
+      for(const ts of b.trailSegments) {
+        const a=max(0,1-ts.age/ts.maxAge);
+        c.globalAlpha=.36*a;
+        circle(c,ts.x,ts.y,7+3*a,'#0fa967');
+        c.globalAlpha=a;
+        circle(c,ts.x+sin(ts.age*3+ts.x)*6,ts.y+cos(ts.age+ts.y)*6,1.2,'#aaff86');
+      }
+      b.segments.forEach((s,i)=>{
+        const r=b.radius*(.7-i*.15);
+        if(r<=0) return;
+        bloom(c,s.x,s.y,2*r,b.color,.75);
+        circle(c,s.x,s.y,r,'#021a21');
+        arc(c,s.x,s.y,r,0,tau,b.color,1.6);
+        const a=b.rotationAngle+i*.5;
+        arc(c,s.x,s.y,r*.68,a,a+4.2,'#acffd1',1.5);
+        circle(c,s.x,s.y,r*.32,b.color);
+      });
+    } else if(b.trail.length>1) {
+      c.beginPath();
+      for(const pt of b.trail) c.lineTo(pt.x,pt.y);
+      c.strokeStyle=b.color;
+      c.lineWidth=b.radius*.86;
+      c.globalAlpha=.15;
+      c.stroke();
+    }
+    c.restore();
+  }
+  function comet(c,g) {
+    const electric=g.evolutions.thunderpath, color=electric?'#45caff':'#ff772d';
+    const width=6+3*g.upgrades.cometTrail;
+    c.save();
+    c.globalCompositeOperation='lighter';
+    c.lineCap='round';
+    g.cometTrail.forEach((p,i,trail)=>{
+      const u=max(0,p.life/p.maxLife);
+      bloom(c,p.x,p.y,width*2,color,.45*u);
+      if(!i) return;
+      const prev=trail[i-1];
+      c.beginPath();
+      c.moveTo(prev.x,prev.y);
+      if(electric) c.lineTo((p.x+prev.x)/2+sin(i)*6,(p.y+prev.y)/2+cos(i)*6);
+      c.lineTo(p.x,p.y);
+      c.lineWidth=width*1.3*u+.1;
+      c.globalAlpha=.29*u;
+      c.strokeStyle=color;
+      c.stroke();
+      c.lineWidth=2*u+.1;
+      c.globalAlpha=.8*u;
+      c.strokeStyle=electric?'#b5efff':'#ffdea4';
+      c.stroke();
+      c.globalAlpha=1;
+    });
+    c.restore();
+  }
+  function guard(c,x,y,a) {
+    c.save();
+    c.translate(x,y); c.rotate(a);
+    for(let i=0;i<10;i++){
+      c.globalAlpha=1-i*.1;
+      arc(c,0,0,60,-(i+1)*.09,-i*.09,'#17edff',5-i*.45);
+    }
+    c.globalAlpha=1;
+    bloom(c,60,0,25,'#00eeff');
+    c.beginPath(); drawShape(c,60,0,8,'diamond',0);
+    c.fillStyle='#fff';c.fill();
+    c.lineWidth=2;c.strokeStyle='#50eaff';c.stroke();
+    c.restore();
+  }
+  function hazard(c,d,t) {
+    c.save();
+    c.translate(d.x,d.y);
+    const r=d.radius, progress=max(0,1-d.warn/1.5);
+    if(d.warn>0) {
+      c.globalAlpha=.6;
+      c.setLineDash([6,5]);
+      arc(c,0,0,r,0,tau,'#ff416f',1.5);
+      c.setLineDash([]);
+      arc(c,0,0,r,-tau/4,tau*(progress-.25),'#ff4466',4);
+      circle(c,0,0,r*progress,'#f433551f');
+    } else {
+      c.save();
+      circle(c,0,0,r,'#630624ac'); c.clip();
+      c.strokeStyle='#ff1f474d';c.lineWidth=4;
+      c.beginPath();
+      for(let i=-2*r;i<2*r;i+=12) {
+        const x=i+(reduce.matches?0:(t*14)%12);
+        c.moveTo(x-r,r);c.lineTo(x+r,-r);
+      }
+      c.stroke();
+      c.restore();
+      arc(c,0,0,r,0,tau,'#ff3355',2.5);
+      arc(c,0,0,r-3,0,tau,'#ff849a',.7);
+    }
+    c.fillStyle='#ffd5d8';c.fillRect(-2,-10,4,12);c.fillRect(-2,5,4,4);
+    c.restore();
+  }
+
+  const symbols={
+    echo:'M11 4a8 8 0 0 0 0 16M8 5a8 8 0 1 1 0 14M15 8a4 4 0 1 0 .01 8A4 4 0 0 0 15 8',
+    lootGoblin:'M2 9l5-6h10l5 6-10 12zM2 9h20M12 3L8 9l4 12 4-12z',
+    magnetize:'M4 4v10a8 8 0 0 0 16 0V4h-5v10a3 3 0 0 1-6 0V4zM4 9h5M15 9h5',
+    fortress:'M12 2l9 4v6q-1 6-9 10-8-4-9-10V6zM8 13l3 3 5-7',
+    radiance:'M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2',
+    cometTrail:'M3 15a6 6 0 1 0 12 0 6 6 0 1 0-12 0M5 11l8-8M13 11l9-9M15 17l6-6',
+    dodgeInstinct:'M1 12Q12-4 23 12Q12 28 1 12ZM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
+    denseCore:'M12 2L21 7V17L12 22 3 17V7ZM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
+    burnout:'M12 2q0 6-6 9Q3 8 5 6Q-1 22 12 22Q27 20 12 2ZM12 13q-7 8 0 9 6-1 0-9',
+    decoy:'M9 3L2 12l7 9 7-9zM15 3l7 9-7 9',
+    gravityWell:'M2 12q0-10 10-10M12 22q10 0 10-10M5 12q0 7 7 7M12 5q7 0 7 7M12 9a3 3 0 1 0 .01 6A3 3 0 0 0 12 9',
+    timeWarpUpgrade:'M5 3h14M5 21h14M6 3q0 6 6 9 6 3 6 9M18 3q0 6-6 9-6 3-6 9',
+    btMastery:'M4 14a8 8 0 1 0 16 0 8 8 0 1 0-16 0M9 2h6M12 2v4M12 14l4-4M18 8l2-2',
+    eventHorizon:'M5 12a7 7 0 1 1 14 0M19 12a7 7 0 1 1-14 0M4 13Q-6 22 13 15T20 10',
+    dejaVu:'M12 12C0-5-2 29 12 12S24 29 12 12',
+    chainReaction:'M9 8a4 4 0 1 0-8 0 4 4 0 1 0 8 0M23 16a4 4 0 1 0-8 0 4 4 0 1 0 8 0M8 10l8 4M14 3v5M12 5h4M8 16v5M6 19h4',
+    ricochet:'M2 20L9 4l7 14 5-11M15 9l6-2 1 6',
+    stormRunner:'M14 1L3 14h8l-1 9 11-14h-8z',
+    thinTheHerd:'M3 4l15 15M21 4L6 19M3 16a3 3 0 1 0 5 3 3 3 0 1 0-5-3M16 16a3 3 0 1 0 5 3 3 3 0 1 0-5-3',
+    reroll:'M3 3h18v18H3zM7 7h1M16 7h1M12 12h.1M7 17h1M16 17h1',
+    shockwave:'M4 5q-6 7 0 14M8 8q-4 4 0 8M20 5q6 7 0 14M16 8q4 4 0 8M11 12h2',
+    orbitalGuard:'M4 12a8 8 0 1 0 8-8M13 4a3 3 0 1 0 6 0 3 3 0 1 0-6 0M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+    secondWind:'M12 21Q-6 8 6 4Q10 3 12 7Q15 2 19 4Q29 9 12 21M8 13h8M12 9v8',
+    ghostMode:'M4 21V10a8 8 0 1 1 16 0v11l-4-3-4 3-4-3zM9 10v2M15 10v2',
+    deathRay:'M12 1v22M1 12h22M4 4l16 16M4 20L20 4M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0',
+    luckyStar:'M12 2l3 7 8 1-6 5 2 7-7-4-7 4 2-7-6-5 8-1z',
+    omegaBeam:'M3 20h6Q-4 4 12 3Q28 4 15 20h6'
+  };
+  function icon(def) {
+    const path=symbols[def.id];
+    return path ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>' : def.icon;
+  }
+  return {glyphs,icon,guard,comet,hazard,bossWake,arena, vortex, particle, shock, shot, warning, pickup, boss, pilot, field, timeField, beam, bloom, lensPlate};
+})();
+
+// Full-screen phase tint, cached per color (drawn scaled to viewport)
+const _bgTintCache = new Map();
+function bgTint(color) {
+  let c = _bgTintCache.get(color);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = c.height = 512;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(256, 290, 60, 256, 256, 380);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 512, 512);
+    _bgTintCache.set(color, c);
+  }
+  return c;
+}
 // ============================================================
 // Particle
 // ============================================================
@@ -3774,14 +4625,7 @@ class Particle {
     this.x += this.vx * dt; this.y += this.vy * dt;
     this.vx *= 0.97; this.vy *= 0.97; this.life -= dt;
   }
-  draw(ctx) {
-    ctx.globalAlpha = Math.max(0, this.life / this.maxLife) * 0.8;
-    ctx.fillStyle = this.color;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, Math.max(0, this.radius * (this.life / this.maxLife)), 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-  }
+  draw(ctx) { FX.particle(ctx, this); }
 }
 
 // ============================================================
@@ -3957,23 +4801,7 @@ class Shockwave {
     const t = 1 - (this.life / this.maxLife);
     this.radius = this.maxRadius * t;
   }
-  draw(ctx) {
-    const alpha = Math.max(0, this.life / this.maxLife);
-    ctx.globalAlpha = alpha * 0.6;
-    ctx.strokeStyle = this.color;
-    ctx.lineWidth = 3 * alpha + 1;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    ctx.stroke();
-    // Inner glow ring
-    ctx.globalAlpha = alpha * 0.2;
-    ctx.lineWidth = 12 * alpha;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.lineWidth = 1;
-  }
+  draw(ctx) { FX.shock(ctx, this); }
   isDead() { return this.life <= 0; }
 }
 
@@ -4175,26 +5003,7 @@ class Projectile {
     else if (this.type === 'mine') shape = 'mineShape';
     if (this.splitChildren) shape = 'triangle';
 
-    // Trail
-    for (let i = 0; i < this.trail.length; i++) {
-      const t = this.trail[i];
-      const alpha = (i / this.trail.length) * 0.25;
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = this.color;
-      ctx.beginPath();
-      ctx.arc(t.x, t.y, this.radius * (i / this.trail.length), 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Main body — cached halo blit + crisp shaped fill (no per-frame shadowBlur)
-    ctx.globalAlpha = 1;
-    const halo = glowHalo(this.color, this.radius, this.homing ? 18 : 10);
-    ctx.drawImage(halo, this.x - halo.width / 2, this.y - halo.height / 2);
-    ctx.fillStyle = this.color;
-    ctx.beginPath();
-    const drawAngle = this.type === 'spiral' ? this.spiralAngle : angle;
-    drawShape(ctx, this.x, this.y, this.radius, shape, drawAngle);
-    ctx.fill();
+    FX.shot(ctx, this, shape, this.type === 'spiral' ? this.spiralAngle : angle);
 
     // Type-specific effects
     if (this.homing && this.age < 3) {
@@ -4500,82 +5309,8 @@ class Boss {
   }
 
   draw(ctx) {
-    const pulse = Math.sin(this.pulsePhase) * 0.2 + 0.8;
-
-    // Trail
-    for (let i = 0; i < this.trail.length; i++) {
-      const t = this.trail[i];
-      ctx.globalAlpha = (i / this.trail.length) * 0.15;
-      ctx.fillStyle = this.color;
-      const trailR = this.radius * (i / this.trail.length) * 0.8;
-      ctx.beginPath();
-      drawShape(ctx, t.x, t.y, trailR, this.bossType.shape, this.rotationAngle);
-      ctx.fill();
-    }
-
-    // Serpent segments
-    if (this.bossType.behavior === 'snake') {
-      for (let i = 0; i < this.segments.length; i++) {
-        const seg = this.segments[i];
-        const segR = this.radius * (0.7 - i * 0.15);
-        ctx.globalAlpha = 0.7 - i * 0.15;
-        ctx.shadowColor = this.color;
-        ctx.shadowBlur = 20 * pulse;
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        drawShape(ctx, seg.x, seg.y, segR * pulse, 'diamond', this.rotationAngle + i * 0.5);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      }
-    }
-
-    // Toxic trail segments — glowing poison pools
-    if (this.trailSegments) {
-      for (const ts of this.trailSegments) {
-        const life = 1 - ts.age / ts.maxAge;
-        const tAlpha = 0.6 * life;
-        const radius = 10 * (0.7 + 0.3 * life);
-        // Outer toxic glow
-        ctx.globalAlpha = tAlpha * 0.4;
-        ctx.fillStyle = '#10b981';
-        ctx.shadowColor = '#10b981';
-        ctx.shadowBlur = 15;
-        ctx.beginPath();
-        ctx.arc(ts.x, ts.y, radius * 1.8, 0, Math.PI * 2);
-        ctx.fill();
-        // Inner core
-        ctx.globalAlpha = tAlpha;
-        ctx.shadowBlur = 10;
-        ctx.beginPath();
-        ctx.arc(ts.x, ts.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      }
-    }
-
-    // Outer danger glow
-    ctx.globalAlpha = 0.1 * pulse;
-    ctx.fillStyle = this.color;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius + 20 * pulse, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Main body — shaped
-    ctx.globalAlpha = 0.9;
-    ctx.shadowColor = this.color;
-    ctx.shadowBlur = 30 * pulse;
-    ctx.fillStyle = this.color;
-    ctx.beginPath();
-    drawShape(ctx, this.x, this.y, this.radius * pulse, this.bossType.shape, this.rotationAngle);
-    ctx.fill();
-
-    // Inner core
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = '#fff';
-    ctx.globalAlpha = 0.4 * pulse;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius * 0.4, 0, Math.PI * 2);
-    ctx.fill();
+    FX.bossWake(ctx, this);
+    FX.boss(ctx, this);
 
     // HP indicator — arcs
     ctx.globalAlpha = 0.8;
@@ -4592,7 +5327,7 @@ class Boss {
     // Boss name label
     ctx.globalAlpha = 0.6;
     ctx.fillStyle = this.color;
-    ctx.font = 'bold 9px Courier New';
+    ctx.font = 'bold 11px monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(this.bossType.name.toUpperCase(), this.x, this.y - this.radius - 12);
@@ -4620,15 +5355,9 @@ class Warning {
     this.x = x; this.y = y; this.time = time;
   }
   isExpired(now) { return now - this.time > WARNING_DURATION; }
-  draw(ctx, now) {
+  draw(ctx, now, w, h) {
     const progress = Math.max(0, Math.min(1, (now - this.time) / WARNING_DURATION));
-    ctx.globalAlpha = (1 - progress) * 0.6;
-    ctx.strokeStyle = '#ff3355';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, 8 + progress * 12, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+    FX.warning(ctx, this.x, this.y, progress, w, h);
   }
 }
 
@@ -4643,61 +5372,7 @@ class PowerUp {
   }
   update(dt) { this.age += dt; }
   isExpired() { return this.age > POWERUP_LIFETIME; }
-  draw(ctx) {
-    const pulse = Math.sin(this.age * 3) * 0.4 + 0.6;
-    const timeLeft = POWERUP_LIFETIME - this.age;
-    // Smooth fade out over last 2 seconds — no color change, no blinking
-    const fadeOut = timeLeft < 2 ? Math.max(0, timeLeft / 2) : 1;
-    const expiryScale = timeLeft < 2 ? 0.7 + 0.3 * fadeOut : 1;
-
-    // Rotating dashed ring — instantly distinguishes from bullets
-    ctx.save();
-    ctx.translate(this.x, this.y);
-    ctx.rotate(this.age * 1.5);
-    ctx.globalAlpha = 0.45 * fadeOut;
-    ctx.strokeStyle = this.def.color;
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([5, 5]);
-    ctx.beginPath();
-    ctx.arc(0, 0, (POWERUP_RADIUS + 10 + Math.sin(this.age * 3) * 2) * expiryScale, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.restore();
-
-    // Wider soft outer glow — powerups "breathe" light
-    ctx.globalAlpha = 0.22 * pulse * fadeOut;
-    ctx.fillStyle = this.def.color;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, (POWERUP_RADIUS + 12 + Math.sin(this.age * 2.5) * 4) * expiryScale, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Core orb — brighter with stronger glow
-    ctx.globalAlpha = 0.95 * fadeOut;
-    ctx.shadowColor = this.def.color;
-    ctx.shadowBlur = 28 * pulse;
-    ctx.fillStyle = this.def.color;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, POWERUP_RADIUS * pulse * expiryScale, 0, Math.PI * 2);
-    ctx.fill();
-
-    // White border ring — powerups have a ring, bullets don't
-    ctx.shadowBlur = 0;
-    ctx.globalAlpha = 0.55 * fadeOut;
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, POWERUP_RADIUS * pulse * expiryScale + 1, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Icon text
-    ctx.globalAlpha = fadeOut;
-    ctx.fillStyle = '#fff';
-    ctx.font = `bold ${Math.round(14 * expiryScale)}px Courier New`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(this.def.icon, this.x, this.y + 1);
-    ctx.globalAlpha = 1;
-  }
+  draw(ctx) { FX.pickup(ctx, this); }
 }
 
 // ============================================================
@@ -4706,7 +5381,7 @@ class PowerUp {
 class SoundEngine {
   constructor() {
     this.ctx = null;
-    this.muted = false;
+    this.muted = localStorage.getItem('dodge-ai-muted') === 'true';
     this._volume = parseFloat(localStorage.getItem('dodge-ai-volume') ?? '0.75');
     this.musicPlaying = false;
     this.musicBPM = 88;
@@ -4744,12 +5419,12 @@ class SoundEngine {
       this._compressor.release.value = 0.15;
       this._compressor.connect(this.ctx.destination);
       this._masterGain = this.ctx.createGain();
-      this._masterGain.gain.value = this._volume;
+      this._masterGain.gain.value = this.muted ? 0 : this._volume;
       this._masterGain.connect(this._compressor);
       // Reverb send (convolver with procedural impulse response)
       this._reverb = this._createReverb();
       this._reverbSend = this.ctx.createGain();
-      this._reverbSend.gain.value = 0.2;
+      this._reverbSend.gain.value = 0.4;
       this._reverbSend.connect(this._reverb);
       this._reverb.connect(this._masterGain);
       this._initialized = true;
@@ -4760,7 +5435,7 @@ class SoundEngine {
     const len = this.ctx.sampleRate * 2;
     const impulse = this.ctx.createBuffer(2, len, this.ctx.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
-      const d = impulse.getChannelData(0);
+      const d = impulse.getChannelData(ch);
       for (let i = 0; i < len; i++) {
         d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
       }
@@ -4778,7 +5453,7 @@ class SoundEngine {
 
   setVolume(v) {
     this._volume = Math.max(0, Math.min(1, v));
-    if (this._masterGain) this._masterGain.gain.value = this._volume;
+    this.syncGain();
     localStorage.setItem('dodge-ai-volume', this._volume.toString());
   }
 
@@ -4786,18 +5461,47 @@ class SoundEngine {
 
   toggleMute() {
     this.muted = !this.muted;
-    if (this.muted) this.stopMusic();
+    localStorage.setItem('dodge-ai-muted', String(this.muted));
+    this.syncGain();
     return this.muted;
+  }
+
+  // Keep the score in time while muted, including any already scheduled notes.
+  syncGain() {
+    if (!this._masterGain) return;
+    const gain = this._masterGain.gain;
+    gain.cancelScheduledValues(this.ctx.currentTime);
+    gain.setTargetAtTime(this.muted ? 0 : this._volume, this.ctx.currentTime, .009);
+  }
+
+  // Short glassy notes share the music's reverb and master volume.
+  cue(notes, level = .06, decay = .18) {
+    if (!this._initialized || this.muted) return;
+    notes.forEach((hz, i) => {
+      const t = this.ctx.currentTime + i * .055;
+      const tone = this.ctx.createOscillator();
+      const amp = this.ctx.createGain();
+      tone.frequency.setValueAtTime(hz * 1.08, t);
+      tone.frequency.exponentialRampToValueAtTime(hz, t + .035);
+      amp.gain.setValueAtTime(0, t);
+      amp.gain.linearRampToValueAtTime(level, t + .005);
+      amp.gain.exponentialRampToValueAtTime(.0001, t + decay);
+      tone.connect(amp);
+      amp.connect(this._out());
+      amp.connect(this._reverbSend);
+      tone.start(t);
+      tone.stop(t + decay);
+    });
   }
 
   // --- Background Music ---
   startMusic() {
-    if (!this.ctx || this.musicPlaying || this.muted) return;
+    if (!this.ctx || this.musicPlaying) return;
     this.musicPlaying = true;
     this._measureCount = 0;
     this._chordIndex = -1;
     this._arpStep = 0;
-    this._scheduleMeasure();
+    this._scheduleMeasure(this.ctx.currentTime + .05);
   }
 
   stopMusic() {
@@ -4831,8 +5535,8 @@ class SoundEngine {
     this._targetBPM = 88 + Math.min(this._targetIntensity, 1.0) * 72 + Math.max(0, this._targetIntensity - 1.0) * 40;
   }
 
-  _scheduleMeasure() {
-    if (!this.musicPlaying || this.muted) return;
+  _scheduleMeasure(startTime) {
+    if (!this.musicPlaying) return;
     // Smooth lerp toward target intensity and BPM (15% per measure)
     const lr = 0.15;
     this.musicIntensity += (this._targetIntensity - this.musicIntensity) * lr;
@@ -4840,7 +5544,8 @@ class SoundEngine {
     const beatDur = 60 / this.musicBPM;
     const workaheadMs = 100;
     const measureDur = beatDur * 4;
-    const now = this.ctx.currentTime + 0.05;
+    // Schedule from the audio clock so lookahead never shortens a measure.
+    const now = Math.max(startTime, this.ctx.currentTime + .01);
     // Anchor for beatPulse(): visuals sync to this measure's real schedule
     this._measureStart = now;
     this._beatDur = beatDur;
@@ -4855,6 +5560,19 @@ class SoundEngine {
 
     // === STRINGS PAD (always present — orchestral foundation) ===
     this._scheduleStringPad(chord.notes, now, measureDur + 0.05);
+
+    // A sparse call and response gives way to the faster arpeggio.
+    if (I < .45) {
+      const phrase = this._measureCount % 2 ? [2, 1, 0] : [0, 2, 1];
+      const steps = [.5, 1.75, 3];
+      phrase.forEach((note, i) => {
+        const at = now + steps[i] * beatDur;
+        const hz = chord.notes[note] * (i === 2 ? 4 : 8);
+        const amount = .55 * (1 - fade(.35));
+        this._scheduleArpNote(hz, at, beatDur * .33, amount);
+        this._scheduleArpNote(hz, at + beatDur * .375, beatDur * .28, amount * .27);
+      });
+    }
 
     // === DRUMS ===
     for (let beat = 0; beat < 4; beat++) {
@@ -4935,8 +5653,8 @@ class SoundEngine {
 
     this._measureCount++;
     this._beatTimer = setTimeout(
-      () => this._scheduleMeasure(),
-      measureDur * 1000 - workaheadMs
+      () => this._scheduleMeasure(now + measureDur),
+      (now + measureDur - this.ctx.currentTime) * 1000 - workaheadMs
     );
   }
 
@@ -4969,7 +5687,7 @@ class SoundEngine {
         // Reverb send for spaciousness
         const rs = this.ctx.createGain();
         rs.gain.value = 0.35;
-        lp.connect(rs);
+        g.connect(rs);
         rs.connect(this._reverbSend);
         osc.start(t);
         osc.stop(t + dur + 0.01);
@@ -5088,8 +5806,9 @@ class SoundEngine {
     lp.Q.value = 1;
     const g = this.ctx.createGain();
     const vol = (0.03 + this.musicIntensity * 0.015) * fadeAmt;
-    g.gain.setValueAtTime(vol, t);
-    g.gain.setValueAtTime(vol * 0.6, t + dur * 0.5);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + .005);
+    g.gain.setValueAtTime(vol * 0.45, t + dur * 0.5);
     g.gain.linearRampToValueAtTime(0, t + dur);
     osc.connect(lp);
     lp.connect(g);
@@ -5097,7 +5816,7 @@ class SoundEngine {
     // Arp reverb send
     const rs = this.ctx.createGain();
     rs.gain.value = 0.25;
-    lp.connect(rs);
+    g.connect(rs);
     rs.connect(this._reverbSend);
     osc.start(t);
     osc.stop(t + dur + 0.01);
@@ -5130,7 +5849,7 @@ class SoundEngine {
       // Lead reverb send
       const rs = this.ctx.createGain();
       rs.gain.value = 0.45;
-      lp.connect(rs);
+      g.connect(rs);
       rs.connect(this._reverbSend);
       osc.start(t);
       osc.stop(t + noteLen);
@@ -5138,6 +5857,34 @@ class SoundEngine {
   }
 
   // --- Sound Effects ---
+
+  playPowerup(type) {
+    if (!this._initialized || this.muted) return;
+    const notes = {
+      magnet: [196, 392, 587], shrink: [523, 784, 1046, 1568],
+      vortex: [392, 311, 196, 98], slowmo: [622, 466, 311], emp: [196, 784]
+    };
+    this.cue(notes[type], .085, .42);
+    if (type === 'vortex') this.sweep(96, 480, 1.48, .05);
+  }
+
+  sweep(start, end, length, volume) {
+    if (!this._initialized || this.muted) return;
+    const t = this.ctx.currentTime;
+    const tone = this.ctx.createOscillator();
+    const amp = this.ctx.createGain();
+    tone.type = 'triangle';
+    tone.frequency.setValueAtTime(start,t);
+    tone.frequency.exponentialRampToValueAtTime(end,t+length);
+    amp.gain.setValueAtTime(.0001,t);
+    amp.gain.linearRampToValueAtTime(volume,t+length*(end < start ? .04 : .84));
+    amp.gain.exponentialRampToValueAtTime(.0001,t+length);
+    tone.connect(amp);
+    amp.connect(this._out());
+    amp.connect(this._reverbSend);
+    tone.start(t);
+    tone.stop(t+length);
+  }
 
   playCollect() {
     if (!this.ctx || this.muted) return;
@@ -5234,7 +5981,7 @@ class SoundEngine {
       if (this._reverbSend) {
         const rs = this.ctx.createGain();
         rs.gain.value = 0.5;
-        lp.connect(rs); rs.connect(this._reverbSend);
+        g.connect(rs); rs.connect(this._reverbSend);
       }
       osc.start(t); osc.stop(t + 1.0);
     });
@@ -5386,6 +6133,99 @@ class SoundEngine {
 }
 
 const soundEngine = new SoundEngine();
+
+// The HUD reads simulation time, including freezes, renewals and extended durations.
+const flightHUD = (() => {
+  const byId = id => document.getElementById(id);
+  const timers = ['slowmo','shrink','vortex','magnet'].map(key => {
+    const node = document.createElement('div');
+    node.id = 'pu-' + key;
+    node.className = 'powerup-indicator';
+    node.innerHTML = `
+      <svg class="pu-dial" viewBox="-21 -21 42 42" aria-hidden="true">
+        <circle class="track" r="18"/>
+        <circle class="sweep" r="18" pathLength="100"/>
+        <path d="${FX.glyphs[key]}" transform="scale(1.22)"/>
+      </svg>
+      <span class="pu-name"></span><span class="pu-time" role="timer"></span>`;
+    byId('hud-powerups').appendChild(node);
+    return {key, node, ring:node.querySelector('.sweep'), label:node.querySelector('.pu-name'),
+      time:node.querySelector('.pu-time'), active:false, tenths:-1, forming:false, duration:0};
+  });
+
+  const groups = [byId('hud'),byId('mission'),byId('loadout')];
+  // Read bounds only on resize or changes to the number of visible instruments.
+  const bounds = new Map();
+  function measure() {
+    for (const el of groups) bounds.set(el,el.getBoundingClientRect());
+  }
+  const observer = new ResizeObserver(measure);
+  for (const el of groups) observer.observe(el);
+  window.addEventListener('resize',measure);
+
+  function updateTimers(effects) {
+    for (const item of timers) {
+      const e = effects[item.key];
+      if (item.active !== e.active) {
+        item.active = e.active;
+        item.node.classList.toggle('active',e.active);
+        item.tenths = -1;
+      }
+      if (!e.active) continue;
+      const forming = item.key === 'vortex' && e.delay > 0;
+      const remaining = forming ? e.delay : e.remaining;
+      const tenths = Math.max(1, Math.ceil(remaining * 10 - 1e-7));
+      if (item.tenths === tenths && item.forming === forming && item.duration === e.duration) continue;
+      item.tenths = tenths;
+      item.duration = e.duration;
+      item.forming = forming;
+      item.node.classList.toggle('forming',forming);
+      item.node.classList.toggle('ending',!forming && tenths <= 20);
+      const name = forming ? 'Hole forming' : POWERUP_TYPES[item.key].name;
+      if (item.label.textContent !== name) item.label.textContent = name;
+      const seconds = (tenths/10).toFixed(1);
+      item.time.textContent = seconds;
+      item.time.setAttribute('aria-label', name + ' · ' + seconds + ' seconds');
+      // The 1.5 s formation delay is included in the vortex simulation duration.
+      const span = e.duration - (item.key === 'vortex' ? 1.5 : 0);
+      item.ring.style.strokeDashoffset = forming ? 0 : 100 * (1 - Math.min(1,remaining/span));
+    }
+  }
+
+  const time=byId('hud-time'), dodges=byId('dodge-value'), phase=byId('hud-phase');
+  const title=byId('phase-title'), index=byId('phase-index');
+  const upgrade=byId('next-upgrade'), seconds=byId('upgrade-seconds');
+  function put(el,value) {
+    if (el.textContent !== value) el.textContent = value;
+  }
+  return function paint(g) {
+    put(time,g.gameTime.toFixed(1));
+    put(dodges,String(g.dodgedCount));
+    dodges.parentElement.classList.toggle('pop',g.dodgePopTimer > 0);
+    const def = PHASE_DEFS[g.phase];
+    if (title.textContent !== def.name) {
+      title.textContent=def.name;
+      phase.style.setProperty('--phase-color',def.color);
+    }
+    put(index,'Phase '+String(g.getDisplayPhase()).padStart(2,'0'));
+    const showUpgrade = !g.mpMode && Number.isFinite(g.upgradeTimer);
+    if (upgrade.hidden === showUpgrade) upgrade.hidden = !showUpgrade;
+    if (showUpgrade) {
+      const left = Math.max(0,g.upgradeTimer);
+      const progress = Math.max(0,1-left/UPGRADE_INTERVAL).toFixed(3);
+      if (upgrade.style.getPropertyValue('--progress') !== progress) upgrade.style.setProperty('--progress',progress);
+      put(seconds,Math.ceil(left)+'s');
+      upgrade.classList.toggle('soon',left <= 3);
+    }
+    updateTimers(g.effects);
+    for (const el of groups) {
+      const r = bounds.get(el);
+      if (!r) continue;
+      const {x,y} = g.player;
+      el.classList.toggle('obscured', x>r.left-26 && x<r.right+26 && y>r.top-26 && y<r.bottom+26);
+    }
+  };
+})();
 
 // ============================================================
 // Main Game
@@ -5539,34 +6379,13 @@ class Game {
     this.loadAbilities();
     this.updateStartScreen();
 
-    this.bgStars = [];
-    for (let i = 0; i < 60; i++) {
-      this.bgStars.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 1.2 + 0.3,
-        a: Math.random(),
-      });
+    const embers = document.querySelector('.embers');
+    for (let i = 0; i < 54; i++) {
+      const spark = document.createElement('i');
+      spark.style.cssText = `left:${(i*37)%100}%;top:${(i*23)%100}%;width:1px;height:${2+i%6}px;
+        color:${i%3 ? '#ff4a47' : '#64ddff'};animation-duration:${5+i%7}s;animation-delay:-${i*.8}s`;
+      embers.appendChild(spark);
     }
-
-    this.idleLoop();
-  }
-
-  idleLoop() {
-    if (this.running) return;
-    const ctx = this.ctx;
-    ctx.fillStyle = '#06060f';
-    ctx.fillRect(0, 0, this.w, this.h);
-    const t = Date.now() / 1000;
-    for (const star of this.bgStars) {
-      ctx.globalAlpha = star.a * 0.3 + Math.sin(t + star.x) * 0.08;
-      ctx.fillStyle = '#fff';
-      ctx.beginPath();
-      ctx.arc(star.x, star.y + Math.sin(t * 0.3 + star.x * 0.01) * 2, star.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(() => this.idleLoop());
   }
 
   resize() {
@@ -5766,12 +6585,35 @@ class Game {
     }, { passive: false });
 
 
-    // Mute button
-    document.getElementById('mute-btn').onclick = () => {
-      const muted = soundEngine.toggleMute();
-      document.getElementById('mute-btn').classList.toggle('muted', muted);
-      document.getElementById('mute-btn').innerHTML = muted ? '&#9835;' : '&#9834;';
-    };
+    document.getElementById('btn-patch').onclick = () => document.getElementById('modal-patch').classList.add('show');
+    const soundButtons = ['menu-sound', 'mute-btn'].map(id => document.getElementById(id));
+    soundButtons[1].innerHTML = soundButtons[0].innerHTML;
+    const paintSound = () => soundButtons.forEach(btn => {
+      btn.setAttribute('aria-pressed', !soundEngine.muted);
+      btn.classList.toggle('muted', soundEngine.muted);
+    });
+    paintSound();
+    for (const btn of soundButtons) {
+      btn.onclick = () => {
+        soundEngine.toggleMute();
+        paintSound();
+        soundEngine.cue([440, 660]);
+      };
+    }
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      soundEngine.init();
+      soundEngine.resume();
+      if (!soundButtons.includes(btn) && !btn.closest('.modes') && btn.id !== 'btn-retry') {
+        soundEngine.cue([660, 880], .035, .13);
+      }
+    }, true);
+    document.querySelectorAll('#start-screen button').forEach(btn => {
+      btn.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') soundEngine.cue([880], .018, .09);
+      });
+    });
 
     // Volume slider
     const volSlider = document.getElementById('vol-slider');
@@ -5824,6 +6666,8 @@ class Game {
     document.getElementById('pause-resume-btn').onclick = togglePause;
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        const modal = document.querySelector('.modal-overlay.show');
+        if (modal) { modal.classList.remove('show'); return; }
         if (this.paused) { togglePause(); }
         else if (this.running) { togglePause(); }
       }
@@ -5873,7 +6717,7 @@ class Game {
       document.getElementById('start-screen').classList.remove('hidden');
       document.getElementById('ad-zone').style.display = 'none';
       this.updateStartScreen();
-      this.idleLoop();
+
     };
 
     // Menu modals
@@ -5993,10 +6837,10 @@ class Game {
     const brainPanel = document.getElementById('brain-panel');
     const brainBtn = document.getElementById('btn-toggle-brain');
     if (brainVisible) brainPanel.classList.add('visible');
-    brainBtn.textContent = brainVisible ? 'AI BRAIN: ON' : 'AI BRAIN: OFF';
+    brainBtn.setAttribute('aria-pressed', !!brainVisible);
     brainBtn.onclick = () => {
       const on = brainPanel.classList.toggle('visible');
-      brainBtn.textContent = on ? 'AI BRAIN: ON' : 'AI BRAIN: OFF';
+      brainBtn.setAttribute('aria-pressed', on);
       localStorage.setItem('dodge-ai-brain-visible', on);
     };
 
@@ -6010,26 +6854,9 @@ class Game {
   }
 
   updateStartScreen() {
-    const bests = loadBests();
-    const best = bests.length > 0 ? bests[0].time : 0;
-    const el = document.getElementById('start-best');
-    if (el) el.textContent = best > 0 ? `Best: ${best.toFixed(1)}s` : '';
-
-    // Show rank
-    const rankEl = document.getElementById('start-rank');
-    if (rankEl) {
-      const rank = getRank(this.totalGames);
-      const next = getNextRank(this.totalGames);
-      if (this.totalGames > 0) {
-        let html = `<span class="rank-title" style="color:${rank.color}">${rank.title}</span>`;
-        if (next) {
-          html += `<span class="rank-progress">${next.games - this.totalGames} games to ${next.title}</span>`;
-        }
-        rankEl.innerHTML = html;
-      } else {
-        rankEl.innerHTML = '';
-      }
-    }
+    const best = loadBests()[0]?.time || this.bestTime || 0;
+    document.getElementById('start-best').textContent = best.toFixed(1) + 's';
+    document.getElementById('start-rank').textContent = getRank(this.totalGames).title;
   }
 
   start() {
@@ -6163,6 +6990,9 @@ class Game {
     this.recentCounterMisses = 0;
     this._threatAtCapDuration = 0;
 
+    this.wake = [];
+    if (window.requestIdleCallback) requestIdleCallback(FX.lensPlate);
+    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.player.x = this.w / 2;
     this.player.y = this.h / 2;
     this.player.vx = 0;
@@ -6183,6 +7013,7 @@ class Game {
     soundEngine.init();
     soundEngine.resume();
     soundEngine.startMusic();
+    soundEngine.cue([130.81, 261.63, 392, 784], .1, .45);
 
     // Heat bar visible
     document.getElementById('heat-bar-container').style.display = 'block';
@@ -6423,7 +7254,7 @@ class Game {
         : `<div class="card-level">Lv.${nextLvl}</div>`;
       el.innerHTML = `
         ${levelLabel}
-        <div class="card-icon">${card.icon}</div>
+        <div class="card-icon">${FX.icon(card)}</div>
         <div class="card-name">${card.name}</div>
         <div class="card-rarity">${isOffensive ? 'OFFENSIVE' : isDefensive ? 'DEFENSIVE' : card.rarity}</div>
         <div class="card-desc">${cardDesc}</div>
@@ -6492,6 +7323,7 @@ class Game {
   }
 
   selectUpgrade(id, selectedEl) {
+    soundEngine.cue([311, 466, 622, 932], .07, .35);
     // Prevent double-selection during animation
     if (this._upgradeSelecting) return;
     this._upgradeSelecting = true;
@@ -6602,7 +7434,7 @@ class Game {
       slot.className = 'ub-slot';
       slot.dataset.uid = id;
       slot.style.setProperty('--ub-color', color);
-      slot.innerHTML = `<span class="ub-icon">${def.icon}</span><div class="ub-cd"></div><div class="ub-cd-text"></div><div class="ub-lvl">${lvl}</div>`;
+      slot.innerHTML = `<span class="ub-icon">${FX.icon(def)}</span><div class="ub-cd"></div><div class="ub-cd-text"></div><div class="ub-lvl">${lvl}</div>`;
       bar.appendChild(slot);
     }
   }
@@ -6707,13 +7539,9 @@ class Game {
         // On cooldown — show grey sweep
         const pct = (info.timer / info.max) * 100;
         cdEl.style.setProperty('--cd-pct', pct + '%');
-        // Show seconds remaining for cooldowns > 1s
-        if (info.timer > 1) {
-          cdText.textContent = Math.ceil(info.timer);
-          cdText.classList.add('show');
-        } else {
-          cdText.classList.remove('show');
-        }
+        const label = info.timer > 1 ? String(Math.ceil(info.timer)) : (Math.ceil(info.timer*10)/10).toFixed(1);
+        if (cdText.textContent !== label) cdText.textContent = label;
+        cdText.classList.add('show');
         slot.classList.remove('ub-active');
       } else {
         // Ready
@@ -7361,6 +8189,7 @@ class Game {
         // Black hole just opened — shockwave burst
         if (wasPending && this.effects.vortex.delay <= 0) {
           this.effects.vortex.delay = 0;
+          soundEngine.sweep(220, 33, 1.3, .26);
           const bx = this.effects.vortex.x, by = this.effects.vortex.y;
           this.shockwaves.push(new Shockwave(bx, by, 120, '#a855f7', 0.6));
           this.shockwaves.push(new Shockwave(bx, by, 60, '#fff', 0.3));
@@ -8567,7 +9396,7 @@ class Game {
 
   collectPowerup(pu) {
     const def = pu.def;
-    soundEngine.playCollect();
+    soundEngine.playPowerup(pu.type);
     this.powerupsCollected = (this.powerupsCollected || 0) + 1;
     trackGA('powerup_collected', { powerup_type: pu.type, time_s: parseFloat(this.gameTime.toFixed(1)) });
 
@@ -8734,6 +9563,7 @@ class Game {
           -Math.cos(a) * 60, -Math.sin(a) * 60, 1.4, '#a855f7', 2
         ));
       }
+      FX.lensPlate();
       this.effects.vortex.active = true;
       this.effects.vortex.delay = 1.5;
       const vortexBonus = (this.upgrades.eventHorizon || 0) * 2 + (this.upgrades.denseCore || 0) * 1;
@@ -9268,8 +10098,7 @@ class Game {
   renderDeathFrame() {
     // Freeze frame: dim the scene and show prominent death indicator
     const ctx = this.ctx;
-    ctx.fillStyle = '#06060f';
-    ctx.fillRect(0, 0, this.w, this.h);
+    FX.arena(ctx,this,PHASE_DEFS[this.phase].color,0);
     for (const p of this.projectiles) p.draw(ctx);
     for (const sw of this.shockwaves) sw.draw(ctx);
     // Dark overlay so indicator pops
@@ -9408,6 +10237,7 @@ class Game {
       const rank = rows.filter(r => r.time_s > t).length + 1;
       const statusEl = document.getElementById('go-lb-status');
       if (statusEl.textContent) return; // submit already in-flight; don't clobber
+      if (_lbOffline) return;
       if (!rows || rows.length === 0) {
         statusEl.textContent = 'Be the first on the board!';
         statusEl.className = 'lb-status success';
@@ -9428,7 +10258,7 @@ class Game {
     });
 
     document.getElementById('gameover-screen').classList.add('show');
-    document.getElementById('ad-zone').style.display = 'flex';
+
     this.updateStartScreen();
   }
 
@@ -9570,13 +10400,40 @@ class Game {
     }, 'image/png');
   }
 
+  drawWake(ctx, radius, color, alpha) {
+    if (this.reducedMotion) return;
+    const trail = this.wake;
+    const now = performance.now();
+    const {x,y} = this.player;
+    const last = trail[trail.length-1];
+    if (last && Math.hypot(last.x-x,last.y-y)>160) trail.length = 0;
+    trail.push({x,y,time:now});
+    while (trail[0].time < now-145 || trail.length>32) trail.shift();
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i=1; i<trail.length; i++) {
+      const p = trail[i], prev = trail[i-1];
+      if (Math.abs(p.x-prev.x)+Math.abs(p.y-prev.y)<1) continue;
+      const life = 1-(now-p.time)/145;
+      ctx.beginPath();
+      ctx.moveTo(prev.x,prev.y);
+      ctx.lineTo(p.x,p.y);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = life * alpha * .19;
+      ctx.lineWidth = radius * 1.6 * life;
+      ctx.stroke();
+      ctx.globalAlpha = life * alpha * .48;
+      ctx.lineWidth = radius * .38 * life;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   render() {
     const ctx = this.ctx;
     const w = this.w;
     const h = this.h;
-
-    ctx.fillStyle = '#06060f';
-    ctx.fillRect(0, 0, w, h);
 
     // Phase atmosphere: the arena breathes in the current phase color and
     // pulses with the music beat as the threat level rises
@@ -9587,6 +10444,7 @@ class Game {
     if (!(this._beatSmooth >= 0)) this._beatSmooth = 0;
     this._beatSmooth += (beatRaw - this._beatSmooth) * 0.35;
     const beat = this._beatSmooth;
+    FX.arena(ctx, this, phaseCol, beat);
     const tintA = 0.05 + 0.10 * (this.threatLevel || 0) + 0.07 * beat * (0.3 + (this.threatLevel || 0));
     ctx.globalAlpha = Math.min(0.2, tintA);
     ctx.drawImage(bgTint(phaseCol), 0, 0, w, h);
@@ -9611,19 +10469,19 @@ class Game {
       ctx.translate(-cx, -cy);
     }
 
-    // Slowmo tint (eased with blend)
-    if (this.effects.slowmo.blend > 0.01) {
-      ctx.globalAlpha = 0.04 * this.effects.slowmo.blend;
-      ctx.fillStyle = 'rgb(59, 130, 246)';
-      ctx.fillRect(0, 0, w, h);
-      ctx.globalAlpha = 1;
+    if (this.effects.slowmo.blend > .01) {
+      FX.timeField(ctx,w,h,this.gameTime,this.effects.slowmo.blend);
     }
 
-    // Grid
-    ctx.strokeStyle = 'rgba(255,255,255,0.02)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x < w; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 0; y < h; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    // Render lensing beneath the playfield so no hazard or pickup is occluded.
+    const hole = this.effects.vortex;
+    if (hole.active) {
+      FX.vortex(ctx,hole.x,hole.y,55 + (this.upgrades.eventHorizon || 0)*14,
+        this.gameTime,hole.delay,hole.remaining);
+    }
+    for (const mv of this.miniVortices) {
+      FX.vortex(ctx,mv.x,mv.y,18,this.gameTime,0,mv.life,true);
+    }
 
     // Singularity: shrinking arena boundary + dead zones
     if (this.arenaInset > 0) {
@@ -9668,107 +10526,13 @@ class Game {
       ctx.setLineDash([]);
     }
 
-    // Dead zones (with warning phase)
-    for (const dz of this.deadZones) {
-      const wobble = Math.sin(this.gameTime * 3 + dz.x) * 3;
-      const r = dz.radius + wobble;
-      const pulse = 0.7 + Math.sin(this.gameTime * 5 + dz.y) * 0.3;
+    for (const zone of this.deadZones) FX.hazard(ctx,zone,this.gameTime);
 
-      if (dz.warn > 0) {
-        // === WARNING PHASE: pulsing ring expanding to final size ===
-        const warnPct = 1 - dz.warn / 1.5; // 0 → 1
-        const warnR = r * (0.3 + 0.7 * warnPct);
-        const fastPulse = 0.4 + Math.sin(this.gameTime * 12) * 0.6;
-        // Expanding dashed ring
-        ctx.globalAlpha = (0.3 + 0.5 * warnPct) * fastPulse;
-        ctx.strokeStyle = '#f43f5e';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.arc(dz.x, dz.y, warnR, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        // Warning exclamation
-        ctx.globalAlpha = (0.4 + 0.4 * warnPct) * fastPulse;
-        ctx.fillStyle = '#f43f5e';
-        ctx.font = `bold ${Math.max(16, r * 0.8)}px monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.shadowColor = '#f43f5e';
-        ctx.shadowBlur = 10;
-        ctx.fillText('\u26A0', dz.x, dz.y);
-        ctx.shadowBlur = 0;
-        ctx.globalAlpha = 1;
-        ctx.textBaseline = 'alphabetic';
-        continue;
-      }
-
-      // === ACTIVE (lethal) PHASE ===
-      const fadeIn = Math.min(1, (dz.maxLife - dz.life) / 0.5);
-      const fadeOut = Math.min(1, dz.life / 1.0);
-      const alpha = Math.min(fadeIn, fadeOut);
-      // Outer danger glow
-      ctx.globalAlpha = alpha * 0.2 * pulse;
-      ctx.fillStyle = '#f43f5e';
-      ctx.beginPath();
-      ctx.arc(dz.x, dz.y, r + 15, 0, Math.PI * 2);
-      ctx.fill();
-      // Core fill — darker, more solid
-      ctx.globalAlpha = alpha * 0.45;
-      ctx.fillStyle = '#7f1d1d';
-      ctx.beginPath();
-      ctx.arc(dz.x, dz.y, r, 0, Math.PI * 2);
-      ctx.fill();
-      // Hazard ring — thick pulsing border
-      ctx.globalAlpha = alpha * 0.7 * pulse;
-      ctx.strokeStyle = '#f43f5e';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(dz.x, dz.y, r, 0, Math.PI * 2);
-      ctx.stroke();
-      // Skull symbol in center
-      ctx.globalAlpha = alpha * 0.8;
-      ctx.fillStyle = '#f43f5e';
-      ctx.font = `bold ${Math.max(14, r * 0.7)}px monospace`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.shadowColor = '#f43f5e';
-      ctx.shadowBlur = 8;
-      ctx.fillText('\u2620', dz.x, dz.y);
-      ctx.shadowBlur = 0;
-      // Rotating warning dashes around the ring
-      ctx.globalAlpha = alpha * 0.5;
-      ctx.lineWidth = 2;
-      const dashCount = 8;
-      const rotSpeed = this.gameTime * 2 + dz.x * 0.01;
-      for (let d = 0; d < dashCount; d++) {
-        const a = rotSpeed + (d / dashCount) * Math.PI * 2;
-        const x1 = dz.x + Math.cos(a) * (r + 4);
-        const y1 = dz.y + Math.sin(a) * (r + 4);
-        const x2 = dz.x + Math.cos(a) * (r + 10);
-        const y2 = dz.y + Math.sin(a) * (r + 10);
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-      ctx.textBaseline = 'alphabetic';
-    }
-
-    // Stars
-    for (const star of this.bgStars) {
-      ctx.globalAlpha = star.a * 0.3;
-      ctx.fillStyle = '#fff';
-      ctx.beginPath();
-      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
+    if (this.upgrades.cometTrail && this.cometTrail.length) FX.comet(ctx,this);
 
     // Warnings
     const now = this.gameTime * 1000;
-    for (const wr of this.warnings) wr.draw(ctx, now);
+    for (const wr of this.warnings) wr.draw(ctx, now, w, h);
 
     // Power-ups (with Force Pull glow indicator)
     if (this.upgrades.magnetize) {
@@ -9882,294 +10646,9 @@ class Game {
         if (this.mpClient.debuffs.identityCrisis >= 2) pr = PROJECTILE_RADIUS; // visually shrink to projectile size
       }
 
-      // Personal Space force field
       if (this.effects.magnet.active) {
-        const px = this.player.x, py = this.player.y;
-        const gt = this.gameTime;
-        const fieldR = 180 + (this.upgrades.fortress || 0) * 45;
-        const rem = this.effects.magnet.remaining;
-        const dur = this.effects.magnet.duration;
-        const life = Math.min(1, rem / (dur * 0.2)); // fade in last 20%
-
-        // Outer energy field gradient
-        const fieldGrad = ctx.createRadialGradient(px, py, 40, px, py, fieldR);
-        fieldGrad.addColorStop(0, 'rgba(249, 115, 22, 0)');
-        fieldGrad.addColorStop(0.6, 'rgba(249, 115, 22, 0.06)');
-        fieldGrad.addColorStop(0.85, 'rgba(249, 115, 22, 0.12)');
-        fieldGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
-        ctx.globalAlpha = life;
-        ctx.fillStyle = fieldGrad;
-        ctx.beginPath();
-        ctx.arc(px, py, fieldR, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Rotating hex shield segments
-        for (let i = 0; i < 6; i++) {
-          const segAngle = (i / 6) * Math.PI * 2 + gt * 0.5;
-          const segArc = Math.PI / 4;
-          const pulse = 0.8 + Math.sin(gt * 6 + i * 1.2) * 0.2;
-          ctx.globalAlpha = (0.25 * pulse) * life;
-          ctx.strokeStyle = '#fb923c';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.arc(px, py, fieldR * 0.95, segAngle, segAngle + segArc);
-          ctx.stroke();
-        }
-
-        // Inner rotating rings
-        for (let r = 0; r < 3; r++) {
-          const ringR = 60 + r * 40;
-          const ringSpeed = (r % 2 === 0 ? 1 : -1) * (1.5 - r * 0.3);
-          const ringAlpha = (0.15 - r * 0.03) * life;
-          ctx.globalAlpha = ringAlpha;
-          ctx.strokeStyle = r === 0 ? '#fff' : '#f97316';
-          ctx.lineWidth = 1.5;
-          ctx.setLineDash([8, 12]);
-          ctx.beginPath();
-          ctx.arc(px, py, ringR, gt * ringSpeed, gt * ringSpeed + Math.PI * 1.5);
-          ctx.stroke();
-        }
-        ctx.setLineDash([]);
-
-        // Energy sparks at the boundary
-        for (let i = 0; i < 12; i++) {
-          const a = (i / 12) * Math.PI * 2 + gt * 2;
-          const sparkR = fieldR + Math.sin(gt * 8 + i * 3) * 8;
-          ctx.globalAlpha = (0.4 + Math.sin(gt * 12 + i) * 0.3) * life;
-          ctx.fillStyle = '#fbbf24';
-          ctx.beginPath();
-          ctx.arc(px + Math.cos(a) * sparkR, py + Math.sin(a) * sparkR, 1.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      // === BLACK HOLE (Interstellar-style) ===
-      if (this.effects.vortex.active) {
-        const vx = this.effects.vortex.x;
-        const vy = this.effects.vortex.y;
-        const totalDur = this.effects.vortex.duration;
-        const rem = this.effects.vortex.remaining;
-        const delay = this.effects.vortex.delay;
-        const gt = this.gameTime;
-
-        ctx.save();
-
-        if (delay > 0) {
-          // --- FORMING PHASE: warning ripple + growing singularity ---
-          const formProgress = 1 - (delay / 1.5); // 0 -> 1 over 1.5s
-          const warningR = 40 * formProgress;
-
-          // Pulsing warning rings expanding outward
-          for (let r = 0; r < 3; r++) {
-            const ringPhase = (formProgress * 3 + r * 0.33) % 1;
-            const ringR = ringPhase * 120;
-            ctx.globalAlpha = (1 - ringPhase) * 0.3 * formProgress;
-            ctx.strokeStyle = '#a855f7';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(vx, vy, ringR, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-
-          // Growing dark core
-          ctx.globalAlpha = formProgress * 0.8;
-          const formGrad = ctx.createRadialGradient(vx, vy, 0, vx, vy, warningR);
-          formGrad.addColorStop(0, '#000');
-          formGrad.addColorStop(0.6, 'rgba(88, 28, 135, 0.6)');
-          formGrad.addColorStop(1, 'rgba(168, 85, 247, 0)');
-          ctx.fillStyle = formGrad;
-          ctx.beginPath();
-          ctx.arc(vx, vy, warningR, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Flickering sparks converging
-          for (let i = 0; i < 8; i++) {
-            const a = (i / 8) * Math.PI * 2 + gt * 4;
-            const sparkR = (1 - formProgress) * 80 + 10;
-            ctx.globalAlpha = 0.5 * formProgress;
-            ctx.fillStyle = '#c084fc';
-            ctx.beginPath();
-            ctx.arc(vx + Math.cos(a) * sparkR, vy + Math.sin(a) * sparkR, 2, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-        } else {
-          // --- ACTIVE BLACK HOLE (Gargantua-style) ---
-          const activeDur = totalDur - 1.5;
-          const activeRem = rem;
-          const life = Math.min(1, activeRem / (activeDur * 0.8));
-          const baseR = 55;
-          const pulse = 1 + Math.sin(gt * 3) * 0.04;
-          const coreR = baseR * pulse;
-          const diskRotation = gt * 0.6;
-          const diskTilt = 0.3; // how squashed the horizontal disk is
-
-          // Outer gravitational lensing glow
-          const lensR = coreR * 6;
-          const lensGrad = ctx.createRadialGradient(vx, vy, coreR * 1.8, vx, vy, lensR);
-          lensGrad.addColorStop(0, 'rgba(180, 100, 30, 0.12)');
-          lensGrad.addColorStop(0.4, 'rgba(120, 60, 20, 0.05)');
-          lensGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx.globalAlpha = life;
-          ctx.fillStyle = lensGrad;
-          ctx.beginPath();
-          ctx.arc(vx, vy, lensR, 0, Math.PI * 2);
-          ctx.fill();
-
-          // === HORIZONTAL ACCRETION DISK (thick, filled bands) ===
-          // Back half of disk (behind the black hole)
-          const diskR = coreR * 4;
-
-          // Outer warm glow band
-          ctx.globalAlpha = 0.35 * life;
-          ctx.fillStyle = '#92400e';
-          ctx.beginPath();
-          ctx.ellipse(vx, vy, diskR * 1.1, diskR * 1.1 * diskTilt, diskRotation, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Main accretion disk — gradient fill
-          const diskGrad = ctx.createRadialGradient(vx, vy, coreR * 1.4, vx, vy, diskR);
-          diskGrad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
-          diskGrad.addColorStop(0.15, 'rgba(251, 191, 36, 0.8)');
-          diskGrad.addColorStop(0.4, 'rgba(234, 138, 40, 0.6)');
-          diskGrad.addColorStop(0.7, 'rgba(146, 64, 14, 0.35)');
-          diskGrad.addColorStop(1, 'rgba(80, 30, 5, 0)');
-
-          // Draw filled accretion disk ellipse
-          ctx.save();
-          ctx.translate(vx, vy);
-          ctx.rotate(diskRotation);
-          ctx.scale(1, diskTilt);
-          ctx.globalAlpha = 0.85 * life;
-          ctx.fillStyle = diskGrad;
-          ctx.beginPath();
-          ctx.arc(0, 0, diskR, 0, Math.PI * 2);
-          ctx.fill();
-          // Bright inner edge
-          ctx.globalAlpha = 0.6 * life;
-          ctx.strokeStyle = 'rgba(255, 230, 180, 0.7)';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.arc(0, 0, coreR * 1.6, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-
-          // === GRAVITATIONAL LENSING RING (light bent over the top) ===
-          // This is the vertical ring of light arcing over/under the black hole
-          ctx.save();
-          ctx.translate(vx, vy);
-          ctx.rotate(diskRotation);
-
-          // Outer lensing arc (wider, dimmer)
-          ctx.globalAlpha = 0.25 * life;
-          ctx.strokeStyle = '#d4a050';
-          ctx.lineWidth = 8;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, coreR * 1.55, diskR * 0.75, 0, 0, Math.PI * 2);
-          ctx.stroke();
-
-          // Inner lensing arc (bright, sharp)
-          ctx.globalAlpha = 0.5 * life;
-          ctx.strokeStyle = '#ffe4b5';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, coreR * 1.45, diskR * 0.65, 0, 0, Math.PI * 2);
-          ctx.stroke();
-
-          ctx.restore();
-
-          // === EVENT HORIZON (pitch black sphere) ===
-          // Dark gradient — black center fading to dark purple edge
-          ctx.globalAlpha = 1;
-          const bhGrad = ctx.createRadialGradient(vx, vy, 0, vx, vy, coreR * 1.4);
-          bhGrad.addColorStop(0, '#000');
-          bhGrad.addColorStop(0.65, '#000');
-          bhGrad.addColorStop(0.85, 'rgba(20, 5, 30, 0.95)');
-          bhGrad.addColorStop(1, 'rgba(60, 20, 80, 0.7)');
-          ctx.fillStyle = bhGrad;
-          ctx.beginPath();
-          ctx.arc(vx, vy, coreR * 1.4, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Front half of accretion disk (in front of the black sphere)
-          ctx.save();
-          ctx.translate(vx, vy);
-          ctx.rotate(diskRotation);
-          ctx.scale(1, diskTilt);
-          // Clip to only draw below center (front of disk)
-          ctx.beginPath();
-          ctx.rect(-diskR * 1.2, 0, diskR * 2.4, diskR * 1.2);
-          ctx.clip();
-          ctx.globalAlpha = 0.75 * life;
-          ctx.fillStyle = diskGrad;
-          ctx.beginPath();
-          ctx.arc(0, 0, diskR, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-
-          // === PHOTON RING (thin bright ring at event horizon edge) ===
-          ctx.globalAlpha = (0.7 + Math.sin(gt * 10) * 0.15) * life;
-          ctx.strokeStyle = '#fbbf24';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(vx, vy, coreR * 1.42, 0, Math.PI * 2);
-          ctx.stroke();
-
-          // Subtle shimmer particles along the disk
-          for (let i = 0; i < 16; i++) {
-            const angle = (i / 16) * Math.PI * 2 + gt * 0.8;
-            const orbitR = coreR * 2 + (i % 3) * 18;
-            const px = vx + Math.cos(angle) * orbitR;
-            const py = vy + Math.sin(angle) * orbitR * diskTilt;
-            ctx.globalAlpha = (0.3 + Math.sin(gt * 4 + i) * 0.3) * life;
-            ctx.fillStyle = i % 3 === 0 ? '#fff' : '#fbbf24';
-            ctx.beginPath();
-            ctx.arc(px, py, 1.5, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        ctx.restore();
-      }
-
-      // SINGULARITY ENGINE: render mini-vortices
-      for (const mv of this.miniVortices) {
-        const life = mv.life / mv.maxLife;
-        const gt = this.gameTime;
-        const pulse = 1 + Math.sin(gt * 5) * 0.08;
-        const coreR = 18 * pulse * life;
-        ctx.save();
-        // Outer pull glow
-        const pullGrad = ctx.createRadialGradient(mv.x, mv.y, coreR, mv.x, mv.y, mv.radius * life);
-        pullGrad.addColorStop(0, 'rgba(192, 132, 252, 0.15)');
-        pullGrad.addColorStop(1, 'rgba(192, 132, 252, 0)');
-        ctx.globalAlpha = life;
-        ctx.fillStyle = pullGrad;
-        ctx.beginPath();
-        ctx.arc(mv.x, mv.y, mv.radius * life, 0, Math.PI * 2);
-        ctx.fill();
-        // Dark core
-        const coreGrad = ctx.createRadialGradient(mv.x, mv.y, 0, mv.x, mv.y, coreR);
-        coreGrad.addColorStop(0, '#000');
-        coreGrad.addColorStop(0.6, 'rgba(88, 28, 135, 0.8)');
-        coreGrad.addColorStop(1, 'rgba(168, 85, 247, 0)');
-        ctx.globalAlpha = life * 0.9;
-        ctx.fillStyle = coreGrad;
-        ctx.beginPath();
-        ctx.arc(mv.x, mv.y, coreR, 0, Math.PI * 2);
-        ctx.fill();
-        // Spinning sparks
-        for (let i = 0; i < 6; i++) {
-          const a = (i / 6) * Math.PI * 2 + gt * 3;
-          const sparkR = coreR * 1.8;
-          ctx.globalAlpha = life * 0.6;
-          ctx.fillStyle = '#c084fc';
-          ctx.beginPath();
-          ctx.arc(mv.x + Math.cos(a) * sparkR, mv.y + Math.sin(a) * sparkR, 1.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
+        FX.field(ctx,this.player.x,this.player.y,180+(this.upgrades.fortress || 0)*45,
+          this.gameTime,'#ff8727',Math.min(1,this.effects.magnet.remaining),true);
       }
 
       // Time Warp screen tint
@@ -10181,39 +10660,11 @@ class Game {
       // Phase Shift / Ghost Protocol transparency
       let ghostAlpha = (this.abilities.phaseShift.active || this.ghostActive) ? 0.35 : 1;
 
-      // Pulsing ring — makes player easy to locate
-      const ringPulse = Math.sin(this.gameTime * 5) * 0.15 + 0.85;
-      ctx.globalAlpha = 0.35 * ghostAlpha * ringPulse;
-      ctx.strokeStyle = playerColor;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(this.player.x, this.player.y, pr + 10 + Math.sin(this.gameTime * 3) * 2, 0, Math.PI * 2);
-      ctx.stroke();
+      if (!this.mpClient?.debuffs.identityCrisis) {
+        this.drawWake(ctx, pr, playerColor, ghostAlpha);
+      }
 
-      // Outer glow (stronger)
-      ctx.shadowColor = playerColor;
-      ctx.shadowBlur = 35;
-      ctx.globalAlpha = 0.25 * ghostAlpha;
-      ctx.fillStyle = playerColor;
-      ctx.beginPath();
-      ctx.arc(this.player.x, this.player.y, pr + 8, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Core
-      ctx.globalAlpha = ghostAlpha;
-      ctx.fillStyle = playerColor;
-      ctx.beginPath();
-      ctx.arc(this.player.x, this.player.y, pr, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Bright inner dot
-      ctx.globalAlpha = ghostAlpha;
-      ctx.fillStyle = '#fff';
-      ctx.beginPath();
-      ctx.arc(this.player.x, this.player.y, pr * 0.45, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.globalAlpha = 1;
+      FX.pilot(ctx,this.player.x,this.player.y,pr,playerColor,this.gameTime,ghostAlpha);
 
       // Streak visual effects
       if (this.streak.tier >= 1) {
@@ -10252,76 +10703,10 @@ class Game {
 
       // --- Upgrade visual effects ---
 
-      // Comet Trail: glowing trail behind player (blue+electric when THUNDERPATH)
-      if (this.upgrades.cometTrail && this.cometTrail.length > 1) {
-        const isTP = !!this.evolutions.thunderpath;
-        const trailColor = isTP ? '#38bdf8' : '#ff6600';
-        ctx.lineCap = 'round';
-        for (let t = 0; t < this.cometTrail.length; t++) {
-          const tp = this.cometTrail[t];
-          const alpha = (tp.life / tp.maxLife) * 0.4;
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = trailColor;
-          ctx.shadowColor = trailColor;
-          ctx.shadowBlur = isTP ? 14 : 8;
-          ctx.beginPath();
-          ctx.arc(tp.x, tp.y, 6 + 3 * this.upgrades.cometTrail, 0, Math.PI * 2);
-          ctx.fill();
-          // THUNDERPATH: electric arcs between adjacent trail points
-          if (isTP && t > 0) {
-            const prev = this.cometTrail[t - 1];
-            ctx.globalAlpha = alpha * 0.6;
-            ctx.strokeStyle = '#38bdf8';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(prev.x, prev.y);
-            // Jagged lightning segment
-            const mx = (prev.x + tp.x) / 2 + (Math.random() - 0.5) * 12;
-            const my = (prev.y + tp.y) / 2 + (Math.random() - 0.5) * 12;
-            ctx.lineTo(mx, my);
-            ctx.lineTo(tp.x, tp.y);
-            ctx.stroke();
-          }
-        }
-        ctx.shadowBlur = 0;
-        ctx.globalAlpha = 1;
-      }
-
-
-
-      // Orbital Guard: spinning cyan orb(s)
       if (this.upgrades.orbitalGuard) {
-        const orbCount = this.evolutions.extinction ? 6 : this.upgrades.orbitalGuard;
-        for (let o = 0; o < orbCount; o++) {
-          const angle = this.orbitalAngle + (o * Math.PI * 2 / orbCount);
-          const orbX = this.player.x + Math.cos(angle) * 60;
-          const orbY = this.player.y + Math.sin(angle) * 60;
-          // Energy dash: thick arc streak instead of circle
-          const dashLen = 0.45; // arc length in radians
-          ctx.globalAlpha = 0.12;
-          ctx.strokeStyle = '#00e5ff';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(this.player.x, this.player.y, 60, angle - dashLen * 2.5, angle - dashLen);
-          ctx.stroke();
-          // Main dash body
-          ctx.globalAlpha = 0.85;
-          ctx.shadowColor = '#00e5ff';
-          ctx.shadowBlur = 12;
-          ctx.strokeStyle = '#00e5ff';
-          ctx.lineWidth = 6;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.arc(this.player.x, this.player.y, 60, angle - dashLen, angle);
-          ctx.stroke();
-          // Bright core
-          ctx.strokeStyle = '#fff';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(this.player.x, this.player.y, 60, angle - dashLen * 0.6, angle);
-          ctx.stroke();
-          ctx.shadowBlur = 0;
-          ctx.lineCap = 'butt';
+        const count = this.evolutions.extinction ? 6 : this.upgrades.orbitalGuard;
+        for (let i=0; i<count; i++) {
+          FX.guard(ctx,this.player.x,this.player.y,this.orbitalAngle+i*2*Math.PI/count);
         }
       }
 
@@ -10345,55 +10730,14 @@ class Game {
           const angle = this.deathRayAngle + (b * Math.PI * 2 / beamCount);
           const ex = this.player.x + Math.cos(angle) * beamLen;
           const ey = this.player.y + Math.sin(angle) * beamLen;
-          // Wide red glow
-          ctx.globalAlpha = 0.12 * flicker;
-          ctx.strokeStyle = '#ff4444';
-          ctx.lineWidth = 18;
-          ctx.beginPath();
-          ctx.moveTo(this.player.x, this.player.y);
-          ctx.lineTo(ex, ey);
-          ctx.stroke();
-          // Core beam
-          ctx.globalAlpha = 0.45 * flicker;
-          ctx.strokeStyle = '#ff6666';
-          ctx.lineWidth = 6;
-          ctx.beginPath();
-          ctx.moveTo(this.player.x, this.player.y);
-          ctx.lineTo(ex, ey);
-          ctx.stroke();
-          // White inner
-          ctx.globalAlpha = 0.7 * flicker;
-          ctx.strokeStyle = '#fff';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(this.player.x, this.player.y);
-          ctx.lineTo(ex, ey);
-          ctx.stroke();
+          FX.beam(ctx,this.player.x,this.player.y,ex,ey,'#ff4433',flicker,this.gameTime);
         }
-        // Center glow
-        ctx.globalAlpha = 0.3 * flicker;
-        ctx.fillStyle = '#ff4444';
-        ctx.shadowColor = '#ff4444';
-        ctx.shadowBlur = 20;
-        ctx.beginPath();
-        ctx.arc(this.player.x, this.player.y, 15 + 5 * lvl, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.globalAlpha = 1;
       }
 
       // Gravity Well: subtle distortion ring (MAGNETAR: 1.5x bigger)
       if (this.upgrades.gravityWell) {
         const wellR = (100 + 30 * this.upgrades.gravityWell) * (this.evolutions.magnetar ? 1.5 : 1);
-        ctx.globalAlpha = 0.08 + 0.03 * this.upgrades.gravityWell;
-        ctx.strokeStyle = '#818cf8';
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([4, 6]);
-        ctx.beginPath();
-        ctx.arc(this.player.x, this.player.y, wellR, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.globalAlpha = 1;
+        FX.field(ctx,this.player.x,this.player.y,wellR,this.gameTime,'#8b92ff',.36);
       }
 
       // DODGE INSTINCT: shimmer aura + flash during i-frames
@@ -10435,25 +10779,7 @@ class Game {
       // DENSE CORE: visible distortion ring around player
       if (this.upgrades.denseCore) {
         const dcR = 70 + 30 * this.upgrades.denseCore;
-        const pulse = 0.7 + Math.sin(this.gameTime * 3) * 0.3;
-        ctx.globalAlpha = (0.06 + 0.03 * this.upgrades.denseCore) * pulse;
-        ctx.strokeStyle = '#a78bfa';
-        ctx.shadowColor = '#a78bfa';
-        ctx.shadowBlur = 8;
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([3, 5]);
-        ctx.beginPath();
-        ctx.arc(this.player.x, this.player.y, dcR, 0, Math.PI * 2);
-        ctx.stroke();
-        // Inner glow ring
-        ctx.globalAlpha = 0.04 * this.upgrades.denseCore;
-        ctx.lineWidth = dcR * 0.4;
-        ctx.beginPath();
-        ctx.arc(this.player.x, this.player.y, dcR * 0.7, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.shadowBlur = 0;
-        ctx.globalAlpha = 1;
+        FX.field(ctx,this.player.x,this.player.y,dcR,-this.gameTime,'#b47fff',.39);
       }
 
       // OVERDRIVE: heat glow around player
@@ -10474,19 +10800,7 @@ class Game {
       for (const decoy of this.decoys) {
         const alpha = (decoy.life / decoy.maxLife) * 0.5;
         const pulse = 0.8 + Math.sin(this.gameTime * 8) * 0.2;
-        ctx.globalAlpha = alpha * pulse;
-        ctx.fillStyle = '#a855f7';
-        ctx.shadowColor = '#a855f7';
-        ctx.shadowBlur = 15;
-        ctx.beginPath();
-        ctx.arc(decoy.x, decoy.y, pr * 0.8, 0, Math.PI * 2);
-        ctx.fill();
-        // Ring
-        ctx.strokeStyle = '#c084fc';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(decoy.x, decoy.y, 20 + 10 * Math.sin(this.gameTime * 4), 0, Math.PI * 2);
-        ctx.stroke();
+        FX.pilot(ctx,decoy.x,decoy.y,pr,'#bd7eff',this.gameTime,alpha*pulse);
         // "DECOY" label
         ctx.globalAlpha = alpha * 0.7;
         ctx.fillStyle = '#c084fc';
@@ -10501,51 +10815,11 @@ class Game {
       if (this.echoGhost && this.echoGhost.currentX !== undefined) {
         const gx = this.echoGhost.currentX, gy = this.echoGhost.currentY;
         const alpha = 0.3 + Math.sin(this.gameTime * 8) * 0.1;
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = '#38bdf8';
-        ctx.shadowColor = '#38bdf8';
-        ctx.shadowBlur = 15;
-        ctx.beginPath();
-        ctx.arc(gx, gy, pr * 0.8, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = alpha * 0.6;
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(gx, gy, pr * 0.4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.globalAlpha = 1;
+        FX.pilot(ctx,gx,gy,pr,'#38bdf8',this.gameTime,alpha);
       }
 
-      // Storm Runner: lightning bolts
-      if (this._lightningBolts && this._lightningBolts.length > 0) {
-        for (const bolt of this._lightningBolts) {
-          ctx.globalAlpha = bolt.life / 0.15;
-          ctx.strokeStyle = '#7dd3fc';
-          ctx.shadowColor = '#38bdf8';
-          ctx.shadowBlur = 12;
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          // Jagged lightning path
-          const dx = bolt.x2 - bolt.x1, dy = bolt.y2 - bolt.y1;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const segs = Math.max(3, Math.floor(dist / 20));
-          ctx.moveTo(bolt.x1, bolt.y1);
-          for (let s = 1; s < segs; s++) {
-            const t = s / segs;
-            const jx = bolt.x1 + dx * t + (Math.random() - 0.5) * 12;
-            const jy = bolt.y1 + dy * t + (Math.random() - 0.5) * 12;
-            ctx.lineTo(jx, jy);
-          }
-          ctx.lineTo(bolt.x2, bolt.y2);
-          ctx.stroke();
-          // White core
-          ctx.strokeStyle = '#fff';
-          ctx.lineWidth = 1;
-          ctx.stroke();
-          ctx.shadowBlur = 0;
-        }
-        ctx.globalAlpha = 1;
+      for (const b of this._lightningBolts || []) {
+        FX.beam(ctx,b.x1,b.y1,b.x2,b.y2,'#45bfff',b.life/.15,this.gameTime,true);
       }
 
       // Storm Runner: charge indicator ring
@@ -10559,39 +10833,8 @@ class Game {
         ctx.globalAlpha = 1;
       }
 
-      // Omega Beam: homing laser lines
-      if (this._omegaBeams && this._omegaBeams.length > 0) {
-        for (const beam of this._omegaBeams) {
-          const alpha = beam.life / 0.15;
-          // Outer glow
-          ctx.globalAlpha = 0.3 * alpha;
-          ctx.strokeStyle = '#e879f9';
-          ctx.shadowColor = '#d946ef';
-          ctx.shadowBlur = 15;
-          ctx.lineWidth = 6;
-          ctx.beginPath();
-          ctx.moveTo(beam.x1, beam.y1);
-          ctx.lineTo(beam.x2, beam.y2);
-          ctx.stroke();
-          // Core
-          ctx.globalAlpha = 0.8 * alpha;
-          ctx.strokeStyle = '#f0abfc';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(beam.x1, beam.y1);
-          ctx.lineTo(beam.x2, beam.y2);
-          ctx.stroke();
-          // White inner
-          ctx.globalAlpha = alpha;
-          ctx.strokeStyle = '#fff';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(beam.x1, beam.y1);
-          ctx.lineTo(beam.x2, beam.y2);
-          ctx.stroke();
-          ctx.shadowBlur = 0;
-        }
-        ctx.globalAlpha = 1;
+      for (const b of this._omegaBeams || []) {
+        FX.beam(ctx,b.x1,b.y1,b.x2,b.y2,'#f06bff',b.life/.15,this.gameTime);
       }
 
       // Return-to-dot indicator during card dismiss
@@ -10707,18 +10950,7 @@ class Game {
   }
 
   updateUI() {
-    document.getElementById('hud-time').textContent = `${this.gameTime.toFixed(1)}s`;
-    const def = PHASE_DEFS[this.phase];
-    const phaseEl = document.getElementById('hud-phase');
-    phaseEl.textContent = `PHASE ${this.getDisplayPhase()} — ${def.name}`;
-    phaseEl.style.color = def.color;
-    const dodgedEl = document.getElementById('hud-dodged');
-    dodgedEl.textContent = `Dodged: ${this.dodgedCount}`;
-    if (this.dodgePopTimer > 0) {
-      dodgedEl.classList.add('pop');
-    } else {
-      dodgedEl.classList.remove('pop');
-    }
+    flightHUD(this);
 
     document.getElementById('brain-confidence').textContent = `${this.brain.getConfidence()}%`;
     document.getElementById('brain-threat').textContent = `${Math.round((this.threatLevel || 0) * 100)}%`;
@@ -10747,20 +10979,6 @@ class Game {
       heatTier.textContent = this.streak.tierName;
       const tierColors = { '': '#666', 'WARM': '#facc15', 'HOT': '#ff8800', 'ON FIRE': '#ff4400', 'UNSTOPPABLE': '#ff3355' };
       heatTier.style.color = tierColors[this.streak.tierName] || '#666';
-    }
-
-    for (const key of ['slowmo', 'shrink', 'magnet', 'vortex']) {
-      const eff = this.effects[key];
-      const el = document.getElementById(`pu-${key}`);
-      const bar = document.getElementById(`pu-${key}-bar`);
-      if (el && bar) {
-        if (eff.active) {
-          el.classList.add('active');
-          bar.style.width = `${(eff.remaining / eff.duration) * 100}%`;
-        } else {
-          el.classList.remove('active');
-        }
-      }
     }
 
     // Update upgrade bar cooldown sweeps
