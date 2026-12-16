@@ -12,7 +12,10 @@ Setup: `cd tests/mechanics && npm ci` (Playwright 1.60.0 -> chromium 1223; if mi
 - `npm test`: replays `../../index.html` and compares with the baseline. Exit 0 = identical, 1 = diverged, 2 = usage/IO error.
 - `npm run record`: owner only, after approving a mechanics change on `master`; re-records from `master:index.html`.
 - `npm run selftest`: re-runs the proofs (det/neg/visual/timing variants of `master:index.html`, built in `out/`).
-- `node replay.mjs --html <file> [--out f] [--max-time 120] [--serial] [--only s1-circle,...]` runs scenarios by hand.
+- `node replay.mjs --html <file> [--root dir] [--out f] [--max-time 120] [--serial] [--only s1-circle,...]` runs
+  scenarios by hand. `--root` is the folder same-origin files (arcade.js, CSS, images) are served from; it defaults to
+  the HTML file's folder. To test a frozen copy of the draft: `cp ../../index.html out/snap.html` then
+  `node replay.mjs --html out/snap.html --root ../.. --out out/snap.json && node compare.mjs baseline/baseline.json out/snap.json`.
 
 ## Scenarios (1280x720, DPR 1, fresh localStorage, every frame = 16ms of fake time)
 
@@ -48,8 +51,9 @@ shifting gameplay streams. All streams reset (new epoch) right before `game.star
    renaming one, shows as a divergence that needs manual review.
 2. Streams reset at game start and at each return-to-dot resume, so frozen-frame random calls do not leak.
    `this.rng()` call order is fully covered: any added, removed or reordered call diverges.
-3. Every request except `index.html` is aborted (fonts, gtag, supabase, goatcounter; WebSockets closed). External JS
-   the game depends on breaks the test. The page is served as `https://dodge.test/` (secure context).
+3. The page is served as `https://dodge.test/` (secure context). Same-origin requests are served from `--root`
+   (404 if missing); every other origin is aborted (fonts, gtag, supabase, goatcounter; WebSockets closed). An
+   external script the game logic depends on breaks the test.
 4. Measured on the dev box (WSL2): `npm test` 38s; selftest det 34s, neg 37s, visual 46s, timing 41s (158s total).
    Baseline: s1-lissajous dies 16.7s (1 upgrade), s1-circle 76.5s (4), s2-idle-dash 11.5s (0), s2-lissajous 21.3s (1).
    No scenario reaches an evolution, so the evolution overlay path is wired but not exercised by the baseline.

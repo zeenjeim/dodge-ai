@@ -1,19 +1,27 @@
 #!/usr/bin/env node
 // Seeded headless replay of Dodge AI.
-// Usage: node replay.mjs --html <path> [--out file] [--max-time 120] [--serial] [--only name,name]
-// Serves the given HTML as the only resource (every other request is aborted),
+// Usage: node replay.mjs --html <path> [--root dir] [--out file] [--max-time 120] [--serial] [--only name,name]
+// Serves the given HTML plus same-origin files from --root (default: the HTML file's folder); other origins are aborted,
 // runs each scenario on Playwright's fake clock and writes a JSON of mechanics
 // snapshots that compare.mjs diffs against the baseline.
 import { chromium } from 'playwright';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const HARNESS = resolve(HERE, 'page-harness.js');
 const PLAYWRIGHT_VERSION = '1.60.0';
 const CLOCK_START = Date.UTC(2026, 0, 1);
+const SITE_ORIGIN = 'https://dodge.test';
+let SITE_ROOT = null; // set in main(): --root, else the --html file's folder
+const MIME = {
+  '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp', '.gif': 'image/gif', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg', '.wav': 'audio/wav',
+};
 
 export const SCENARIOS = [
   { name: 's1-lissajous', seed: 1337, path: 'lissajous' },
@@ -24,15 +32,16 @@ export const SCENARIOS = [
 
 function usage(msg) {
   if (msg) console.error('error: ' + msg);
-  console.error('usage: node replay.mjs --html <path> [--out file] [--max-time 120] [--serial] [--only name,name]');
+  console.error('usage: node replay.mjs --html <path> [--root dir] [--out file] [--max-time 120] [--serial] [--only name,name]');
   process.exit(2);
 }
 
 function parseArgs(argv) {
-  const a = { html: null, out: resolve(HERE, 'out/replay.json'), maxTime: 120, serial: false, only: null };
+  const a = { html: null, root: null, out: resolve(HERE, 'out/replay.json'), maxTime: 120, serial: false, only: null };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--html') a.html = argv[++i];
+    else if (k === '--root') a.root = argv[++i];
     else if (k === '--out') a.out = argv[++i];
     else if (k === '--max-time') a.maxTime = Number(argv[++i]);
     else if (k === '--serial') a.serial = true;
@@ -60,9 +69,20 @@ async function runScenario(browser, html, sc, maxTime) {
   });
   const errors = [];
   try {
-    await context.route('**/*', r => (r.request().url() === PAGE_URL
-      ? r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html })
-      : r.abort()));
+    await context.route('**/*', r => {
+      const url = r.request().url();
+      if (url === PAGE_URL) return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html });
+      // Same-origin files (arcade.js, CSS, images) come from --root; every other origin is aborted.
+      if (url.startsWith(SITE_ORIGIN + '/')) {
+        const rel = decodeURIComponent(new URL(url).pathname).replace(/^\/+/, '');
+        const file = resolve(SITE_ROOT, rel);
+        if ((file === SITE_ROOT || file.startsWith(SITE_ROOT + sep)) && existsSync(file) && statSync(file).isFile()) {
+          return r.fulfill({ status: 200, contentType: MIME[extname(file).toLowerCase()] || 'application/octet-stream', body: readFileSync(file) });
+        }
+        return r.fulfill({ status: 404, body: '' });
+      }
+      return r.abort();
+    });
     await context.routeWebSocket(/.*/, ws => ws.close());
     const cfg = { seed: sc.seed, baseSeed: sc.seed, scenario: { name: sc.name, path: sc.path }, maxGameTime: maxTime };
     await context.addInitScript({ content: `window.__MECH_CFG = ${JSON.stringify(cfg)};` });
@@ -130,6 +150,7 @@ async function main() {
   } catch (e) {
     usage(`cannot read --html ${args.html}: ${e.message}`);
   }
+  SITE_ROOT = resolve(args.root || dirname(resolve(args.html)));
   const sha256 = createHash('sha256').update(html).digest('hex');
   const t0 = Date.now();
   const browser = await chromium.launch();
