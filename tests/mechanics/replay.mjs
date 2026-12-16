@@ -32,11 +32,11 @@ export const SCENARIOS = [
   { name: 's1-circle', seed: 1337, path: 'circle' },
   { name: 's2-idle-dash', seed: 424242, path: 'idle-dash' },
   { name: 's2-lissajous', seed: 424242, path: 'lissajous' },
-  // Late game via the ?phase=N debug param (gameTime starts at the phase start + 1).
-  { name: 's3-p5-hunting', seed: 1337, phase: 5, path: 'circle' },
-  { name: 's4-p9-swarm', seed: 424242, phase: 9, path: 'lissajous' },
-  // Card pick policy 'evo' steers toward an evolution recipe.
-  { name: 's5-evo', seed: 1337, path: 'circle', pick: 'evo' },
+  // Late game via the ?phase=N debug param (gameTime starts at the phase start + 1; a boss is announced at once).
+  { name: 's3-p5-hunting', seed: 424242, phase: 5, path: 'circle' },
+  { name: 's4-p8-singularity', seed: 4242, phase: 8, path: 'lissajous' },
+  // Card pick policy 'evo' steers toward an evolution recipe (reaches MAGNETAR at about 60s).
+  { name: 's5-evo', seed: 42, path: 'circle', pick: 'evo' },
 ];
 const PATHS = ['lissajous', 'circle', 'idle-dash'];
 const USAGE = 'usage: node replay.mjs --html <path> [--root dir] [--out file] [--max-time 120] [--serial] [--only name,name]\n'
@@ -210,7 +210,7 @@ async function main() {
   let contractBroken = false;
   for (const [name, s] of Object.entries(scenarios)) {
     const e = s.end;
-    console.log(`${name.padEnd(16)} end=${String(e.reason).padEnd(10)} t=${String(e.deathTime).padEnd(8)} `
+    console.log(`${name.padEnd(18)} end=${String(e.reason).padEnd(10)} t=${String(e.deathTime).padEnd(8)} `
       + `snapshots=${String(s.snapshots.length).padEnd(4)} upgrades=${e.upgradesPicked.length} `
       + `evolutions=${e.evolutions} errors=${e.errors.length} wall=${(s.diag.wallMs / 1000).toFixed(1)}s`);
     if (e.reason === 'harness-error') {
