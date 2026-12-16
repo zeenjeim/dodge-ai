@@ -1,0 +1,8588 @@
+{
+ "meta": {
+  "html": "out/master.html",
+  "sha256": "f0d950988ef7dcd0165d6fd14e41cd4fbdb7e2ffae98a3ab9480f0f049b77265",
+  "playwright": "1.60.0",
+  "generatedAt": "2026-12-16T11:14:06.000Z",
+  "totalWallMs": 43084
+ },
+ "scenarios": {
+  "s1-lissajous": {
+   "seed": 1337,
+   "path": "lissajous",
+   "snapshots": [
+    {
+     "t": 1.008,
+     "phase": 0,
+     "threatLevel": 0.009,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 951.756,
+      "y": 612.173,
+      "vx": 4.806,
+      "vy": -0.842
+     },
+     "target": {
+      "x": 987,
+      "y": 606
+     },
+     "projectiles": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 62,
+      "directionBias": {
+       "down": 16,
+       "left": 0,
+       "right": 46,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       9,
+       0,
+       0,
+       34,
+       20
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 82
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 2,
+     "phase": 0,
+     "threatLevel": 0.022,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 1122.456,
+      "y": 388.994,
+      "vx": 0.483,
+      "vy": -5.317
+     },
+     "target": {
+      "x": 1126,
+      "y": 350
+     },
+     "projectiles": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 124,
+      "directionBias": {
+       "down": 16,
+       "left": 0,
+       "right": 70,
+       "up": 38
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       9,
+       18,
+       0,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 96
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 3.008,
+     "phase": 0,
+     "threatLevel": 0.036,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 1000.89,
+      "y": 121.758,
+      "vx": -4.076,
+      "vy": -2.012
+     },
+     "target": {
+      "x": 971,
+      "y": 107
+     },
+     "projectiles": {
+      "n": 2,
+      "h": "4d1361f6"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 187,
+      "directionBias": {
+       "down": 16,
+       "left": 14,
+       "right": 70,
+       "up": 87
+      },
+      "zoneVisits": [
+       0,
+       0,
+       35,
+       0,
+       9,
+       46,
+       0,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 4,
+     "phase": 0,
+     "threatLevel": 0.05,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 663.151,
+      "y": 204.136,
+      "vx": -6.157,
+      "vy": 4.209
+     },
+     "target": {
+      "x": 618,
+      "y": 235
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "f96dbbef"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 249,
+      "directionBias": {
+       "down": 16,
+       "left": 76,
+       "right": 70,
+       "up": 87
+      },
+      "zoneVisits": [
+       0,
+       32,
+       65,
+       0,
+       9,
+       46,
+       0,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 5.008,
+     "phase": 0,
+     "threatLevel": 0.064,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 307.116,
+      "y": 515.853,
+      "vx": -4.516,
+      "vy": 4.247
+     },
+     "target": {
+      "x": 274,
+      "y": 547
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "7cfd28e4"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 312,
+      "directionBias": {
+       "down": 16,
+       "left": 139,
+       "right": 70,
+       "up": 87
+      },
+      "zoneVisits": [
+       0,
+       40,
+       65,
+       15,
+       40,
+       46,
+       9,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 6,
+     "phase": 0,
+     "threatLevel": 0.077,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 156.247,
+      "y": 598.119,
+      "vx": -0.17,
+      "vy": -1.925
+     },
+     "target": {
+      "x": 155,
+      "y": 584
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "a5eefd17"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 342,
+      "directionBias": {
+       "down": 16,
+       "left": 169,
+       "right": 70,
+       "up": 87
+      },
+      "zoneVisits": [
+       0,
+       40,
+       65,
+       15,
+       40,
+       46,
+       71,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 7.008,
+     "phase": 0,
+     "threatLevel": 0.091,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 298.637,
+      "y": 330.932,
+      "vx": 4.413,
+      "vy": -5.309
+     },
+     "target": {
+      "x": 331,
+      "y": 292
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "7c729976"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "7c6bb891"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 395,
+      "directionBias": {
+       "down": 16,
+       "left": 169,
+       "right": 70,
+       "up": 140
+      },
+      "zoneVisits": [
+       0,
+       40,
+       65,
+       44,
+       40,
+       46,
+       105,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8ae5ca2d"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 8,
+     "phase": 0,
+     "threatLevel": 0.105,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 645.103,
+      "y": 107.728,
+      "vx": 6.259,
+      "vy": -0.917
+     },
+     "target": {
+      "x": 691,
+      "y": 101
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "3f1a9587"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "ff56b825"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 457,
+      "directionBias": {
+       "down": 16,
+       "left": 169,
+       "right": 120,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       77,
+       65,
+       62,
+       40,
+       46,
+       105,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8ae5ca2d"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 9.008,
+     "phase": 0,
+     "threatLevel": 0.119,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 4.52,
+      "tier": 0
+     },
+     "player": {
+      "x": 992.658,
+      "y": 253.912,
+      "vx": 4.274,
+      "vy": 4.785
+     },
+     "target": {
+      "x": 1024,
+      "y": 289
+     },
+     "projectiles": {
+      "n": 10,
+      "h": "7a9ef627"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "6ff9041b"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 520,
+      "directionBias": {
+       "down": 22,
+       "left": 169,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       111,
+       91,
+       62,
+       40,
+       49,
+       105,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8ae5ca2d"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 10,
+     "phase": 0,
+     "threatLevel": 0.132,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 2.04,
+      "tier": 0
+     },
+     "player": {
+      "x": 1123.604,
+      "y": 554.199,
+      "vx": -0.219,
+      "vy": 3.518
+     },
+     "target": {
+      "x": 1122,
+      "y": 580
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "c17f293c"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "b3416e63"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 582,
+      "directionBias": {
+       "down": 84,
+       "left": 169,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       111,
+       91,
+       62,
+       40,
+       93,
+       105,
+       34,
+       82
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8ae5ca2d"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 11.008,
+     "phase": 0,
+     "threatLevel": 0.146,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 960.886,
+      "y": 570.941,
+      "vx": -4.621,
+      "vy": -2.992
+     },
+     "target": {
+      "x": 927,
+      "y": 549
+     },
+     "projectiles": {
+      "n": 7,
+      "h": "91ad33e6"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "02b895b5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 614,
+      "directionBias": {
+       "down": 90,
+       "left": 195,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       111,
+       91,
+       62,
+       40,
+       93,
+       105,
+       34,
+       145
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 12,
+     "phase": 0,
+     "threatLevel": 0.16,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 4.76,
+      "tier": 0
+     },
+     "player": {
+      "x": 606.607,
+      "y": 279.443,
+      "vx": -6.219,
+      "vy": -5.106
+     },
+     "target": {
+      "x": 561,
+      "y": 242
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "f92314d4"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "9ef23341"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 676,
+      "directionBias": {
+       "down": 90,
+       "left": 257,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       111,
+       91,
+       62,
+       79,
+       93,
+       105,
+       37,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 13.008,
+     "phase": 0,
+     "threatLevel": 0.174,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 2.24,
+      "tier": 0
+     },
+     "player": {
+      "x": 268.426,
+      "y": 104.688,
+      "vx": -4.013,
+      "vy": 0.315
+     },
+     "target": {
+      "x": 239,
+      "y": 107
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "107f7bbc"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "ef44361b"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 739,
+      "directionBias": {
+       "down": 90,
+       "left": 320,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       40,
+       133,
+       91,
+       62,
+       87,
+       93,
+       105,
+       37,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "966ae10c",
+     "running": true
+    },
+    {
+     "t": 14,
+     "phase": 0,
+     "threatLevel": 0.187,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 158.375,
+      "y": 303.734,
+      "vx": 0.631,
+      "vy": 5.218
+     },
+     "target": {
+      "x": 163,
+      "y": 342
+     },
+     "projectiles": {
+      "n": 11,
+      "h": "a40ccc47"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "640f6ed0"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 801,
+      "directionBias": {
+       "down": 131,
+       "left": 341,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       89,
+       133,
+       91,
+       75,
+       87,
+       93,
+       105,
+       37,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "1b5a5ab4",
+     "running": true
+    },
+    {
+     "t": 15.008,
+     "phase": 0,
+     "threatLevel": 0.201,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 4.56,
+      "tier": 0
+     },
+     "player": {
+      "x": 340.823,
+      "y": 586.551,
+      "vx": 4.797,
+      "vy": 2.516
+     },
+     "target": {
+      "x": 376,
+      "y": 605
+     },
+     "projectiles": {
+      "n": 11,
+      "h": "d119cda0"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "7254dfad"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 864,
+      "directionBias": {
+       "down": 177,
+       "left": 341,
+       "right": 194,
+       "up": 152
+      },
+      "zoneVisits": [
+       89,
+       133,
+       91,
+       109,
+       87,
+       93,
+       134,
+       37,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "92727d5e",
+     "running": true
+    },
+    {
+     "t": 16,
+     "phase": 0,
+     "threatLevel": 0.215,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 7.08,
+      "tier": 0
+     },
+     "player": {
+      "x": 702.313,
+      "y": 536.727,
+      "vx": 6.094,
+      "vy": -3.781
+     },
+     "target": {
+      "x": 747,
+      "y": 509
+     },
+     "projectiles": {
+      "n": 13,
+      "h": "2d576b08"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 922,
+      "directionBias": {
+       "down": 177,
+       "left": 341,
+       "right": 252,
+       "up": 152
+      },
+      "zoneVisits": [
+       89,
+       133,
+       91,
+       109,
+       87,
+       93,
+       150,
+       83,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "0ab8c2c8",
+     "running": true
+    },
+    {
+     "t": 16.672,
+     "phase": 0,
+     "threatLevel": 0.224,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 15.44,
+      "tier": 0
+     },
+     "player": {
+      "x": 938.663,
+      "y": 331.734,
+      "vx": 4.955,
+      "vy": -5.282
+     },
+     "target": {
+      "x": 975,
+      "y": 293
+     },
+     "projectiles": {
+      "n": 15,
+      "h": "026be24d"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 964,
+      "directionBias": {
+       "down": 177,
+       "left": 341,
+       "right": 285,
+       "up": 161
+      },
+      "zoneVisits": [
+       89,
+       133,
+       91,
+       109,
+       99,
+       110,
+       150,
+       96,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "cf9ded81",
+     "running": false
+    }
+   ],
+   "end": {
+    "reason": "death",
+    "deathTime": 16.672,
+    "phase": 0,
+    "upgradesPicked": [
+     "fortress"
+    ],
+    "evolutions": 0,
+    "upgradesFinal": {
+     "fortress": 1
+    },
+    "errors": []
+   },
+   "diag": {
+    "frames": 1075,
+    "epochs": 2,
+    "harnessErrors": [],
+    "randomCalls": {
+     "AIBrain.getPredictedDodgeTarget": 2,
+     "Game.collectPowerup": 56,
+     "Game.die": 150,
+     "Game.generateUpgradeCards": 3,
+     "Game.rollUpgradeRarity": 3,
+     "Game.update": 1645,
+     "SoundEngine._createReverb": 176400,
+     "SoundEngine._scheduleHiHat": 24696,
+     "SoundEngine.playDeath": 13230,
+     "anon@SoundEngine._scheduleStringPad": 63,
+     "new Game": 241
+    },
+    "wallMs": 14036
+   }
+  },
+  "s1-circle": {
+   "seed": 1337,
+   "path": "circle",
+   "snapshots": [
+    {
+     "t": 1.008,
+     "phase": 0,
+     "threatLevel": 0.008,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 781.287,
+      "y": 501.874,
+      "vx": -2.085,
+      "vy": 2.063
+     },
+     "target": {
+      "x": 766,
+      "y": 517
+     },
+     "projectiles": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       52,
+       0,
+       0,
+       11,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 2,
+     "phase": 0,
+     "threatLevel": 0.018,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 618.101,
+      "y": 559.242,
+      "vx": -2.877,
+      "vy": -0.306
+     },
+     "target": {
+      "x": 597,
+      "y": 557
+     },
+     "projectiles": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       52,
+       0,
+       0,
+       73,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 3.008,
+     "phase": 0,
+     "threatLevel": 0.029,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 469.648,
+      "y": 465.331,
+      "vx": -1.588,
+      "vy": -2.5
+     },
+     "target": {
+      "x": 458,
+      "y": 447
+     },
+     "projectiles": {
+      "n": 2,
+      "h": "67c3811f"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       59,
+       0,
+       0,
+       129,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 4,
+     "phase": 0,
+     "threatLevel": 0.039,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 451.036,
+      "y": 293.338,
+      "vx": 0.95,
+      "vy": -2.773
+     },
+     "target": {
+      "x": 458,
+      "y": 273
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "3b5abd0f"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       121,
+       0,
+       0,
+       129,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 5.008,
+     "phase": 0,
+     "threatLevel": 0.049,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 576.069,
+      "y": 170.214,
+      "vx": 2.718,
+      "vy": -0.984
+     },
+     "target": {
+      "x": 596,
+      "y": 163
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "1987698c"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       42,
+       0,
+       0,
+       142,
+       0,
+       0,
+       129,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 6,
+     "phase": 0,
+     "threatLevel": 0.059,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 747.77,
+      "y": 191.12,
+      "vx": 2.486,
+      "vy": 1.484
+     },
+     "target": {
+      "x": 766,
+      "y": 202
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "2d728c14"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       104,
+       0,
+       0,
+       142,
+       0,
+       0,
+       129,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 7.008,
+     "phase": 0,
+     "threatLevel": 0.07,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 839.44,
+      "y": 340.872,
+      "vx": 0.349,
+      "vy": 2.881
+     },
+     "target": {
+      "x": 842,
+      "y": 362
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "4a0bf0a2"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "7c6bb891"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       129,
+       0,
+       0,
+       180,
+       0,
+       0,
+       129,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 8,
+     "phase": 0,
+     "threatLevel": 0.08,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 779.882,
+      "y": 503.419,
+      "vx": -2.029,
+      "vy": 1.988
+     },
+     "target": {
+      "x": 765,
+      "y": 518
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "db41b881"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "ff56b825"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       129,
+       0,
+       0,
+       231,
+       0,
+       0,
+       140,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 9.008,
+     "phase": 0,
+     "threatLevel": 0.09,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 613.277,
+      "y": 558.592,
+      "vx": -2.901,
+      "vy": -0.353
+     },
+     "target": {
+      "x": 592,
+      "y": 556
+     },
+     "projectiles": {
+      "n": 10,
+      "h": "42133a8b"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "6ff9041b"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       129,
+       0,
+       0,
+       231,
+       0,
+       0,
+       203,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 10,
+     "phase": 0,
+     "threatLevel": 0.1,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 468.681,
+      "y": 463.809,
+      "vx": -1.456,
+      "vy": -2.428
+     },
+     "target": {
+      "x": 458,
+      "y": 446
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "335646c0"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "b3416e63"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       129,
+       0,
+       0,
+       238,
+       0,
+       0,
+       258,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 11.008,
+     "phase": 0,
+     "threatLevel": 0.11,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 452.766,
+      "y": 288.938,
+      "vx": 0.986,
+      "vy": -2.719
+     },
+     "target": {
+      "x": 460,
+      "y": 269
+     },
+     "projectiles": {
+      "n": 7,
+      "h": "fd56e061"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "02b895b5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       129,
+       0,
+       0,
+       301,
+       0,
+       0,
+       258,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 12,
+     "phase": 0,
+     "threatLevel": 0.121,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 577.924,
+      "y": 169.507,
+      "vx": 2.738,
+      "vy": -0.887
+     },
+     "target": {
+      "x": 598,
+      "y": 163
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "4e7d41ae"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "9ef23341"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       172,
+       0,
+       0,
+       320,
+       0,
+       0,
+       258,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 13.008,
+     "phase": 0,
+     "threatLevel": 0.131,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 3.16,
+      "tier": 0
+     },
+     "player": {
+      "x": 751.732,
+      "y": 193.779,
+      "vx": 2.355,
+      "vy": 1.53
+     },
+     "target": {
+      "x": 769,
+      "y": 205
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "1306fdb3"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "ef44361b"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       235,
+       0,
+       0,
+       320,
+       0,
+       0,
+       258,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 14,
+     "phase": 0,
+     "threatLevel": 0.141,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0.68,
+      "tier": 0
+     },
+     "player": {
+      "x": 839.713,
+      "y": 342.77,
+      "vx": 0.312,
+      "vy": 2.895
+     },
+     "target": {
+      "x": 842,
+      "y": 364
+     },
+     "projectiles": {
+      "n": 11,
+      "h": "b0470241"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "640f6ed0"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       258,
+       0,
+       0,
+       359,
+       0,
+       0,
+       258,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 15.008,
+     "phase": 0,
+     "threatLevel": 0.151,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 776.487,
+      "y": 506.602,
+      "vx": -2.112,
+      "vy": 1.963
+     },
+     "target": {
+      "x": 761,
+      "y": 521
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "b193243c"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "7254dfad"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 19,
+      "directionBias": {
+       "down": 3,
+       "left": 0,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       258,
+       0,
+       0,
+       409,
+       0,
+       0,
+       271,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 53
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 16,
+     "phase": 0,
+     "threatLevel": 0.162,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 610.879,
+      "y": 558.316,
+      "vx": -2.847,
+      "vy": -0.452
+     },
+     "target": {
+      "x": 590,
+      "y": 555
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "49ab41bc"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "bd16bbba"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       258,
+       0,
+       0,
+       409,
+       0,
+       0,
+       333,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 17.008,
+     "phase": 0,
+     "threatLevel": 0.172,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 4.56,
+      "tier": 0
+     },
+     "player": {
+      "x": 466.319,
+      "y": 459.536,
+      "vx": -1.407,
+      "vy": -2.528
+     },
+     "target": {
+      "x": 456,
+      "y": 441
+     },
+     "projectiles": {
+      "n": 11,
+      "h": "dca9edac"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "a5891107"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       258,
+       0,
+       0,
+       418,
+       0,
+       0,
+       387,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 18.016,
+     "phase": 0,
+     "threatLevel": 0.183,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 12.04,
+      "tier": 0
+     },
+     "player": {
+      "x": 454.49,
+      "y": 284.427,
+      "vx": 1.024,
+      "vy": -2.649
+     },
+     "target": {
+      "x": 462,
+      "y": 265
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "2b8d7a11"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 2,
+      "h": "96e53746"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       258,
+       0,
+       0,
+       481,
+       0,
+       0,
+       387,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 19.008,
+     "phase": 0,
+     "threatLevel": 0.193,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 9.56,
+      "tier": 0
+     },
+     "player": {
+      "x": 582.533,
+      "y": 168.012,
+      "vx": 2.791,
+      "vy": -0.82
+     },
+     "target": {
+      "x": 603,
+      "y": 162
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "2f0b9919"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "c811238d"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       303,
+       0,
+       0,
+       498,
+       0,
+       0,
+       387,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 20.016,
+     "phase": 0,
+     "threatLevel": 0.203,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 7.04,
+      "tier": 0
+     },
+     "player": {
+      "x": 755.771,
+      "y": 196.558,
+      "vx": 2.349,
+      "vy": 1.697
+     },
+     "target": {
+      "x": 773,
+      "y": 209
+     },
+     "projectiles": {
+      "n": 11,
+      "h": "9c208766"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "0185471a"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       366,
+       0,
+       0,
+       498,
+       0,
+       0,
+       387,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 21.008,
+     "phase": 0,
+     "threatLevel": 0.214,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 4.56,
+      "tier": 0
+     },
+     "player": {
+      "x": 840.088,
+      "y": 347.654,
+      "vx": 0.124,
+      "vy": 2.911
+     },
+     "target": {
+      "x": 841,
+      "y": 369
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "1db21fe2"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "0eee0513"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       387,
+       0,
+       0,
+       539,
+       0,
+       0,
+       387,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 22.016,
+     "phase": 0,
+     "threatLevel": 0.224,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 2.04,
+      "tier": 0
+     },
+     "player": {
+      "x": 772.957,
+      "y": 509.828,
+      "vx": -2.176,
+      "vy": 1.933
+     },
+     "target": {
+      "x": 757,
+      "y": 524
+     },
+     "projectiles": {
+      "n": 7,
+      "h": "0102851b"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "810f0714"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       387,
+       0,
+       0,
+       587,
+       0,
+       0,
+       402,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 23.008,
+     "phase": 0,
+     "threatLevel": 0.235,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 606.687,
+      "y": 557.599,
+      "vx": -2.821,
+      "vy": -0.491
+     },
+     "target": {
+      "x": 586,
+      "y": 554
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "8b41b99b"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "6eb219e1"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       387,
+       0,
+       0,
+       587,
+       0,
+       0,
+       464,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 24.016,
+     "phase": 0,
+     "threatLevel": 0.245,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 4.72,
+      "tier": 0
+     },
+     "player": {
+      "x": 463.921,
+      "y": 455.426,
+      "vx": -1.353,
+      "vy": -2.513
+     },
+     "target": {
+      "x": 454,
+      "y": 437
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "d4860e00"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       387,
+       0,
+       0,
+       598,
+       0,
+       0,
+       516,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 25.008,
+     "phase": 0,
+     "threatLevel": 0.255,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 7.24,
+      "tier": 0
+     },
+     "player": {
+      "x": 455.207,
+      "y": 282.629,
+      "vx": 1.063,
+      "vy": -2.677
+     },
+     "target": {
+      "x": 463,
+      "y": 263
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "78793948"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "406d03bd"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       387,
+       0,
+       0,
+       660,
+       0,
+       0,
+       516,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 26.016,
+     "phase": 0,
+     "threatLevel": 0.266,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 4.72,
+      "tier": 0
+     },
+     "player": {
+      "x": 587.121,
+      "y": 166.888,
+      "vx": 2.711,
+      "vy": -0.803
+     },
+     "target": {
+      "x": 607,
+      "y": 161
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "a7e5c421"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "3b5477c9"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       433,
+       0,
+       0,
+       677,
+       0,
+       0,
+       516,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 27.008,
+     "phase": 0,
+     "threatLevel": 0.276,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 2.24,
+      "tier": 0
+     },
+     "player": {
+      "x": 757.317,
+      "y": 197.607,
+      "vx": 2.411,
+      "vy": 1.69
+     },
+     "target": {
+      "x": 775,
+      "y": 210
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "c629bc9f"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "1af149fb"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       495,
+       0,
+       0,
+       677,
+       0,
+       0,
+       516,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 28.016,
+     "phase": 0,
+     "threatLevel": 0.287,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 840.146,
+      "y": 352.524,
+      "vx": 0.116,
+      "vy": 2.929
+     },
+     "target": {
+      "x": 841,
+      "y": 374
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "60a50c77"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "050f075b"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       516,
+       0,
+       0,
+       719,
+       0,
+       0,
+       516,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 29.008,
+     "phase": 0,
+     "threatLevel": 0.297,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 771.477,
+      "y": 511.159,
+      "vx": -2.111,
+      "vy": 1.887
+     },
+     "target": {
+      "x": 756,
+      "y": 525
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "bac594d2"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "f80e2c29"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       516,
+       0,
+       0,
+       766,
+       0,
+       0,
+       531,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 30.016,
+     "phase": 0,
+     "threatLevel": 0.307,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 601.885,
+      "y": 556.716,
+      "vx": -2.848,
+      "vy": -0.507
+     },
+     "target": {
+      "x": 581,
+      "y": 553
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "eed61342"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "a366be3d"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       516,
+       0,
+       0,
+       766,
+       0,
+       0,
+       594,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 31.008,
+     "phase": 0,
+     "threatLevel": 0.318,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 462.94,
+      "y": 453.709,
+      "vx": -1.355,
+      "vy": -2.551
+     },
+     "target": {
+      "x": 453,
+      "y": 435
+     },
+     "projectiles": {
+      "n": 10,
+      "h": "40d6c607"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 20,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       516,
+       0,
+       0,
+       777,
+       0,
+       0,
+       645,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "d2eacec1"
+      },
+      "confidence": 55
+     },
+     "upgrades": {
+      "fortress": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 32.016,
+     "phase": 0,
+     "threatLevel": 0.328,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 457.15,
+      "y": 277.8,
+      "vx": 1.207,
+      "vy": -2.564
+     },
+     "target": {
+      "x": 466,
+      "y": 259
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "3875d1c1"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "592777f1"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       516,
+       0,
+       0,
+       840,
+       0,
+       0,
+       645,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 33.008,
+     "phase": 0,
+     "threatLevel": 0.339,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 589.034,
+      "y": 166.275,
+      "vx": 2.723,
+      "vy": -0.719
+     },
+     "target": {
+      "x": 609,
+      "y": 161
+     },
+     "projectiles": {
+      "n": 7,
+      "h": "d2a348f5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "dcae21c5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       563,
+       0,
+       0,
+       855,
+       0,
+       0,
+       645,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 34.016,
+     "phase": 0,
+     "threatLevel": 0.349,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 761.174,
+      "y": 200.399,
+      "vx": 2.294,
+      "vy": 1.718
+     },
+     "target": {
+      "x": 778,
+      "y": 213
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "20c73ee4"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "a492f1e3"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       626,
+       0,
+       0,
+       855,
+       0,
+       0,
+       645,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 35.008,
+     "phase": 1,
+     "threatLevel": 0.36,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 840.228,
+      "y": 354.342,
+      "vx": 0.105,
+      "vy": 2.817
+     },
+     "target": {
+      "x": 841,
+      "y": 375
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "5f2b850e"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "7c0d2c63"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       645,
+       0,
+       0,
+       898,
+       0,
+       0,
+       645,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 36.016,
+     "phase": 1,
+     "threatLevel": 0.371,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 767.84,
+      "y": 514.269,
+      "vx": -2.16,
+      "vy": 1.872
+     },
+     "target": {
+      "x": 752,
+      "y": 528
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "c79b5a88"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "55c764c5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       645,
+       0,
+       0,
+       944,
+       0,
+       0,
+       662,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 37.008,
+     "phase": 1,
+     "threatLevel": 0.381,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 599.984,
+      "y": 556.249,
+      "vx": -2.861,
+      "vy": -0.579
+     },
+     "target": {
+      "x": 579,
+      "y": 552
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "4cb2f7fe"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "f5aa7e51"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       645,
+       0,
+       0,
+       944,
+       0,
+       0,
+       724,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 38.016,
+     "phase": 1,
+     "threatLevel": 0.392,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 460.724,
+      "y": 449.443,
+      "vx": -1.326,
+      "vy": -2.515
+     },
+     "target": {
+      "x": 451,
+      "y": 431
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "497b23b5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       645,
+       0,
+       0,
+       957,
+       0,
+       0,
+       774,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 39.008,
+     "phase": 1,
+     "threatLevel": 0.402,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 457.985,
+      "y": 276.471,
+      "vx": 1.229,
+      "vy": -2.655
+     },
+     "target": {
+      "x": 467,
+      "y": 257
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "541c9dae"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "5121b0ff"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       645,
+       0,
+       0,
+       1019,
+       0,
+       0,
+       774,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 40.016,
+     "phase": 1,
+     "threatLevel": 0.413,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 593.601,
+      "y": 164.979,
+      "vx": 2.782,
+      "vy": -0.679
+     },
+     "target": {
+      "x": 614,
+      "y": 160
+     },
+     "projectiles": {
+      "n": 7,
+      "h": "ac7fa439"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "b7431e67"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       694,
+       0,
+       0,
+       1033,
+       0,
+       0,
+       774,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 41.008,
+     "phase": 1,
+     "threatLevel": 0.42,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 762.707,
+      "y": 201.75,
+      "vx": 2.358,
+      "vy": 1.67
+     },
+     "target": {
+      "x": 780,
+      "y": 214
+     },
+     "projectiles": {
+      "n": 3,
+      "h": "37e627e5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "89c31441"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       756,
+       0,
+       0,
+       1033,
+       0,
+       0,
+       774,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 42.016,
+     "phase": 1,
+     "threatLevel": 0.423,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 840.453,
+      "y": 359.167,
+      "vx": 0.075,
+      "vy": 2.841
+     },
+     "target": {
+      "x": 841,
+      "y": 380
+     },
+     "projectiles": {
+      "n": 3,
+      "h": "eb65b60c"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "02a6d0ca"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "4acaf775"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       774,
+       0,
+       0,
+       1078,
+       0,
+       0,
+       774,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 43.008,
+     "phase": 1,
+     "threatLevel": 0.425,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 766.32,
+      "y": 515.465,
+      "vx": -2.225,
+      "vy": 1.846
+     },
+     "target": {
+      "x": 750,
+      "y": 529
+     },
+     "projectiles": {
+      "n": 2,
+      "h": "9ebed1ef"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "feaeecd8"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "57a37bd3"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       774,
+       0,
+       0,
+       1122,
+       0,
+       0,
+       792,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 44.016,
+     "phase": 1,
+     "threatLevel": 0.428,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 595.332,
+      "y": 555.412,
+      "vx": -2.773,
+      "vy": -0.602
+     },
+     "target": {
+      "x": 575,
+      "y": 551
+     },
+     "projectiles": {
+      "n": 2,
+      "h": "514f5d4f"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "8a133841"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "80294153"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       774,
+       0,
+       0,
+       1122,
+       0,
+       0,
+       855,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 45.008,
+     "phase": 1,
+     "threatLevel": 0.431,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 459.87,
+      "y": 447.684,
+      "vx": -1.346,
+      "vy": -2.548
+     },
+     "target": {
+      "x": 450,
+      "y": 429
+     },
+     "projectiles": {
+      "n": 3,
+      "h": "66030a72"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "624f1aa5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       774,
+       0,
+       0,
+       1136,
+       0,
+       0,
+       903,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 46.016,
+     "phase": 1,
+     "threatLevel": 0.434,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 460.017,
+      "y": 272.204,
+      "vx": 1.225,
+      "vy": -2.619
+     },
+     "target": {
+      "x": 469,
+      "y": 253
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "8a9544b8"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "68556bab"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       774,
+       0,
+       0,
+       1199,
+       0,
+       0,
+       903,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 47.008,
+     "phase": 1,
+     "threatLevel": 0.437,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 595.53,
+      "y": 164.787,
+      "vx": 2.791,
+      "vy": -0.653
+     },
+     "target": {
+      "x": 616,
+      "y": 160
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "0d50c9c6"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "a9287917"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 21,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 16,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       823,
+       0,
+       0,
+       1212,
+       0,
+       0,
+       903,
+       0
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "5a219c48"
+      },
+      "confidence": 57
+     },
+     "upgrades": {
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 48.016,
+     "phase": 1,
+     "threatLevel": 0.44,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 766.916,
+      "y": 204.786,
+      "vx": 2.193,
+      "vy": 1.802
+     },
+     "target": {
+      "x": 783,
+      "y": 218
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "bff7e3eb"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "d78327c4"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "0bef4f75"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       886,
+       0,
+       0,
+       1212,
+       0,
+       0,
+       903,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 49.008,
+     "phase": 1,
+     "threatLevel": 0.443,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 840.298,
+      "y": 361.038,
+      "vx": -0.041,
+      "vy": 2.858
+     },
+     "target": {
+      "x": 840,
+      "y": 382
+     },
+     "projectiles": {
+      "n": 7,
+      "h": "f0a544fa"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "3ff7debb"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "a1f172e1"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       903,
+       0,
+       0,
+       1257,
+       0,
+       0,
+       903,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 50.016,
+     "phase": 1,
+     "threatLevel": 0.446,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 762.527,
+      "y": 518.51,
+      "vx": -2.254,
+      "vy": 1.84
+     },
+     "target": {
+      "x": 746,
+      "y": 532
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "0cef5980"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "96ce7ff0"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "8c364c57"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       903,
+       0,
+       0,
+       1301,
+       0,
+       0,
+       922,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 51.008,
+     "phase": 1,
+     "threatLevel": 0.449,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 593.466,
+      "y": 554.868,
+      "vx": -2.791,
+      "vy": -0.664
+     },
+     "target": {
+      "x": 573,
+      "y": 550
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "4461995c"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "c5bf3333"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "fd34e19f"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       903,
+       0,
+       0,
+       1301,
+       0,
+       0,
+       984,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 52.016,
+     "phase": 1,
+     "threatLevel": 0.452,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 457.897,
+      "y": 443.345,
+      "vx": -1.213,
+      "vy": -2.638
+     },
+     "target": {
+      "x": 449,
+      "y": 424
+     },
+     "projectiles": {
+      "n": 10,
+      "h": "6963b875"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "16c1f36a"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "876ac959"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       903,
+       0,
+       0,
+       1316,
+       0,
+       0,
+       1032,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 53.008,
+     "phase": 1,
+     "threatLevel": 0.455,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 460.869,
+      "y": 270.316,
+      "vx": 1.245,
+      "vy": -2.634
+     },
+     "target": {
+      "x": 470,
+      "y": 251
+     },
+     "projectiles": {
+      "n": 11,
+      "h": "ea94976a"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "61603f7e"
+     },
+     "powerups": {
+      "n": 2,
+      "h": "e7699fc7"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       903,
+       0,
+       0,
+       1378,
+       0,
+       0,
+       1032,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 54.016,
+     "phase": 1,
+     "threatLevel": 0.458,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 600.22,
+      "y": 163.643,
+      "vx": 2.834,
+      "vy": -0.633
+     },
+     "target": {
+      "x": 621,
+      "y": 159
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "231c7897"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "f6c46e1b"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "c90de193"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       954,
+       0,
+       0,
+       1390,
+       0,
+       0,
+       1032,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 55.008,
+     "phase": 1,
+     "threatLevel": 0.46,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 767.862,
+      "y": 205.752,
+      "vx": 2.201,
+      "vy": 1.807
+     },
+     "target": {
+      "x": 784,
+      "y": 219
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "8d17eb81"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "3558481c"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "c7ce1459"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1016,
+       0,
+       0,
+       1390,
+       0,
+       0,
+       1032,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 56.016,
+     "phase": 1,
+     "threatLevel": 0.463,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 840.219,
+      "y": 365.805,
+      "vx": -0.03,
+      "vy": 2.89
+     },
+     "target": {
+      "x": 840,
+      "y": 387
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "b92cdcac"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "0f0d65f5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "e62bbbc1"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1032,
+       0,
+       0,
+       1437,
+       0,
+       0,
+       1032,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 57.008,
+     "phase": 1,
+     "threatLevel": 0.466,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 761.028,
+      "y": 519.652,
+      "vx": -2.322,
+      "vy": 1.82
+     },
+     "target": {
+      "x": 744,
+      "y": 533
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "2c6c1322"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "38c38b23"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "f66e68a3"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1032,
+       0,
+       0,
+       1479,
+       0,
+       0,
+       1052,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 58.016,
+     "phase": 1,
+     "threatLevel": 0.469,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 588.709,
+      "y": 553.472,
+      "vx": -2.824,
+      "vy": -0.746
+     },
+     "target": {
+      "x": 568,
+      "y": 548
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "0fd76c1a"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "f572f92d"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "662c5de7"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1032,
+       0,
+       0,
+       1479,
+       0,
+       0,
+       1115,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 59.008,
+     "phase": 1,
+     "threatLevel": 0.472,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 456.962,
+      "y": 441.576,
+      "vx": -1.222,
+      "vy": -2.669
+     },
+     "target": {
+      "x": 448,
+      "y": 422
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "40814d64"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "47a2fb1d"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1032,
+       0,
+       0,
+       1495,
+       0,
+       0,
+       1161,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 60.016,
+     "phase": 1,
+     "threatLevel": 0.475,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 463.112,
+      "y": 266.109,
+      "vx": 1.348,
+      "vy": -2.606
+     },
+     "target": {
+      "x": 473,
+      "y": 247
+     },
+     "projectiles": {
+      "n": 2,
+      "h": "08d64919"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "0ed8e43b"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1032,
+       0,
+       0,
+       1558,
+       0,
+       0,
+       1161,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 61.008,
+     "phase": 1,
+     "threatLevel": 0.478,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 602.091,
+      "y": 163.168,
+      "vx": 2.851,
+      "vy": -0.568
+     },
+     "target": {
+      "x": 623,
+      "y": 159
+     },
+     "projectiles": {
+      "n": 3,
+      "h": "140e4de5"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "7cf2e9aa"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1084,
+       0,
+       0,
+       1568,
+       0,
+       0,
+       1161,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 62.016,
+     "phase": 1,
+     "threatLevel": 0.481,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 771.758,
+      "y": 209.255,
+      "vx": 2.215,
+      "vy": 1.874
+     },
+     "target": {
+      "x": 788,
+      "y": 223
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "ef2bd76e"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "e4929c85"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "c6f95318"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1147,
+       0,
+       0,
+       1568,
+       0,
+       0,
+       1161,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 63.008,
+     "phase": 1,
+     "threatLevel": 0.484,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 840.309,
+      "y": 367.801,
+      "vx": -0.042,
+      "vy": 2.891
+     },
+     "target": {
+      "x": 840,
+      "y": 389
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "9da118d5"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "0a5790cb"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "abf4cb70"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 22,
+      "directionBias": {
+       "down": 3,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1161,
+       0,
+       0,
+       1616,
+       0,
+       0,
+       1161,
+       0
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "e25b06fc"
+      },
+      "confidence": 59
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 64.016,
+     "phase": 1,
+     "threatLevel": 0.487,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 757.035,
+      "y": 522.93,
+      "vx": -2.323,
+      "vy": 1.646
+     },
+     "target": {
+      "x": 740,
+      "y": 535
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "5d153614"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "0a839a32"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "9b6e2426"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1161,
+       0,
+       0,
+       1654,
+       0,
+       0,
+       1186,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 65.008,
+     "phase": 1,
+     "threatLevel": 0.49,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 586.863,
+      "y": 553.343,
+      "vx": -2.845,
+      "vy": -0.729
+     },
+     "target": {
+      "x": 566,
+      "y": 548
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "827c8242"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "e713a0f1"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "c73792e2"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1161,
+       0,
+       0,
+       1654,
+       0,
+       0,
+       1248,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 66.016,
+     "phase": 1,
+     "threatLevel": 0.493,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 455.255,
+      "y": 437.132,
+      "vx": -1.126,
+      "vy": -2.609
+     },
+     "target": {
+      "x": 447,
+      "y": 418
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "d648d2e9"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "416c75d7"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "2821e5c4"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1161,
+       0,
+       0,
+       1672,
+       0,
+       0,
+       1293,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 67.008,
+     "phase": 1,
+     "threatLevel": 0.495,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 463.981,
+      "y": 264.461,
+      "vx": 1.366,
+      "vy": -2.517
+     },
+     "target": {
+      "x": 474,
+      "y": 246
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "67d2ed63"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "0e1bd948"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "24bac624"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1161,
+       0,
+       0,
+       1734,
+       0,
+       0,
+       1293,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 68.016,
+     "phase": 1,
+     "threatLevel": 0.498,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 606.919,
+      "y": 162.47,
+      "vx": 2.875,
+      "vy": -0.473
+     },
+     "target": {
+      "x": 628,
+      "y": 159
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "5deec023"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "8c3ddaee"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1214,
+       0,
+       0,
+       1744,
+       0,
+       0,
+       1293,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 69.008,
+     "phase": 1,
+     "threatLevel": 0.501,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 773.101,
+      "y": 210.262,
+      "vx": 2.168,
+      "vy": 1.873
+     },
+     "target": {
+      "x": 789,
+      "y": 224
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "6e7daef5"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "758491fb"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1276,
+       0,
+       0,
+       1744,
+       0,
+       0,
+       1293,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 70.016,
+     "phase": 2,
+     "threatLevel": 0.504,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 839.953,
+      "y": 372.623,
+      "vx": -0.13,
+      "vy": 2.915
+     },
+     "target": {
+      "x": 839,
+      "y": 394
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "93970d8f"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "9334c4fd"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1290,
+       0,
+       0,
+       1793,
+       0,
+       0,
+       1293,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 71.008,
+     "phase": 2,
+     "threatLevel": 0.507,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 755.496,
+      "y": 523.697,
+      "vx": -2.386,
+      "vy": 1.678
+     },
+     "target": {
+      "x": 738,
+      "y": 536
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "7afc2e20"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "5540c8ac"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "a3d91340"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1290,
+       0,
+       0,
+       1833,
+       0,
+       0,
+       1315,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 72.016,
+     "phase": 2,
+     "threatLevel": 0.51,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 582.29,
+      "y": 551.855,
+      "vx": -2.767,
+      "vy": -0.798
+     },
+     "target": {
+      "x": 562,
+      "y": 546
+     },
+     "projectiles": {
+      "n": 3,
+      "h": "035434ff"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "9e838c6b"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "3a6e1c63"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1290,
+       0,
+       0,
+       1833,
+       0,
+       0,
+       1378,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 73.008,
+     "phase": 2,
+     "threatLevel": 0.513,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 454.399,
+      "y": 435.39,
+      "vx": -1.145,
+      "vy": -2.644
+     },
+     "target": {
+      "x": 446,
+      "y": 416
+     },
+     "projectiles": {
+      "n": 2,
+      "h": "383d1c69"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "854a98b0"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "c5afff1e"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1290,
+       0,
+       0,
+       1851,
+       0,
+       0,
+       1422,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 74.016,
+     "phase": 2,
+     "threatLevel": 0.516,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 466.334,
+      "y": 260.229,
+      "vx": 1.454,
+      "vy": -2.486
+     },
+     "target": {
+      "x": 477,
+      "y": 242
+     },
+     "projectiles": {
+      "n": 3,
+      "h": "f8a52f04"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "dcf41f16"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "9b0f11c5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1290,
+       0,
+       0,
+       1914,
+       0,
+       0,
+       1422,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 75.008,
+     "phase": 2,
+     "threatLevel": 0.519,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 608.831,
+      "y": 162.164,
+      "vx": 2.887,
+      "vy": -0.431
+     },
+     "target": {
+      "x": 630,
+      "y": 159
+     },
+     "projectiles": {
+      "n": 7,
+      "h": "363a4816"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "2b2e0d25"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "0e024f0c"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1344,
+       0,
+       0,
+       1922,
+       0,
+       0,
+       1422,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 76.016,
+     "phase": 2,
+     "threatLevel": 0.522,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 776.451,
+      "y": 213.41,
+      "vx": 2.12,
+      "vy": 1.99
+     },
+     "target": {
+      "x": 792,
+      "y": 228
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "e749dc84"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "25e84ff8"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "518218d7"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1407,
+       0,
+       0,
+       1922,
+       0,
+       0,
+       1422,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 76.48,
+     "phase": 2,
+     "threatLevel": 0.523,
+     "bossLevel": 1,
+     "streak": {
+      "heat": 19.44,
+      "tier": 0
+     },
+     "player": {
+      "x": 824.364,
+      "y": 281.542,
+      "vx": 1.178,
+      "vy": 2.653
+     },
+     "target": {
+      "x": 833,
+      "y": 301
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "fcf90b90"
+     },
+     "bosses": {
+      "n": 1,
+      "h": "71abcfc8"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "a5fb1bee"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 4,
+       "left": 1,
+       "right": 17,
+       "up": 1
+      },
+      "zoneVisits": [
+       0,
+       1419,
+       0,
+       0,
+       1939,
+       0,
+       0,
+       1422,
+       0
+      ],
+      "reactionSamples": {
+       "n": 4,
+       "h": "37a3602f"
+      },
+      "confidence": 61
+     },
+     "upgrades": {
+      "dejaVu": 1,
+      "echo": 1,
+      "fortress": 1,
+      "omegaBeam": 1
+     },
+     "effects": "900a8342",
+     "running": false
+    }
+   ],
+   "end": {
+    "reason": "death",
+    "deathTime": 76.48,
+    "phase": 2,
+    "upgradesPicked": [
+     "fortress",
+     "omegaBeam",
+     "dejaVu",
+     "echo"
+    ],
+    "evolutions": 0,
+    "upgradesFinal": {
+     "dejaVu": 1,
+     "echo": 1,
+     "fortress": 1,
+     "omegaBeam": 1
+    },
+    "errors": []
+   },
+   "diag": {
+    "frames": 4912,
+    "epochs": 5,
+    "harnessErrors": [],
+    "randomCalls": {
+     "AIBrain.getPredictedDodgeTarget": 16,
+     "Game.die": 150,
+     "Game.generateUpgradeCards": 12,
+     "Game.rollUpgradeRarity": 12,
+     "Game.update": 8012,
+     "SoundEngine._createReverb": 176400,
+     "SoundEngine._scheduleHiHat": 119952,
+     "SoundEngine._scheduleSnare": 127008,
+     "SoundEngine.playDeath": 13230,
+     "SoundEngine.playNearMiss": 3528,
+     "anon@SoundEngine._scheduleStringPad": 306,
+     "new Boss": 1,
+     "new Game": 241
+    },
+    "wallMs": 42926
+   }
+  },
+  "s2-idle-dash": {
+   "seed": 424242,
+   "path": "idle-dash",
+   "snapshots": [
+    {
+     "t": 1.008,
+     "phase": 0,
+     "threatLevel": 0.002,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 640,
+      "y": 360,
+      "vx": 0,
+      "vy": 0
+     },
+     "target": {
+      "x": 640,
+      "y": 360
+     },
+     "projectiles": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 0,
+      "directionBias": {
+       "down": 0,
+       "left": 0,
+       "right": 0,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       63,
+       0,
+       0,
+       0,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 0
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 2,
+     "phase": 0,
+     "threatLevel": 0.005,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 640,
+      "y": 360,
+      "vx": 0,
+      "vy": 0
+     },
+     "target": {
+      "x": 640,
+      "y": 360
+     },
+     "projectiles": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 0,
+      "directionBias": {
+       "down": 0,
+       "left": 0,
+       "right": 0,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       125,
+       0,
+       0,
+       0,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 0
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 3.008,
+     "phase": 0,
+     "threatLevel": 0.008,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 640,
+      "y": 360,
+      "vx": 0,
+      "vy": 0
+     },
+     "target": {
+      "x": 640,
+      "y": 360
+     },
+     "projectiles": {
+      "n": 2,
+      "h": "bb189ed8"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 0,
+      "directionBias": {
+       "down": 0,
+       "left": 0,
+       "right": 0,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       188,
+       0,
+       0,
+       0,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 0
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 4,
+     "phase": 0,
+     "threatLevel": 0.011,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 640,
+      "y": 360,
+      "vx": 0,
+      "vy": 0
+     },
+     "target": {
+      "x": 640,
+      "y": 360
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "4d8130a5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 0,
+      "directionBias": {
+       "down": 0,
+       "left": 0,
+       "right": 0,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       250,
+       0,
+       0,
+       0,
+       0
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 0
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 5.008,
+     "phase": 0,
+     "threatLevel": 0.021,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 256.122,
+      "y": 144.069,
+      "vx": -0.017,
+      "vy": -0.009
+     },
+     "target": {
+      "x": 256,
+      "y": 144
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "56de61ca"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 23,
+      "directionBias": {
+       "down": 0,
+       "left": 23,
+       "right": 0,
+       "up": 0
+      },
+      "zoneVisits": [
+       57,
+       0,
+       0,
+       0,
+       256,
+       0,
+       0,
+       0,
+       0
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8c322857"
+      },
+      "confidence": 61
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 6,
+     "phase": 0,
+     "threatLevel": 0.032,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 1021.854,
+      "y": 538.894,
+      "vx": 0.293,
+      "vy": 0.151
+     },
+     "target": {
+      "x": 1024,
+      "y": 540
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "73057a22"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 51,
+      "directionBias": {
+       "down": 0,
+       "left": 23,
+       "right": 28,
+       "up": 0
+      },
+      "zoneVisits": [
+       74,
+       1,
+       0,
+       0,
+       265,
+       3,
+       0,
+       0,
+       32
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8c322857"
+      },
+      "confidence": 80
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 7.008,
+     "phase": 0,
+     "threatLevel": 0.045,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 3.88,
+      "tier": 0
+     },
+     "player": {
+      "x": 333.382,
+      "y": 575.315,
+      "vx": -1.825,
+      "vy": 0.093
+     },
+     "target": {
+      "x": 320,
+      "y": 576
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "bab1207a"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "858b5668"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 78,
+      "directionBias": {
+       "down": 0,
+       "left": 50,
+       "right": 28,
+       "up": 0
+      },
+      "zoneVisits": [
+       74,
+       1,
+       0,
+       0,
+       265,
+       3,
+       17,
+       12,
+       66
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8c322857"
+      },
+      "confidence": 86
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 8,
+     "phase": 0,
+     "threatLevel": 0.058,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 6.4,
+      "tier": 0
+     },
+     "player": {
+      "x": 865.942,
+      "y": 207.492,
+      "vx": 12.826,
+      "vy": -8.658
+     },
+     "target": {
+      "x": 960,
+      "y": 144
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "7c3bfa67"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "b3b49980"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 93,
+      "directionBias": {
+       "down": 0,
+       "left": 50,
+       "right": 43,
+       "up": 0
+      },
+      "zoneVisits": [
+       74,
+       4,
+       1,
+       0,
+       275,
+       3,
+       65,
+       12,
+       66
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "e3e9283f"
+      },
+      "confidence": 89
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 9.008,
+     "phase": 0,
+     "threatLevel": 0.071,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 3.88,
+      "tier": 0
+     },
+     "player": {
+      "x": 959.97,
+      "y": 144.02,
+      "vx": 0.004,
+      "vy": -0.003
+     },
+     "target": {
+      "x": 960,
+      "y": 144
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "a5381b64"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "cb70832e"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 105,
+      "directionBias": {
+       "down": 0,
+       "left": 50,
+       "right": 55,
+       "up": 0
+      },
+      "zoneVisits": [
+       74,
+       4,
+       64,
+       0,
+       275,
+       3,
+       65,
+       12,
+       66
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "e3e9283f"
+      },
+      "confidence": 92
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 10,
+     "phase": 0,
+     "threatLevel": 0.085,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 1.4,
+      "tier": 0
+     },
+     "player": {
+      "x": 640.116,
+      "y": 359.922,
+      "vx": -0.016,
+      "vy": 0.011
+     },
+     "target": {
+      "x": 640,
+      "y": 360
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "8341619f"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "aeafcaea"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 127,
+      "directionBias": {
+       "down": 0,
+       "left": 72,
+       "right": 55,
+       "up": 0
+      },
+      "zoneVisits": [
+       74,
+       5,
+       67,
+       0,
+       333,
+       3,
+       65,
+       12,
+       66
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "ce615bb6"
+      },
+      "confidence": 96
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 11.008,
+     "phase": 0,
+     "threatLevel": 0.099,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 193.101,
+      "y": 360,
+      "vx": -0.15,
+      "vy": 0
+     },
+     "target": {
+      "x": 192,
+      "y": 360
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "8fc35619"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "6414cc2c"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 150,
+      "directionBias": {
+       "down": 0,
+       "left": 95,
+       "right": 55,
+       "up": 0
+      },
+      "zoneVisits": [
+       74,
+       5,
+       67,
+       42,
+       354,
+       3,
+       65,
+       12,
+       66
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "ce615bb6"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 11.504,
+     "phase": 0,
+     "threatLevel": 0.105,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 19.44,
+      "tier": 0
+     },
+     "player": {
+      "x": 192.021,
+      "y": 360,
+      "vx": -0.003,
+      "vy": 0
+     },
+     "target": {
+      "x": 192,
+      "y": 360
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "e567256a"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "a76c1e21"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 150,
+      "directionBias": {
+       "down": 0,
+       "left": 95,
+       "right": 55,
+       "up": 0
+      },
+      "zoneVisits": [
+       74,
+       5,
+       67,
+       73,
+       354,
+       3,
+       65,
+       12,
+       66
+      ],
+      "reactionSamples": {
+       "n": 3,
+       "h": "ce615bb6"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": false
+    }
+   ],
+   "end": {
+    "reason": "death",
+    "deathTime": 11.504,
+    "phase": 0,
+    "upgradesPicked": [],
+    "evolutions": 0,
+    "upgradesFinal": {},
+    "errors": []
+   },
+   "diag": {
+    "frames": 719,
+    "epochs": 1,
+    "harnessErrors": [],
+    "randomCalls": {
+     "Game.die": 150,
+     "Game.update": 1132,
+     "SoundEngine._createReverb": 176400,
+     "SoundEngine._scheduleHiHat": 17640,
+     "SoundEngine.playDeath": 13230,
+     "SoundEngine.playNearMiss": 3528,
+     "anon@SoundEngine._scheduleStringPad": 45,
+     "new Game": 241
+    },
+    "wallMs": 11166
+   }
+  },
+  "s2-lissajous": {
+   "seed": 424242,
+   "path": "lissajous",
+   "snapshots": [
+    {
+     "t": 1.008,
+     "phase": 0,
+     "threatLevel": 0.009,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 951.756,
+      "y": 612.173,
+      "vx": 4.806,
+      "vy": -0.842
+     },
+     "target": {
+      "x": 987,
+      "y": 606
+     },
+     "projectiles": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 62,
+      "directionBias": {
+       "down": 16,
+       "left": 0,
+       "right": 46,
+       "up": 0
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       9,
+       0,
+       0,
+       34,
+       20
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 82
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 2,
+     "phase": 0,
+     "threatLevel": 0.022,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 1122.456,
+      "y": 388.994,
+      "vx": 0.483,
+      "vy": -5.317
+     },
+     "target": {
+      "x": 1126,
+      "y": 350
+     },
+     "projectiles": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 124,
+      "directionBias": {
+       "down": 16,
+       "left": 0,
+       "right": 70,
+       "up": 38
+      },
+      "zoneVisits": [
+       0,
+       0,
+       0,
+       0,
+       9,
+       18,
+       0,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 96
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 3.008,
+     "phase": 0,
+     "threatLevel": 0.036,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 1000.89,
+      "y": 121.758,
+      "vx": -4.076,
+      "vy": -2.012
+     },
+     "target": {
+      "x": 971,
+      "y": 107
+     },
+     "projectiles": {
+      "n": 2,
+      "h": "b92f3c44"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 187,
+      "directionBias": {
+       "down": 16,
+       "left": 14,
+       "right": 70,
+       "up": 87
+      },
+      "zoneVisits": [
+       0,
+       0,
+       35,
+       0,
+       9,
+       46,
+       0,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 4,
+     "phase": 0,
+     "threatLevel": 0.05,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 663.151,
+      "y": 204.136,
+      "vx": -6.157,
+      "vy": 4.209
+     },
+     "target": {
+      "x": 618,
+      "y": 235
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "40368db8"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 249,
+      "directionBias": {
+       "down": 16,
+       "left": 76,
+       "right": 70,
+       "up": 87
+      },
+      "zoneVisits": [
+       0,
+       32,
+       65,
+       0,
+       9,
+       46,
+       0,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 5.008,
+     "phase": 0,
+     "threatLevel": 0.064,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 307.116,
+      "y": 515.853,
+      "vx": -4.516,
+      "vy": 4.247
+     },
+     "target": {
+      "x": 274,
+      "y": 547
+     },
+     "projectiles": {
+      "n": 4,
+      "h": "3e316e19"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 312,
+      "directionBias": {
+       "down": 16,
+       "left": 139,
+       "right": 70,
+       "up": 87
+      },
+      "zoneVisits": [
+       0,
+       40,
+       65,
+       15,
+       40,
+       46,
+       9,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 6,
+     "phase": 0,
+     "threatLevel": 0.077,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 156.247,
+      "y": 598.119,
+      "vx": -0.17,
+      "vy": -1.925
+     },
+     "target": {
+      "x": 155,
+      "y": 584
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "6b8d1061"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 342,
+      "directionBias": {
+       "down": 16,
+       "left": 169,
+       "right": 70,
+       "up": 87
+      },
+      "zoneVisits": [
+       0,
+       40,
+       65,
+       15,
+       40,
+       46,
+       71,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 0,
+       "h": "741638a5"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 7.008,
+     "phase": 0,
+     "threatLevel": 0.091,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 298.637,
+      "y": 330.932,
+      "vx": 4.413,
+      "vy": -5.309
+     },
+     "target": {
+      "x": 331,
+      "y": 292
+     },
+     "projectiles": {
+      "n": 5,
+      "h": "3bd8c730"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "858b5668"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 395,
+      "directionBias": {
+       "down": 16,
+       "left": 169,
+       "right": 70,
+       "up": 140
+      },
+      "zoneVisits": [
+       0,
+       40,
+       65,
+       44,
+       40,
+       46,
+       105,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8ae5ca2d"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 8,
+     "phase": 0,
+     "threatLevel": 0.105,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 645.103,
+      "y": 107.728,
+      "vx": 6.259,
+      "vy": -0.917
+     },
+     "target": {
+      "x": 691,
+      "y": 101
+     },
+     "projectiles": {
+      "n": 6,
+      "h": "a2d04a78"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "b3b49980"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 457,
+      "directionBias": {
+       "down": 16,
+       "left": 169,
+       "right": 120,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       77,
+       65,
+       62,
+       40,
+       46,
+       105,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8ae5ca2d"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 9.008,
+     "phase": 0,
+     "threatLevel": 0.119,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 2.68,
+      "tier": 0
+     },
+     "player": {
+      "x": 992.658,
+      "y": 253.912,
+      "vx": 4.274,
+      "vy": 4.785
+     },
+     "target": {
+      "x": 1024,
+      "y": 289
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "512f26f5"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "cb70832e"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 520,
+      "directionBias": {
+       "down": 22,
+       "left": 169,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       111,
+       91,
+       62,
+       40,
+       49,
+       105,
+       34,
+       64
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8ae5ca2d"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 10,
+     "phase": 0,
+     "threatLevel": 0.132,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0.2,
+      "tier": 0
+     },
+     "player": {
+      "x": 1123.604,
+      "y": 554.199,
+      "vx": -0.219,
+      "vy": 3.518
+     },
+     "target": {
+      "x": 1122,
+      "y": 580
+     },
+     "projectiles": {
+      "n": 8,
+      "h": "d78fc288"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "aeafcaea"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 582,
+      "directionBias": {
+       "down": 84,
+       "left": 169,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       111,
+       91,
+       62,
+       40,
+       93,
+       105,
+       34,
+       82
+      ],
+      "reactionSamples": {
+       "n": 1,
+       "h": "8ae5ca2d"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "900a8342",
+     "running": true
+    },
+    {
+     "t": 11.008,
+     "phase": 0,
+     "threatLevel": 0.146,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 960.886,
+      "y": 570.941,
+      "vx": -4.621,
+      "vy": -2.992
+     },
+     "target": {
+      "x": 927,
+      "y": 549
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "2e37b30f"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 614,
+      "directionBias": {
+       "down": 90,
+       "left": 195,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       111,
+       91,
+       62,
+       40,
+       93,
+       105,
+       34,
+       145
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "4b54a21c",
+     "running": true
+    },
+    {
+     "t": 12,
+     "phase": 0,
+     "threatLevel": 0.16,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 3.76,
+      "tier": 0
+     },
+     "player": {
+      "x": 606.607,
+      "y": 279.443,
+      "vx": -6.219,
+      "vy": -5.106
+     },
+     "target": {
+      "x": 561,
+      "y": 242
+     },
+     "projectiles": {
+      "n": 11,
+      "h": "b37ab180"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 676,
+      "directionBias": {
+       "down": 90,
+       "left": 257,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       7,
+       111,
+       91,
+       62,
+       79,
+       93,
+       105,
+       37,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "ac9096be",
+     "running": true
+    },
+    {
+     "t": 13.008,
+     "phase": 0,
+     "threatLevel": 0.174,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 1.24,
+      "tier": 0
+     },
+     "player": {
+      "x": 268.426,
+      "y": 104.688,
+      "vx": -4.013,
+      "vy": 0.315
+     },
+     "target": {
+      "x": 239,
+      "y": 107
+     },
+     "projectiles": {
+      "n": 9,
+      "h": "6ab94304"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 739,
+      "directionBias": {
+       "down": 90,
+       "left": 320,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       40,
+       133,
+       91,
+       62,
+       87,
+       93,
+       105,
+       37,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "7d7aac86",
+     "running": true
+    },
+    {
+     "t": 14,
+     "phase": 0,
+     "threatLevel": 0.187,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 158.375,
+      "y": 303.734,
+      "vx": 0.631,
+      "vy": 5.218
+     },
+     "target": {
+      "x": 163,
+      "y": 342
+     },
+     "projectiles": {
+      "n": 11,
+      "h": "2a01a69f"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 801,
+      "directionBias": {
+       "down": 131,
+       "left": 341,
+       "right": 177,
+       "up": 152
+      },
+      "zoneVisits": [
+       89,
+       133,
+       91,
+       75,
+       87,
+       93,
+       105,
+       37,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "87a97484",
+     "running": true
+    },
+    {
+     "t": 15.008,
+     "phase": 0,
+     "threatLevel": 0.201,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 340.823,
+      "y": 586.551,
+      "vx": 4.797,
+      "vy": 2.516
+     },
+     "target": {
+      "x": 376,
+      "y": 605
+     },
+     "projectiles": {
+      "n": 10,
+      "h": "ef411db0"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 864,
+      "directionBias": {
+       "down": 177,
+       "left": 341,
+       "right": 194,
+       "up": 152
+      },
+      "zoneVisits": [
+       89,
+       133,
+       91,
+       109,
+       87,
+       93,
+       134,
+       37,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {},
+     "effects": "38bdbb00",
+     "running": true
+    },
+    {
+     "t": 16,
+     "phase": 0,
+     "threatLevel": 0.215,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 702.313,
+      "y": 536.727,
+      "vx": 6.094,
+      "vy": -3.781
+     },
+     "target": {
+      "x": 747,
+      "y": 509
+     },
+     "projectiles": {
+      "n": 10,
+      "h": "7f32acd0"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "d068529c"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 922,
+      "directionBias": {
+       "down": 177,
+       "left": 341,
+       "right": 252,
+       "up": 152
+      },
+      "zoneVisits": [
+       89,
+       133,
+       91,
+       109,
+       87,
+       93,
+       150,
+       83,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {
+      "timeWarpUpgrade": 1
+     },
+     "effects": "04f00312",
+     "running": true
+    },
+    {
+     "t": 17.008,
+     "phase": 0,
+     "threatLevel": 0.229,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 1029.006,
+      "y": 226.764,
+      "vx": 3.681,
+      "vy": -4.604
+     },
+     "target": {
+      "x": 1056,
+      "y": 193
+     },
+     "projectiles": {
+      "n": 12,
+      "h": "18ee95c9"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "aca56794"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 985,
+      "directionBias": {
+       "down": 177,
+       "left": 341,
+       "right": 285,
+       "up": 182
+      },
+      "zoneVisits": [
+       89,
+       133,
+       94,
+       109,
+       99,
+       128,
+       150,
+       96,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {
+      "timeWarpUpgrade": 1
+     },
+     "effects": "907031ca",
+     "running": true
+    },
+    {
+     "t": 18.016,
+     "phase": 0,
+     "threatLevel": 0.243,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 1117.117,
+      "y": 114.56,
+      "vx": -0.971,
+      "vy": 1.424
+     },
+     "target": {
+      "x": 1110,
+      "y": 125
+     },
+     "projectiles": {
+      "n": 10,
+      "h": "ad56395f"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "eb8efe7c"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 1012,
+      "directionBias": {
+       "down": 177,
+       "left": 341,
+       "right": 285,
+       "up": 209
+      },
+      "zoneVisits": [
+       89,
+       133,
+       157,
+       109,
+       99,
+       128,
+       150,
+       96,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {
+      "timeWarpUpgrade": 1
+     },
+     "effects": "082b1d6e",
+     "running": true
+    },
+    {
+     "t": 19.008,
+     "phase": 0,
+     "threatLevel": 0.256,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 916.344,
+      "y": 361.391,
+      "vx": -5.092,
+      "vy": 5.265
+     },
+     "target": {
+      "x": 879,
+      "y": 400
+     },
+     "projectiles": {
+      "n": 10,
+      "h": "c4c01c65"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "16dd265a"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 1065,
+      "directionBias": {
+       "down": 230,
+       "left": 341,
+       "right": 285,
+       "up": 209
+      },
+      "zoneVisits": [
+       89,
+       133,
+       195,
+       109,
+       99,
+       152,
+       150,
+       96,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {
+      "timeWarpUpgrade": 1
+     },
+     "effects": "8934bd84",
+     "running": true
+    },
+    {
+     "t": 20.016,
+     "phase": 0,
+     "threatLevel": 0.27,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 0,
+      "tier": 0
+     },
+     "player": {
+      "x": 544.545,
+      "y": 607.578,
+      "vx": -6.074,
+      "vy": 1.421
+     },
+     "target": {
+      "x": 500,
+      "y": 618
+     },
+     "projectiles": {
+      "n": 12,
+      "h": "7a6d3929"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "f4c2b522"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 1128,
+      "directionBias": {
+       "down": 235,
+       "left": 399,
+       "right": 285,
+       "up": 209
+      },
+      "zoneVisits": [
+       89,
+       133,
+       195,
+       109,
+       111,
+       163,
+       150,
+       136,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {
+      "timeWarpUpgrade": 1
+     },
+     "effects": "20aee5fc",
+     "running": true
+    },
+    {
+     "t": 21.008,
+     "phase": 0,
+     "threatLevel": 0.284,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 4.24,
+      "tier": 0
+     },
+     "player": {
+      "x": 234.937,
+      "y": 490.512,
+      "vx": -3.401,
+      "vy": -4.57
+     },
+     "target": {
+      "x": 210,
+      "y": 457
+     },
+     "projectiles": {
+      "n": 11,
+      "h": "d9b1ffce"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "628d80d0"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 1190,
+      "directionBias": {
+       "down": 235,
+       "left": 451,
+       "right": 285,
+       "up": 219
+      },
+      "zoneVisits": [
+       89,
+       133,
+       195,
+       109,
+       111,
+       163,
+       192,
+       156,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {
+      "timeWarpUpgrade": 1
+     },
+     "effects": "3aa01de7",
+     "running": true
+    },
+    {
+     "t": 21.312,
+     "phase": 0,
+     "threatLevel": 0.288,
+     "bossLevel": 0,
+     "streak": {
+      "heat": 8.52,
+      "tier": 0
+     },
+     "player": {
+      "x": 183.01,
+      "y": 395.839,
+      "vx": -2.047,
+      "vy": -5.296
+     },
+     "target": {
+      "x": 168,
+      "y": 357
+     },
+     "projectiles": {
+      "n": 13,
+      "h": "36670055"
+     },
+     "bosses": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "powerups": {
+      "n": 1,
+      "h": "3c0c1f92"
+     },
+     "deadZones": {
+      "n": 0,
+      "h": "741638a5"
+     },
+     "brain": {
+      "totalSamples": 1209,
+      "directionBias": {
+       "down": 235,
+       "left": 451,
+       "right": 285,
+       "up": 238
+      },
+      "zoneVisits": [
+       89,
+       133,
+       195,
+       126,
+       111,
+       163,
+       194,
+       156,
+       165
+      ],
+      "reactionSamples": {
+       "n": 2,
+       "h": "f87b975f"
+      },
+      "confidence": 97
+     },
+     "upgrades": {
+      "timeWarpUpgrade": 1
+     },
+     "effects": "3aa01de7",
+     "running": false
+    }
+   ],
+   "end": {
+    "reason": "death",
+    "deathTime": 21.312,
+    "phase": 0,
+    "upgradesPicked": [
+     "timeWarpUpgrade"
+    ],
+    "evolutions": 0,
+    "upgradesFinal": {
+     "timeWarpUpgrade": 1
+    },
+    "errors": []
+   },
+   "diag": {
+    "frames": 1365,
+    "epochs": 2,
+    "harnessErrors": [],
+    "randomCalls": {
+     "AIBrain.getPredictedDodgeTarget": 2,
+     "Game.collectPowerup": 36,
+     "Game.die": 150,
+     "Game.generateUpgradeCards": 3,
+     "Game.rollUpgradeRarity": 3,
+     "Game.update": 2125,
+     "SoundEngine._createReverb": 176400,
+     "SoundEngine._scheduleHiHat": 31752,
+     "SoundEngine.playDeath": 13230,
+     "anon@SoundEngine._scheduleStringPad": 81,
+     "new Game": 241
+    },
+    "wallMs": 15982
+   }
+  }
+ }
+}
