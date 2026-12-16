@@ -12,7 +12,7 @@ See: .planning/PROJECT.md (updated 2026-02-19)
 Phase: v1.0 complete (5 phases, 13 plans)
 Plan: All delivered
 Status: MILESTONE SHIPPED
-Last activity: 2026-02-19 — v1.0 milestone complete
+Last activity: 2026-12-16 - Completed quick task 261216-f2s: Add AGENTS.md redesign rules and seeded-replay mechanics regression test
 
 Progress: [█████████████] 100% v1.0 (13/13 plans)
 
@@ -40,6 +40,13 @@ None for v1.0.
 - GoatCounter account not yet created — analytics no-ops until placeholder replaced
 - OG image placeholder needs real asset
 - Game not yet deployed to a public URL
+- Daily/challenge seeds are not fully deterministic: AIBrain.getPredictedDodgeTarget, Projectile.checkSplit, Boss, upgrade rarity/cards and ricochet use Math.random instead of this.rng (found 2026-12-16)
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 261216-f2s | Add AGENTS.md redesign rules and seeded-replay mechanics regression test | 2026-12-16 | 1932fef | [261216-f2s-add-agents-md-redesign-rules-and-seeded-](./quick/261216-f2s-add-agents-md-redesign-rules-and-seeded-/) |
 
 ## Session Continuity
 
