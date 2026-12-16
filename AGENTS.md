@@ -21,7 +21,8 @@ Game mechanics must stay identical. A seeded replay test in `tests/mechanics/` e
 - Overlay timing is coupled to mechanics (measured: a 500 -> 800ms dismiss delay diverges). Do not change the
   setTimeout delays in selectUpgrade, dismissUpgradeOverlay, checkEvolutions or showEvolutionMerge. Restyle the
   overlays freely, but keep the GOT IT button and the return-to-dot step.
-- Seeded runs: mulberry32, _pendingRun, dailySeedUTC, `?seed=` links.
+- Seeded runs: mulberry32, hash32, `Game.subRng(key)` and its stream keys ('ai', 'split', 'event', 'boss' + n,
+  'upg' + round), _pendingRun, dailySeedUTC, `?seed=` links.
 - Leaderboard submission and anti-cheat (validateScore etc.).
 - MultiplayerClient protocol and MP_SERVER_URL.
 - localStorage keys (`dodge-ai-*`).
@@ -29,14 +30,14 @@ Game mechanics must stay identical. A seeded replay test in `tests/mechanics/` e
   are mechanics.
 
 ## 4. Randomness
-- Gameplay uses `this.rng()`; visual effects use `Math.random()`.
-- Never add, remove or reorder `this.rng()` calls.
-- Do not add, remove or move `Math.random()` calls inside gameplay functions: AIBrain.getPredictedDodgeTarget,
-  Projectile.checkSplit, Boss constructor/update/shoot, Game.rollUpgradeRarity, generateUpgradeCards,
-  tryRicochet, activateAbility, update, collectPowerup, die.
-- Do not rename those functions, and do not add helpers that wrap `Math.random()` or `this.rng()`: the test keys
-  random streams by the calling function's name.
-- Put new visual randomness in render/draw/particle/effect functions or in new visual-only functions.
+- Gameplay randomness comes only from the seeded streams: `this.rng()` plus the named sub-streams `this.rngAI`,
+  `this.rngSplit`, `this.rngEvent`, `this.rngUpg` and each Boss's `this.bossRng`, all derived from runSeed by
+  `Game.subRng(key)`.
+- `Math.random()` is for visual effects and sound only, anywhere in the file. Never let a `Math.random()` value
+  reach gameplay state (positions, velocities, spawns, timers, targets, damage, projectile flags, upgrade choice,
+  anything collision, score or the AI reads).
+- Never add, remove or reorder draws on any seeded stream, and never use a seeded stream for visuals.
+- MultiplayerClient is unseeded (in MP every stream is `Math.random`) and out of scope.
 
 ## 5. Test contract (do not rename or remove)
 - Main game script stays a classic `<script>` (not a module) so these globals exist: `game`, `_pendingRun`
@@ -54,6 +55,9 @@ Game mechanics must stay identical. A seeded replay test in `tests/mechanics/` e
   `{id}`), `game._upgradeSelecting`, `game.selectUpgrade(id, el)`, `game.returnToDot`, `game.returnDotPos.{x,y}`.
 - DOM: `#upgrade-cards .upgrade-card`, `#evolution-merge` with class `show` while open,
   `#evolution-merge .evo-ok-btn` (click dismisses).
+- The test loads `index.html?seed=N&phase=N`: the `?phase=` debug param in Game.start must keep working.
+- `game.rng` is a function assigned in start() (the spawn probe wraps it).
+- `EVOLUTION_DEFS`: top-level const, array of `{id, ingredients}` (the evo card-pick policy reads it).
 
 ## 6. Do not edit
 server/, robots.txt, sitemap.xml, CNAME, `*.json` credential files (e.g. `dodge-ai-*.json`), .planning/, tests/.
@@ -67,9 +71,12 @@ Never run `npm run record`: the baseline belongs to the owner.
 
 ## 8. Workflow
 - Work in small batches. Before each change, state which functions you will touch.
-- After each batch: `cd tests/mechanics && npm ci` (first time only), then `npm test` (about 40s).
+- After each batch: `cd tests/mechanics && npm ci` (first time only), then `npm test` (about 70s).
 - Exit 0 = mechanics identical. Exit 1 = it prints the scenario, the game time and the fields that diverged:
-  undo or fix that part before continuing. The `hint: random stream call counts` lines name the function whose
-  `Math.random()` usage changed.
+  undo or fix that part before continuing. Read the diverging fields first. The `hint:` lines list
+  `Math.random()` call-count changes per function; Math.random is visual-only now, so a hint alone does not
+  explain a divergence.
+- Optional: `npm run seedcheck` (about 3.5 min) replays with reseeded Math.random and proves gameplay reads no
+  `Math.random()`.
 - If the sandbox blocks the browser or network, say so plainly; the owner will run the test via Claude Code.
 - Do not commit. The owner reviews.
