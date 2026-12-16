@@ -3036,6 +3036,12 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+// FNV-1a string hash: derives named sub-stream seeds from runSeed (Game.subRng).
+function hash32(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return h >>> 0;
+}
 function dailySeedUTC() {
   const d = new Date();
   return ((d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate()) ^ 0x5DA117) >>> 0;
@@ -3836,15 +3842,15 @@ class AIBrain {
     return { x: (zx + 0.5) * (w / 3), y: (zy + 0.5) * (h / 3) };
   }
 
-  getPredictedDodgeTarget(px, py, w, h) {
+  getPredictedDodgeTarget(px, py, w, h, rng = Math.random) {
     const dom = this.getDominantDodge();
     if (!dom) return null;
-    const offset = 100 + Math.random() * 60;
+    const offset = 100 + rng() * 60;
     switch (dom.direction) {
-      case 'left':  return { x: Math.max(20, px - offset), y: py + (Math.random() - 0.5) * 40 };
-      case 'right': return { x: Math.min(w - 20, px + offset), y: py + (Math.random() - 0.5) * 40 };
-      case 'up':    return { x: px + (Math.random() - 0.5) * 40, y: Math.max(20, py - offset) };
-      case 'down':  return { x: px + (Math.random() - 0.5) * 40, y: Math.min(h - 20, py + offset) };
+      case 'left':  return { x: Math.max(20, px - offset), y: py + (rng() - 0.5) * 40 };
+      case 'right': return { x: Math.min(w - 20, px + offset), y: py + (rng() - 0.5) * 40 };
+      case 'up':    return { x: px + (rng() - 0.5) * 40, y: Math.max(20, py - offset) };
+      case 'down':  return { x: px + (rng() - 0.5) * 40, y: Math.min(h - 20, py + offset) };
     }
     return null;
   }
@@ -4909,14 +4915,14 @@ class Projectile {
   }
 
   // Returns array of child projectiles if this should split
-  checkSplit(w, h) {
+  checkSplit(w, h, rng = Math.random) {
     if (this.type !== 'splitter' || this.hasSplit || this.splitChildren) return null;
     // Split at ~40-60% of screen traverse
-    if (this.age > 0.6 + Math.random() * 0.4) {
+    if (this.age > 0.6 + rng() * 0.4) {
       this.hasSplit = true;
       const angle = Math.atan2(this.vy, this.vx);
       const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy) * 1.1;
-      const spread = 0.4 + Math.random() * 0.3;
+      const spread = 0.4 + rng() * 0.3;
       const children = [];
       for (let i = -1; i <= 1; i += 2) {
         const a = angle + spread * i;
@@ -5115,7 +5121,8 @@ class Projectile {
 // Boss — Unique types per level
 // ============================================================
 class Boss {
-  constructor(x, y, w, h, level) {
+  constructor(x, y, w, h, level, rng = Math.random) {
+    this.bossRng = rng;
     this.x = x; this.y = y;
     this.w = w; this.h = h;
     this.level = level;
@@ -5145,7 +5152,7 @@ class Boss {
     this.speedBurstDuration = 0;
 
     // Pulsar orbit
-    this.orbitAngle = Math.random() * Math.PI * 2;
+    this.orbitAngle = this.bossRng() * Math.PI * 2;
     this.orbitDist = 150;
   }
 
@@ -5189,13 +5196,13 @@ class Boss {
       this.y += (dy / dist) * this.speed * speedMult * dt * 60 + perpY * wave;
 
       // Toxic trail: leave behind poison segments (dense, long-lasting)
-      if (this.bossType.special === 'trail' && Math.random() < dt * 8) {
+      if (this.bossType.special === 'trail' && this.bossRng() < dt * 8) {
         this.trailSegments.push({ x: this.x, y: this.y, age: 0, maxAge: 5 });
       }
       // Segments also leave trail
       if (this.bossType.special === 'trail') {
         for (const seg of this.segments) {
-          if (Math.random() < dt * 5) {
+          if (this.bossRng() < dt * 5) {
             this.trailSegments.push({ x: seg.x, y: seg.y, age: 0, maxAge: 4 });
           }
         }
@@ -5251,7 +5258,7 @@ class Boss {
     const special = this.bossType.special;
 
     if (special === 'scatter' || special === 'both') {
-      const count = 3 + Math.floor(Math.random() * 3);
+      const count = 3 + Math.floor(this.bossRng() * 3);
       const baseAngle = Math.atan2(playerY - this.y, playerX - this.x);
       const spread = 0.3;
       for (let i = 0; i < count; i++) {
@@ -6343,6 +6350,7 @@ class Game {
 
     this.brain = new AIBrain();
     this.rng = Math.random;
+    this.rngAI = this.rngSplit = this.rngEvent = this.rngUpg = Math.random;
     this._lastShotWasCounter = false;
     this.threatLevel = 0;
     this.endgameMode = null;
@@ -6859,6 +6867,9 @@ class Game {
     document.getElementById('start-rank').textContent = getRank(this.totalGames).title;
   }
 
+  // Named gameplay sub-stream derived from runSeed (seeded runs); MP stays on Math.random like this.rng.
+  subRng(key) { return this.mpMode ? Math.random : mulberry32((this.runSeed ^ hash32(key)) >>> 0); }
+
   start() {
     document.getElementById('start-screen').classList.add('hidden');
     document.getElementById('gameover-screen').classList.remove('show');
@@ -6871,6 +6882,7 @@ class Game {
     this.runMode = this.mpMode ? 'mp' : _pendingRun.mode;
     this.runSeed = _pendingRun.seed != null ? _pendingRun.seed : (Math.random() * 0xffffffff) >>> 0;
     this.rng = this.mpMode ? Math.random : mulberry32(this.runSeed);
+    this.rngAI = this.subRng('ai'); this.rngSplit = this.subRng('split'); this.rngEvent = this.subRng('event'); this.rngUpg = Math.random; this._upgRound = 0; this._bossSpawnN = 0;
     if (_pendingRun.mode === 'free') _pendingRun.seed = null;
     else { _pendingRun.seed = this.runSeed; _pendingRun.consumed = true; }
     if (this.runMode === 'daily') trackGA('daily_run_start', {});
@@ -7098,6 +7110,7 @@ class Game {
     this.upgradeFreezeBlend = 0;
     // Reset rerolls for this offering
     this._rerollsRemaining = this.upgrades.reroll || 0;
+    this.rngUpg = this.subRng('upg' + (this._upgRound++));
   }
 
   updateUpgradeFreeze(dt) {
@@ -7148,7 +7161,7 @@ class Game {
     for (const u of available) pools[u.rarity].push(u);
     // Weighted random pick with fallback
     const total = RARITY_WEIGHTS.common + RARITY_WEIGHTS.rare + RARITY_WEIGHTS.legendary;
-    let roll = Math.random() * total;
+    let roll = this.rngUpg() * total;
     for (const rarity of ['legendary', 'rare', 'common']) {
       roll -= RARITY_WEIGHTS[rarity];
       if (roll <= 0 && pools[rarity].length > 0) return rarity;
@@ -7178,7 +7191,7 @@ class Game {
       for (let i = 0; i < count; i++) {
         const remaining = allAvailable.filter(u => !usedIds.has(u.id));
         if (remaining.length === 0) break;
-        const pick = remaining[Math.floor(Math.random() * remaining.length)];
+        const pick = remaining[Math.floor(this.rngUpg() * remaining.length)];
         chosen.push(pick);
         usedIds.add(pick.id);
       }
@@ -7195,8 +7208,8 @@ class Game {
       const rarity = this.rollUpgradeRarity(remaining);
       const pool = remaining.filter(u => u.rarity === rarity);
       const pick = pool.length > 0
-        ? pool[Math.floor(Math.random() * pool.length)]
-        : remaining[Math.floor(Math.random() * remaining.length)];
+        ? pool[Math.floor(this.rngUpg() * pool.length)]
+        : remaining[Math.floor(this.rngUpg() * remaining.length)];
       chosen.push(pick);
       usedIds.add(pick.id);
     }
@@ -7555,7 +7568,7 @@ class Game {
   // Ricochet: chance for destroyed projectile to fire back at nearest threat
   tryRicochet(x, y) {
     if (!this.upgrades.ricochet) return;
-    if (Math.random() > 0.1 + 0.1 * this.upgrades.ricochet) return;
+    if (this.rngEvent() > 0.1 + 0.1 * this.upgrades.ricochet) return;
     // Find nearest projectile to target
     let nearest = null, nearDist = Infinity;
     for (const p of this.projectiles) {
@@ -8328,7 +8341,7 @@ class Game {
             continue;
           }
           p.color = '#ff8800'; // override color to burning orange
-        } else if (p.age > 0.3 && Math.random() < (0.04 + 0.04 * this.upgrades.radiance) * dt) {
+        } else if (p.age > 0.3 && this.rngEvent() < (0.04 + 0.04 * this.upgrades.radiance) * dt) {
           p._burning = true;
           p._burnTimer = 0.5;
         }
@@ -8338,7 +8351,7 @@ class Game {
       p.checkBounce(this.w, this.h);
 
       // Splitter check
-      const children = p.checkSplit(this.w, this.h);
+      const children = p.checkSplit(this.w, this.h, this.rngSplit);
       if (children) {
         newProjectiles.push(...children);
         // Spawn split particles
@@ -8423,7 +8436,7 @@ class Game {
         // WRAITH: +15% passive dodge chance on top of base
         if (this._dodgeInstinctIFrames > 0) continue; // invulnerable after dodge
         const wraithBonus = this.evolutions.wraith ? 0.15 : 0;
-        if (this.upgrades.dodgeInstinct && Math.random() < (0.15 + 0.1 * this.upgrades.dodgeInstinct + wraithBonus)) {
+        if (this.upgrades.dodgeInstinct && this.rngEvent() < (0.15 + 0.1 * this.upgrades.dodgeInstinct + wraithBonus)) {
           // Dodge! Remove the projectile, grant 0.3s i-frames
           this.projectiles.splice(i, 1);
           this.dodgedCount++;
@@ -8486,9 +8499,9 @@ class Game {
         const count = this.mpClient.debuffs.deadZoneCount;
         const margin = this.arenaInset + 40;
         for (let dzi = 0; dzi < count && this.deadZones.length < 12; dzi++) {
-          const dzx = margin + Math.random() * (this.w - margin * 2);
-          const dzy = margin + Math.random() * (this.h - margin * 2);
-          this.deadZones.push({ x: dzx, y: dzy, radius: 30 + Math.random() * 15, life: 5, maxLife: 5, warn: 1.5 });
+          const dzx = margin + this.rngEvent() * (this.w - margin * 2);
+          const dzy = margin + this.rngEvent() * (this.h - margin * 2);
+          this.deadZones.push({ x: dzx, y: dzy, radius: 30 + this.rngEvent() * 15, life: 5, maxLife: 5, warn: 1.5 });
         }
         this._mpDeadZoneTimer = this.mpClient.debuffs.deadZoneInterval;
       }
@@ -8710,7 +8723,7 @@ class Game {
           // Déjà Vu: 40% chance to re-trigger (once, no chain)
           // LUCKY BREAK: 70% renew chance (overrides base deja vu)
           const renewChance = this.evolutions.luckyBreak ? 0.7 : (0.25 + 0.15 * this.upgrades.dejaVu);
-          if (this.upgrades.dejaVu && !eff._dejaVuUsed && Math.random() < renewChance && key !== 'vortex') {
+          if (this.upgrades.dejaVu && !eff._dejaVuUsed && this.rngEvent() < renewChance && key !== 'vortex') {
             eff.remaining = eff.duration;
             eff._dejaVuUsed = true;
             // Visual feedback
@@ -9073,8 +9086,8 @@ class Game {
       if (this.ehSpawnTimer <= 0) {
         this.ehSpawnTimer = Math.max(8, 20 - 5 * this.upgrades.eventHorizon); // Lv1:15s, Lv2:10s, Lv3:8s
         const sa = this.safeArea;
-        const mx = sa.left + 60 + Math.random() * (this.w - sa.left - sa.right - 120);
-        const my = sa.top + 60 + Math.random() * (this.h - sa.top - sa.bottom - 120);
+        const mx = sa.left + 60 + this.rngEvent() * (this.w - sa.left - sa.right - 120);
+        const my = sa.top + 60 + this.rngEvent() * (this.h - sa.top - sa.bottom - 120);
         this.miniVortices.push({ x: mx, y: my, life: 3 + this.upgrades.eventHorizon, maxLife: 3 + this.upgrades.eventHorizon, radius: 80 + 20 * this.upgrades.eventHorizon });
         this.shockwaves.push(new Shockwave(mx, my, 60, '#8b5cf6', 0.3));
       }
@@ -9708,13 +9721,13 @@ class Game {
       targetX = px + (this.rng() - 0.5) * 30;
       targetY = py + (this.rng() - 0.5) * 30;
     } else if (phase === 2) {
-      const predicted = this.brain.getPredictedDodgeTarget(px, py, this.w, this.h);
-      if (predicted && this.rng() < 0.65) { targetX = predicted.x; targetY = predicted.y; }
+      const predicted = this.brain.getPredictedDodgeTarget(px, py, this.w, this.h, this.rngAI);
+      if (predicted && this.rngAI() < 0.65) { targetX = predicted.x; targetY = predicted.y; }
       else { targetX = px; targetY = py; }
     } else if (phase === 3) {
       const roll = this.rng();
       if (roll < 0.4) {
-        const predicted = this.brain.getPredictedDodgeTarget(px, py, this.w, this.h);
+        const predicted = this.brain.getPredictedDodgeTarget(px, py, this.w, this.h, this.rngAI);
         if (predicted) { targetX = predicted.x; targetY = predicted.y; }
         else { targetX = px; targetY = py; }
       } else if (roll < 0.7) {
@@ -9728,7 +9741,7 @@ class Game {
         const futurePos = this.brain.getPredictedFuturePos(px, py, this.player.vx * 60, this.player.vy * 60, 0.4 + this.rng() * 0.3);
         targetX = futurePos.x; targetY = futurePos.y;
       } else if (roll < 0.55) {
-        const predicted = this.brain.getPredictedDodgeTarget(px, py, this.w, this.h);
+        const predicted = this.brain.getPredictedDodgeTarget(px, py, this.w, this.h, this.rngAI);
         if (predicted) { targetX = predicted.x; targetY = predicted.y; }
         else { targetX = px; targetY = py; }
       } else if (roll < 0.75) {
@@ -9748,15 +9761,15 @@ class Game {
         switch (pattern.type) {
           case 'safe-zone': {
             const zoneCenter = this.brain.safeZoneDetector.getZoneCenter(pattern.zone, this.w, this.h);
-            targetX = zoneCenter.x + (this.rng() - 0.5) * 50;
-            targetY = zoneCenter.y + (this.rng() - 0.5) * 50;
+            targetX = zoneCenter.x + (this.rngAI() - 0.5) * 50;
+            targetY = zoneCenter.y + (this.rngAI() - 0.5) * 50;
 
             counterFired = true;
             break;
           }
           case 'direction-bias': {
             // AI silently targets based on detected direction bias
-            const predicted = this.brain.getPredictedDodgeTarget(px, py, this.w, this.h);
+            const predicted = this.brain.getPredictedDodgeTarget(px, py, this.w, this.h, this.rngAI);
             if (predicted) { targetX = predicted.x; targetY = predicted.y; }
             counterFired = true;
             break;
@@ -9780,8 +9793,8 @@ class Game {
             if (nextDir) {
               const offsets = { R: [80, 0], L: [-80, 0], U: [0, -80], D: [0, 80] };
               const off = offsets[nextDir];
-              targetX = px + off[0] + (this.rng() - 0.5) * 30;
-              targetY = py + off[1] + (this.rng() - 0.5) * 30;
+              targetX = px + off[0] + (this.rngAI() - 0.5) * 30;
+              targetY = py + off[1] + (this.rngAI() - 0.5) * 30;
               counterFired = true;
             }
             break;
@@ -9894,7 +9907,7 @@ class Game {
         case 2: bx = this.rng() * this.w; by = this.h + 30; break;
         case 3: bx = -30; by = this.rng() * this.h; break;
       }
-      this.bosses.push(new Boss(bx, by, this.w, this.h, this.bossLevel));
+      this.bosses.push(new Boss(bx, by, this.w, this.h, this.bossLevel, this.subRng('boss' + (this._bossSpawnN++))));
       // SINGULARITY+: spawn a second boss from a different edge
       if (this.phase >= SWARM_PHASE_IDX) {
         const edge2 = (edge + 2) % 4; // opposite edge
@@ -9905,7 +9918,7 @@ class Game {
           case 2: bx2 = this.rng() * this.w; by2 = this.h + 30; break;
           case 3: bx2 = -30; by2 = this.rng() * this.h; break;
         }
-        this.bosses.push(new Boss(bx2, by2, this.w, this.h, this.bossLevel));
+        this.bosses.push(new Boss(bx2, by2, this.w, this.h, this.bossLevel, this.subRng('boss' + (this._bossSpawnN++))));
       }
     }, BOSS_ANNOUNCE_DURATION);
   }
